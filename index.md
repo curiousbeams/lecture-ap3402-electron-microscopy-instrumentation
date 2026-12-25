@@ -63,7 +63,7 @@ The course starts on 8 February 2027. Further dates follow the TU Delft academic
 (running-code)=
 ## Running the Code
 
-Each page links to the notebook that makes its figures, and every assignment comes with a starter notebook in [`notebooks/`](./notebooks/).
+Each page links to the notebook that makes its figures, and every assignment comes with a starter notebook in the [`notebooks/` folder](https://github.com/curiousbeams/lecture-ap3402-electron-microscopy-instrumentation/tree/main/notebooks) of the repository.
 You can run them in two ways.
 
 - **In the browser.** Click the launch button at the top of a notebook page to start a Jupyter session on the course's dedicated compute, with everything installed.
