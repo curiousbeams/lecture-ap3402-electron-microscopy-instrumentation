@@ -70,3 +70,34 @@ def test_fd_and_bem_agree_for_an_einzel_lens():
     b.solve()
     z = np.linspace(-12 * mm, 12 * mm, 241)
     assert np.abs(np.interp(z, g.z, g.axial_potential()) - b.axial_derivative(z)).max() < 1e-3 * 8000
+
+
+def test_shifted_sphere_matches_the_eccentric_solution():
+    # An inner sphere (radius a, voltage V) inside a grounded one (radius b), moved by a unit
+    # distance along x: to first order the potential gains (A r + B / r^2) x / r between them.
+    a, b, V, n = 1.0, 3.0, 1.0, 160
+    t = np.linspace(0, np.pi, n + 1)
+    bem = RingBEM()
+    bem.electrode([(a * np.sin(x), a * np.cos(x)) for x in t], V, n=1)
+    bem.electrode([(b * np.sin(x), b * np.cos(x)) for x in t], 0.0, n=1)
+    bem.solve()
+    A, B = np.linalg.solve([[a, 1 / a**2], [b, 1 / b**2]], [V * b / (a * (b - a)), 0.0])
+    z = np.array([1.3, 1.8, 2.4, -2.0])
+    exact = (A * np.abs(z) + B / z**2) / np.abs(z)
+    assert np.abs(bem.dipole_axial(bem.shift_dipole([0]), z) / exact - 1).max() < 5e-4
+
+
+def test_moving_every_electrode_shifts_the_whole_lens():
+    mm = 1e-3
+    b = RingBEM()
+    for z0, z1, v in [(-4.5 * mm, -3.5 * mm, 0.0), (-0.5 * mm, 0.5 * mm, 1.0), (3.5 * mm, 4.5 * mm, 0.0)]:
+        b.electrode([(2 * mm, z0), (2 * mm, z1), (10 * mm, z1), (10 * mm, z0), (2 * mm, z0)], v, n=20, grade=0.5)
+    b.electrode([(0, -30 * mm), (15 * mm, -30 * mm), (15 * mm, 30 * mm), (0, 30 * mm)], 0.0, n=60, grade=0.5)
+    b.solve()
+    z = np.linspace(-10 * mm, 10 * mm, 21)
+    one_by_one = sum(b.dipole_axial(b.shift_dipole([e]), z) for e in range(4))
+    together = b.dipole_axial(b.shift_dipole([0, 1, 2, 3]), z)
+    reference = b.axial_derivative(z, 2) / 2
+    scale = np.abs(reference).max()
+    assert np.abs(one_by_one - reference).max() < 1e-9 * scale
+    assert np.abs(together - reference).max() < 1e-9 * scale

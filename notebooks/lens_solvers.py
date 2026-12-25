@@ -7,7 +7,8 @@ Two ways to compute the electrostatic potential of a set of round electrodes:
   equipotentials.
 - ``RingBEM``: a boundary-element method with ring charges. The unknowns live only on the
   electrode surfaces, and the potential on the axis is a sum of closed-form terms, so its
-  derivatives are exact at every order.
+  derivatives are exact at every order. It also gives, to first order, the dipole field of an
+  electrode moved sideways, for misalignment studies.
 
 ``two_tube_potential`` is the exact series solution for two coaxial tubes with no gap, which we
 use to check both solvers.
@@ -21,7 +22,7 @@ All quantities are SI (m, V).
 import numpy as np
 import scipy.sparse as sp
 import scipy.sparse.linalg as spla
-from scipy.special import ellipk, eval_legendre, j0, j1, jn_zeros
+from scipy.special import ellipe, ellipk, eval_legendre, j0, j1, jn_zeros
 
 EPS0 = 8.8541878128e-12  # vacuum permittivity [F/m]
 MU0 = 1.25663706212e-6  # vacuum permeability [H/m]
@@ -155,6 +156,11 @@ class FDGrid:
 # --- boundary elements -------------------------------------------------------------------
 
 _GAUSS_X, _GAUSS_W = np.polynomial.legendre.leggauss(8)  # an even rule: no node at the midpoint
+# ((1 - m/2) K(m) - E(m)) / m = sum_n _G_SERIES[n-1] m^(n-1), from K = (pi/2) sum c_n m^n and
+# E = (pi/2) sum c_n m^n / (1 - 2n), c_n = (binom(2n, n) / 4^n)^2
+_C = [(np.prod(np.arange(n + 1, 2 * n + 1, dtype=float)) / np.prod(np.arange(1, n + 1, dtype=float)) / 4**n) ** 2
+      for n in range(16)]
+_G_SERIES = [np.pi / 2 * (_C[n] * 2 * n / (2 * n - 1) - _C[n - 1] / 2) for n in range(1, 16)]
 
 
 class RingBEM:
@@ -178,11 +184,16 @@ class RingBEM:
         d^n/dz^n (1/R) = (-1)^n n! P_n(u/R) / R^(n+1),   u = z - z_k, R = sqrt(a_k^2 + u^2).
 
     The potential is zero at infinity, so give every grounded electrode explicitly.
+
+    ``shift_dipole`` gives, to first order, the field of moving some electrodes sideways, which
+    has a dipole (m = 1) harmonic. Electrodes are numbered 0, 1, ... in the order they are added.
     """
 
     def __init__(self):
         self.starts, self.ends, self.voltages = [], [], []
+        self.ids = []
         self.sigma = None
+        self._G1 = None
 
     def electrode(self, points, voltage, n=40, grade=0.0):
         """Add an electrode along the polyline ``points`` [(r0, z0), (r1, z1), ...].
@@ -193,11 +204,13 @@ class RingBEM:
         points = np.asarray(points, float)
         t = np.linspace(0, 1, n + 1)
         t = (1 - grade) * t + grade * (1 - np.cos(np.pi * t)) / 2
+        index = len(set(self.ids))
         for p, q in zip(points[:-1], points[1:]):
             nodes = p + np.outer(t, q - p)
             self.starts.extend(nodes[:-1])
             self.ends.extend(nodes[1:])
             self.voltages.extend([voltage] * n)
+            self.ids.extend([index] * n)
         return self
 
     # quadrature rings: for every panel, 8 Gauss points with their weights (times length)
@@ -237,7 +250,9 @@ class RingBEM:
             np.log(length / 2) - 1
         )
         G[idx, idx] = smooth - log_part
+        self._self_terms = G[idx, idx].copy()
         self.sigma = np.linalg.solve(G, np.array(self.voltages))
+        self._G1 = None
         self._a, self._zs = a.ravel(), zs.ravel()
         self._c = (self.sigma[:, None] * w * a / (2 * EPS0)).ravel()  # on-axis ring strengths
         return self.sigma
@@ -299,3 +314,124 @@ class RingBEM:
             raise ValueError("derivative must be 0 or 1")
 
         return phi
+
+    # --- first-order response to moving electrodes sideways ------------------------------
+    #
+    # Moving electrode e by dx along x carries its own surface charge along, which changes the
+    # potential by -dx d(phi_e)/dx, phi_e being the potential of that charge alone. On the axis
+    # this is a dipole field, x phi_e''(z)/2 per unit shift. The other electrodes now see the
+    # moved charge, and e sees the others from a new place, so a correction charge must restore
+    # every electrode's voltage: on e it must supply -dx d(phi_others)/dx, and on every other
+    # electrode +dx d(phi_e)/dx. Both are smooth there (the charges that make them sit on other
+    # electrodes), and both go as cos(theta), so the correction is a pure m = 1 harmonic, found
+    # with a second collocation problem whose kernel is that of a band of charge varying as
+    # cos(theta'). Moving every electrode at once shifts the whole lens: the corrections then
+    # cancel, and the dipole strength is phi''(z)/2.
+
+    def _kernel1(self, r, z, a, zs):
+        """Amplitude of the cos(theta) potential at (r, z) of a band whose surface charge per
+        unit length varies as cos(theta'):
+
+            a / (4 pi eps0) * int cos(psi) dpsi / dist = 2 a g(m) / (pi eps0 d+),
+            g(m) = ((1 - m/2) K(m) - E(m)) / m,
+
+        with g from its power series where m is small and the closed form cancels."""
+        d_plus = np.sqrt((r + a) ** 2 + (z - zs) ** 2)
+        m = np.clip(4 * a * r / d_plus**2, 0.0, 1 - 1e-16)
+        small = m < 0.05
+        mb = np.where(small, 0.5, m)
+        g = ((1 - mb / 2) * ellipk(mb) - ellipe(mb)) / mb
+        ms = np.where(small, m, 0.0)
+        series = sum(c * ms ** (n - 1) for n, c in enumerate(_G_SERIES, start=1))
+        return 2 * a * np.where(small, series, g) / (np.pi * EPS0 * d_plus)
+
+    def _kernel_dr(self, r, z, a, zs):
+        """d/dr of ``_kernel``: the radial derivative of a band's potential, zero on the axis."""
+        d2 = (r + a) ** 2 + (z - zs) ** 2
+        d_plus = np.sqrt(d2)
+        m = np.clip(4 * a * r / d2, 0.0, 1 - 1e-16)
+        small = m < 0.05
+        mb = np.where(small, 0.5, m)
+        dk = (ellipe(mb) - (1 - mb) * ellipk(mb)) / (2 * mb * (1 - mb))  # dK/dm
+        ms = np.where(small, m, 0.0)
+        dk = np.where(small, np.pi / 2 * sum(n * _C[n] * ms ** (n - 1) for n in range(1, 16)), dk)
+        dm_dr = 4 * a / d2 * (1 - 2 * r * (r + a) / d2)
+        return a / (np.pi * EPS0) * (dk * dm_dr / d_plus - ellipk(m) * (r + a) / d_plus**3)
+
+    def _dipole_matrix(self):
+        """Collocation matrix of the cos(theta) problem, factored once per solve."""
+        from scipy.linalg import lu_factor
+
+        a, zs, w, _ = self._rings()
+        mid = (np.array(self.starts) + np.array(self.ends)) / 2
+        r_c, z_c = mid[:, 0], mid[:, 1]
+        k1 = self._kernel1(r_c[:, None, None], z_c[:, None, None], a[None], zs[None])
+        G1 = np.einsum("ijq,jq->ij", k1, w)
+        # Near its own midpoint the cos(theta) kernel has the log singularity of the round one,
+        # and the difference is smooth: reuse the round self term and add the difference.
+        idx = np.arange(len(r_c))
+        k0 = self._kernel(r_c[:, None], z_c[:, None], a, zs)
+        G1[idx, idx] = self._self_terms + np.sum(w * (k1[idx, idx] - k0), axis=1)
+        dr = np.einsum("ijq,jq->ij", self._kernel_dr(r_c[:, None, None], z_c[:, None, None], a[None], zs[None]), w)
+        self._G1 = (lu_factor(G1), dr)
+        return self._G1
+
+    def shift_dipole(self, electrodes):
+        """First-order response to moving ``electrodes`` (indices) by a unit distance along x:
+        a pair (moved, sigma1) of the panels that moved and the cos(theta) correction charges,
+        for ``dipole_axial`` and ``dipole_torch``. Scale those by the shift [m]."""
+        from scipy.linalg import lu_solve
+
+        if self._G1 is None:
+            self._dipole_matrix()
+        lu, dr = self._G1
+        moved = np.isin(np.array(self.ids), np.atleast_1d(electrodes))
+        # radial derivatives at every panel of the potential of the moved and the fixed charges
+        # (only their values on the other group are used, where they are smooth)
+        from_moved = dr[:, moved] @ self.sigma[moved]
+        from_fixed = dr[:, ~moved] @ self.sigma[~moved]
+        rhs = np.where(moved, -from_fixed, from_moved)
+        return moved, lu_solve(lu, rhs)
+
+    def _ring_points(self, points):
+        """Ring radii, positions, and weights (times panel length) for a points-rule per panel."""
+        if points == 8:
+            a, zs, w, _ = self._rings()
+            return a, zs, w
+        x, wq = np.polynomial.legendre.leggauss(points)
+        p0, p1 = np.array(self.starts), np.array(self.ends)
+        length = np.linalg.norm(p1 - p0, axis=1)
+        pts = p0[:, None, :] + ((x + 1) / 2)[None, :, None] * (p1 - p0)[:, None, :]
+        return pts[..., 0], pts[..., 1], length[:, None] * wq[None, :] / 2
+
+    def _dipole_terms(self, response, points):
+        moved, sigma1 = response
+        a, zs, w = self._ring_points(points)
+        rigid = np.where(moved[:, None], self.sigma[:, None] * w * a / (2 * EPS0), 0.0)
+        correction = sigma1[:, None] * w * a**2 / (4 * EPS0)
+        return a.ravel(), zs.ravel(), rigid.ravel(), correction.ravel()
+
+    def dipole_axial(self, response, z, points=8):
+        """Dipole strength a1(z), the coefficient of x in the potential near the axis, per unit
+        shift, of a ``shift_dipole`` response: phi_e''/2 of the moved charge plus the
+        correction."""
+        a, zs, rigid, corr = self._dipole_terms(response, points)
+        u = np.subtract.outer(np.asarray(z, float), zs)
+        R2 = a**2 + u**2
+        return ((rigid * (2 * u**2 - a**2) / (2 * R2**2.5)) + corr / R2**1.5).sum(axis=-1)
+
+    def dipole_torch(self, response, scale=1.0, points=8):
+        """a1(z) as a torch function of a 0-d z, for the m = 1 harmonic of a
+        ``MultipoleFieldLens``. ``scale`` multiplies it: the shift times the voltage scale.
+        ``points`` is the number of rings per panel, as in ``axial_torch``."""
+        import torch
+
+        a, zs, rigid, corr = (torch.as_tensor(v) for v in self._dipole_terms(response, points))
+        rigid, corr = scale * rigid, scale * corr
+
+        def a1(z):
+            u = z - zs
+            R2 = a**2 + u**2
+            return (rigid * (2 * u**2 - a**2) / (2 * R2**2.5) + corr / R2**1.5).sum()
+
+        return a1
