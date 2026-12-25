@@ -81,12 +81,12 @@ A shift of only 10 µm gives 3.4 mm of axial coma, whose comet is 3.4 nm long at
 
 :::{figure} #fig-w12-parasitic
 :label: fig_w12_parasitic
-Axial coma of the Glaser lens fitted to an on-axis cone, for a lens shifted by $s$ (left) and tilted by $t$ about its centre (right), against the predictions from its off-axial coefficients of W11.
+Axial coma of the Glaser lens fitted to an on-axis cone, for a lens shifted by $s$ (left) and tilted by $t$ about its center (right), against the predictions from its off-axial coefficients of W11.
 The dotted line on the right is a shift that puts the object point at the same offset, $t z_c$, as the tilt.
 :::
 
-Tilting the lens about its centre, at $z_c$ = 50 mm from the object, also puts the object point off the lens's axis, at $t z_c$.
-But it also turns every bundle toward the centre of the lens, which is the aperture position of @ex_w11_stop_shift.
+Tilting the lens about its center, at $z_c$ = 50 mm from the object, also puts the object point off the lens's axis, at $t z_c$.
+But it also turns every bundle toward the center of the lens, which is the aperture position of @ex_w11_stop_shift.
 There the isotropic coma nearly cancels against the spherical aberration, and the axial coma is $3|c_\mathrm{coma} - C_{30}/z_c|\,t z_c$, mostly the anisotropic coma that no aperture removes.
 The traced fits follow this to four digits: 0.82 mm per mrad of tilt, twenty times less than a shift with the same offset.
 Which way the beam meets the lens matters as much as where, and W14 measures the axial coma of a misaligned column from its images.

@@ -28,7 +28,7 @@ The plates have a uniform transverse field $E$ between them and none outside.
 
 1. Starting from the recursion for $a_n(z)$ in [](#analytical-expansion), write out the expansion of $\Phi(r, z)$ up to $r^8$, and check the coefficient $-1/2304$ of the $r^6$ term.
 2. Derive the expansions of $B_z(r, z)$ and $B_r(r, z)$ in @eq_near_axis_magnetic from the magnetic scalar potential, up to $r^4$ and $r^3$.
-3. For the Glaser field @eq_glaser, compute $B''(0)$, $B^{(4)}(0)$ and $B^{(6)}(0)$. At the lens centre and at $r = a/4$, how large are the $r^4$ and $r^6$ terms of $B_z$ relative to the $r^2$ term?
+3. For the Glaser field @eq_glaser, compute $B''(0)$, $B^{(4)}(0)$ and $B^{(6)}(0)$. At the lens center and at $r = a/4$, how large are the $r^4$ and $r^6$ terms of $B_z$ relative to the $r^2$ term?
 4. Under what physical conditions is truncating after the $r^2$ term justified?
 ::::
 
@@ -41,7 +41,7 @@ The starter notebook builds the einzel lens of [](#fem-fields) with `lens_solver
 
 1. Plot the directly computed potential $\Phi(r, z)$ and the expansion truncated after $r^2$, $r^4$ and $r^6$, along $z$, at $r$ = 0.25, 0.5, 0.75 and 0.9 of the bore radius.
 2. At what radius does each truncation reach an error of 1% of the middle-electrode voltage?
-3. Does the expansion fail first near the centre of the lens, or near the electrodes? Does the failure follow large $r$, or large $|\varphi''(z)|$?
+3. Does the expansion fail first near the center of the lens, or near the electrodes? Does the failure follow large $r$, or large $|\varphi''(z)|$?
 4. Halve the bore radius and repeat 2. How does the radius of validity scale?
 ::::
 

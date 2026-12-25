@@ -43,8 +43,8 @@ Use em-ray-tracer with two Glaser lenses of $a$ = 2 mm and $k^2 = 0.2$ at 30 kV,
 Overlapping fields are added together.
 
 1. Compute the asymptotic focal length $f$ of a single lens.
-2. Place the second lens a distance $d$ (centre to centre) behind the first. Find the $d$ for which the doublet is afocal: a ray that enters parallel to the axis leaves parallel to it ($C = 0$). Compare it with the thin-lens answer $d = 2f$ and explain the difference.
-3. Show numerically that, at this separation, the magnification between any object plane and its (asymptotic) image is $-1$, for objects 10, 20, and 40 mm in front of the centre of the first lens. Where are the images?
+2. Place the second lens a distance $d$ (center to center) behind the first. Find the $d$ for which the doublet is afocal: a ray that enters parallel to the axis leaves parallel to it ($C = 0$). Compare it with the thin-lens answer $d = 2f$ and explain the difference.
+3. Show numerically that, at this separation, the magnification between any object plane and its (asymptotic) image is $-1$, for objects 10, 20, and 40 mm in front of the center of the first lens. Where are the images?
 4. What is the total image rotation? Reverse the field of the second lens ($B_0 \to -B_0$) and repeat. Which result changes, and which would you expect not to? If the focusing changes too, explain why.
 5. In this arrangement, the plane halfway between the lenses is the back focal plane of the first lens. For a crystalline specimen in the object plane, what forms there, and how does [](wiki:Friedel's_law) show up in it?
 ::::

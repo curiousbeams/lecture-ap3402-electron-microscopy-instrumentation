@@ -50,7 +50,7 @@ A uniform beam is only defocused, which refocusing corrects, although the focus 
 A non-uniform beam also gets aberrations.
 At high beam energies, the magnetic attraction between the moving electrons cancels a fraction $v^2/c^2$ of their electric repulsion.
 
-**Stochastic interactions** are what is left: the force from the nearest neighbours, which depends on where they happen to be.
+**Stochastic interactions** are what is left: the force from the nearest neighbors, which depends on where they happen to be.
 It is different for every electron, so no lens can correct it.
 It has two effects.
 - The transverse part deflects electrons sideways, by a different amount for each. Traced back, they seem to come from a larger source, so the effective brightness drops. This is the **trajectory displacement**.
@@ -63,7 +63,7 @@ It has two effects.
 
 How large is the deflection?
 Take a short slice of the beam, of length $\Delta z$, which an electron crosses in a time $\Delta z/v$.
-A neighbour at distance $d$, offset by $d_r$ from the electron in the transverse direction, pushes it sideways with a force of order $(e^2/4\pi\varepsilon_0)\,d_r/d^3$.
+A neighbor at distance $d$, offset by $d_r$ from the electron in the transverse direction, pushes it sideways with a force of order $(e^2/4\pi\varepsilon_0)\,d_r/d^3$.
 Its transverse velocity changes by that force times the time, and dividing by $v$ gives the change in slope,
 
 :::{math}
@@ -105,7 +105,7 @@ $S_c = 0$ puts the crossover at the entrance of the segment and $S_c = 1$ at its
 Long segments and narrow beams are bad in both regimes.
 
 Which one applies?
-Using the formula for the wrong regime puts the neighbours too close to the electron, so it overestimates the deflection.
+Using the formula for the wrong regime puts the neighbors too close to the electron, so it overestimates the deflection.
 When in doubt, use the smaller of the two, or combine them as
 
 :::{math}
@@ -132,14 +132,14 @@ The number of electrons in the segment at any moment is $IL/(ev)$, a few thousan
 On the left, the displacement of each electron grows linearly with its slope, on top of a random scatter.
 The linear part is the space-charge lens, which moves the crossover by 1.6 µm along the axis and which refocusing removes.
 The scatter is the trajectory displacement.
-On the right, its distribution after refocusing has a narrow core and a long tail: the FW50 is 18 nm, but the RMS diameter is 132 nm, set by the few electrons that passed very close to a neighbour.
+On the right, its distribution after refocusing has a narrow core and a long tail: the FW50 is 18 nm, but the RMS diameter is 132 nm, set by the few electrons that passed very close to a neighbor.
 As with the aberrated probes of W07, the FW50 is the measure that describes where most of the current goes.
 
 :::{figure} #fig-w08-mc-run
 :label: fig_w08_mc_run
 One simulated run of a 100 nA, 5 kV beam with a half-angle of 10 mrad, through a 50 mm segment with the crossover in the middle.
 Left: displacement in the crossover plane against the initial slope, with the fitted space-charge lens.
-Right: distribution of the distances from the centre after refocusing, with half of the FW50 and the RMS radius.
+Right: distribution of the distances from the center after refocusing, with half of the FW50 and the RMS radius.
 :::
 
 @fig_w08_regimes repeats the simulation over two decades of current.

@@ -26,7 +26,7 @@ Here we only need the three properties of the source, $M$ and $\alpha$, and the 
 ## What We Mean by Probe Size
 
 A probe has no sharp edge.
-The current density falls off with the distance from the centre, and this distribution is the point spread function.
+The current density falls off with the distance from the center, and this distribution is the point spread function.
 For a Gaussian distribution, the full width at half maximum (FWHM) is a fine measure of size.
 Many probes are far from Gaussian, though.
 A probe limited by spherical aberration can have a bright core on a broad halo, so that its FWHM is small but contains almost none of the current.

@@ -51,8 +51,8 @@ We won't need them: as W05 showed for spherical aberration, tracing and fitting 
 The slides write the polynomial with the position $u_a = \omega\, h(z_a)$ of the ray in the aperture plane $z_a$, in place of its slope, and the object position $u_0 = w$.
 Comparing the terms, $C_1 = C_{30}/h_a^3$, $C_2 = \bar c_\mathrm{coma}/h_a^2$, $C_3 = 2c_\mathrm{coma}/h_a^2$, $C_4 = c_\mathrm{curv}/h_a$, $C_5 = c_\mathrm{ast}/h_a$, and $C_6 = c_\mathrm{dist}$, with $h_a = h(z_a)$.
 
-Our coefficients describe bundles of rays centred on the direction of the axis.
-An aperture away from the lens selects bundles centred on a different chief ray from each object point.
+Our coefficients describe bundles of rays centered on the direction of the axis.
+An aperture away from the lens selects bundles centered on a different chief ray from each object point.
 Expanding around that ray mixes the coefficients, as @eq_shifted_spherical did for spherical aberration, so the off-axial aberrations depend on where the aperture is.
 @ex_w11_stop_shift works this out.
 
@@ -97,7 +97,7 @@ The anisotropic parts are a few per cent of the isotropic ones, so in @fig_w11_f
 
 :::{figure} #fig-w11-field-spots
 :label: fig_w11_field_spots
-Spots of object points 0, 50, 100, 150, and 200 µm from the axis, traced through the Glaser lens with em-ray-tracer (green) and predicted by the fitted coefficients of @tbl_w11_glaser (orange), each centred on its centroid.
+Spots of object points 0, 50, 100, 150, and 200 µm from the axis, traced through the Glaser lens with em-ray-tracer (green) and predicted by the fitted coefficients of @tbl_w11_glaser (orange), each centered on its centroid.
 Every cone of rays has four shells out to 1 mrad.
 :::
 
@@ -137,9 +137,9 @@ Within about 30 µm of the axis, spherical aberration dominates, and the image i
 Coma and field curvature catch up at 33 and 35 µm.
 Further out, field curvature dominates the blur, followed by astigmatism, while distortion moves the spots more than they blur beyond about 200 µm.
 
-These numbers hold for bundles centred on the direction of the axis, as `Rays.from_object_points` makes them.
-Such a bundle crosses the lens off-centre, about as far from the axis as its object point, and much of its off-axial aberration is the spherical aberration of the lens, seen from off the axis as in @eq_shifted_spherical.
-An aperture that centres the bundles on rays through the middle of the lens makes the off-axial aberrations far smaller, as @ex_w11_stop_shift shows.
+These numbers hold for bundles centered on the direction of the axis, as `Rays.from_object_points` makes them.
+Such a bundle crosses the lens off-center, about as far from the axis as its object point, and much of its off-axial aberration is the spherical aberration of the lens, seen from off the axis as in @eq_shifted_spherical.
+An aperture that centers the bundles on rays through the middle of the lens makes the off-axial aberrations far smaller, as @ex_w11_stop_shift shows.
 With a larger aperture angle, spherical aberration grows faster than all the others, so the field over which the image is as good as on the axis grows in proportion to $\alpha$, although that image is itself less sharp.
 
 Each aberration can be dealt with in its own way.

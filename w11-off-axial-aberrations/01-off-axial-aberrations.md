@@ -14,9 +14,9 @@ The [next page](./02-fitting-field-aberrations.md) computes them for a real lens
 (shifted-spherical)=
 ## Spherical Aberration Seen from Off the Axis
 
-Let's start from a lens that has only spherical aberration for rays through its centre.
+Let's start from a lens that has only spherical aberration for rays through its center.
 Write its third-order error at the image, for a ray that leaves the object with complex slope $\alpha$, as $\Delta w = C_s|\alpha|^2\alpha$.
-A bundle of rays from an object point off the axis is centred on a chief ray with slope $\alpha_c$, which grows with the distance of the point from the axis, and the rays in the bundle have slopes $\alpha = \alpha_c + \alpha_a$ around it.
+A bundle of rays from an object point off the axis is centered on a chief ray with slope $\alpha_c$, which grows with the distance of the point from the axis, and the rays in the bundle have slopes $\alpha = \alpha_c + \alpha_a$ around it.
 Expanding the error in powers of $\alpha_a$ gives
 
 :::{math}

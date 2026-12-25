@@ -27,7 +27,7 @@ It provides a Fourier analysis of a wall potential, the power of a thin multipol
 ::::{exercise} Electrodes and harmonics
 :label: ex_w09_electrodes
 
-Use eight electrodes of equal width, centred at $\varphi_k = (k - \tfrac12)\,45°$, with thin gaps between them.
+Use eight electrodes of equal width, centered at $\varphi_k = (k - \tfrac12)\,45°$, with thin gaps between them.
 
 1. Choose the voltages for a quadrupole that focuses electrons in the horizontal plane. Compute its harmonics up to $n = 15$. Which is the first unwanted multipole, and how strong is it at the wall and at half the bore radius?
 2. Drive the same electrodes as a dipole that deflects along $x$, with $\pm U_1$ on the four electrodes next to the $y$ axis and $\pm U_2$ on the four next to the $x$ axis. Plot the strengths of $n = 3$ and $n = 5$ against $U_2/U_1$, and show that both vanish at $U_2/U_1 = 1 + \sqrt 2$.
@@ -47,7 +47,7 @@ Use eight electrodes of equal width, centred at $\varphi_k = (k - \tfrac12)\,45�
 :label: ex_w09_misalignment
 
 1. A 1 keV beam passes through an aperture of 30 µm diameter on its way to a focus 5 mm below it. The walls of the aperture are 50 µm high, and an insulating deposit on them charges up, which adds a dipole, a quadrupole, and higher multipoles to the field inside. How large may the quadrupole strength $\phi_2$ at the wall be, in volts, before the astigmatism blurs the 5 nm focus?
-2. A stigmator is a quadrupole, and the beam does not pass exactly through its centre but at an offset $w_0$. Write the kick of @eq_thin_multipole for a ray at $w_0 + \delta$, and separate it into a part that does not depend on $\delta$ (zeroth order) and a part linear in $\delta$ (first order). What does the misaligned stigmator do to the beam?
+2. A stigmator is a quadrupole, and the beam does not pass exactly through its center but at an offset $w_0$. Write the kick of @eq_thin_multipole for a ray at $w_0 + \delta$, and separate it into a part that does not depend on $\delta$ (zeroth order) and a part linear in $\delta$ (first order). What does the misaligned stigmator do to the beam?
 3. Repeat part 2 for a hexapole. Which multipole does a misaligned hexapole add, and how does its strength depend on $w_0$?
-4. Check parts 2 and 3 with em-ray-tracer: trace a parallel beam through a thin quadrupole and a thin hexapole, once centred and once displaced by 0.1 mm, and measure the deflection of the beam and the astigmatism of its focus after an ideal thin lens.
+4. Check parts 2 and 3 with em-ray-tracer: trace a parallel beam through a thin quadrupole and a thin hexapole, once centered and once displaced by 0.1 mm, and measure the deflection of the beam and the astigmatism of its focus after an ideal thin lens.
 ::::

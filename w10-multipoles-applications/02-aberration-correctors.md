@@ -56,7 +56,7 @@ It grows with the square of the strength and with the length, so a thin hexapole
 ## Rose's Hexapole Corrector
 
 The three-fold term in @eq_thick_hexapole is far larger than the round one, so it has to be removed without removing the round term.
-Rose's design does this with two identical hexapoles and a pair of round lenses between them that images the centre of the first onto the centre of the second with magnification $-1$.
+Rose's design does this with two identical hexapoles and a pair of round lenses between them that images the center of the first onto the center of the second with magnification $-1$.
 The inversion turns the three-fold slope of the first hexapole into its opposite at the second, which cancels it.
 The round term changes sign under the inversion as well, but so does the ray at the second hexapole, so the round terms of the two hexapoles add up.
 An objective of focal length $h$ behind the second hexapole turns slopes into positions in the probe plane, so the pair adds a negative spherical aberration,

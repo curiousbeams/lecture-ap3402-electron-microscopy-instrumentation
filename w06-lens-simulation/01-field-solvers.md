@@ -30,7 +30,7 @@ This page is about step 2, which is where most of the numerical error comes from
 In the space between the electrodes, the potential satisfies Laplace's equation, and the electrodes fix its value on their surfaces.
 There are three common ways to solve this problem numerically.
 
-- **Finite differences (FD).** Cover space with a regular grid and replace the derivatives in Laplace's equation by differences between neighbouring nodes. Each node's potential becomes a weighted average of its neighbours'. The method is simple and fast, but a uniform grid cannot be fine where the geometry is small and coarse where nothing happens.
+- **Finite differences (FD).** Cover space with a regular grid and replace the derivatives in Laplace's equation by differences between neighboring nodes. Each node's potential becomes a weighted average of its neighbors'. The method is simple and fast, but a uniform grid cannot be fine where the geometry is small and coarse where nothing happens.
 - **Finite elements (FEM).** Divide space into small elements, typically triangles, that can be tiny between the pole pieces and large far away. The potential minimizes the field energy $\tfrac{1}{2}\int \varepsilon\, \nabla\Phi\cdot\nabla\Phi\, dV$. Because the energy contains the permittivity or permeability of the material, the method also handles iron of finite, field-dependent permeability, which makes it the standard tool for magnetic lenses.
 - **Boundary elements (BEM)**, also called the charge density method. Place unknown charges on the electrode surfaces and choose them so that every electrode is at its voltage. The potential anywhere then follows from Coulomb's law. There is no grid in space, and the potential is smooth everywhere, without jumps from one mesh cell to the next.
 
@@ -56,7 +56,7 @@ Replacing each derivative by a central difference gives
 \left(1 + \frac{1}{2i}\right)\Phi_{i+1,j} + \left(1 - \frac{1}{2i}\right)\Phi_{i-1,j} + \Phi_{i,j+1} + \Phi_{i,j-1} - 4\Phi_{i,j} = 0,
 :::
 
-so each node is a weighted average of its four neighbours, with the outer neighbour weighted more because a ring at larger radius has more area.
+so each node is a weighted average of its four neighbors, with the outer neighbor weighted more because a ring at larger radius has more area.
 On the axis, $i = 0$, the term $(1/r)\,\partial\Phi/\partial r$ becomes $\partial^2\Phi/\partial r^2$ by symmetry, and the stencil becomes
 
 :::{math}
@@ -66,7 +66,7 @@ On the axis, $i = 0$, the term $(1/r)\,\partial\Phi/\partial r$ becomes $\partia
 
 Nodes inside an electrode, and on the outer edges of the box, have a fixed potential.
 Writing @eq_fd_stencil or @eq_fd_axis for every free node gives one sparse linear system, which `FDGrid.solve` hands to a sparse direct solver.
-Older programs, and the reader's appendix, instead sweep the grid repeatedly, replacing each node by the weighted average of its neighbours until nothing changes.
+Older programs, and the reader's appendix, instead sweep the grid repeatedly, replacing each node by the weighted average of its neighbors until nothing changes.
 Both give the same answer, but the direct solve is exact to rounding error, while the iteration stops at a tolerance.
 
 ```{code} python

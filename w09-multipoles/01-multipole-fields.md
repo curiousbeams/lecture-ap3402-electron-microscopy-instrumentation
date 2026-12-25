@@ -80,7 +80,7 @@ The dipole shifts it, the quadrupole stretches it into an ellipse, the hexapole 
 :::{figure} #fig-w09-footprints
 :label: fig_w09_footprints
 A round, parallel beam (dotted circle) a short distance behind thin multipoles, traced with em-ray-tracer.
-The colour of each electron marks how far from the axis it started.
+The color of each electron marks how far from the axis it started.
 :::
 
 (magnetic-multipoles)=
@@ -120,14 +120,14 @@ At half the bore radius, the field of the eight-electrode deflector deviates fro
 :label: fig_w09_deflector_harmonics
 Three electrostatic deflectors.
 Left: strengths of the harmonics at the wall, relative to the dipole.
-Right: how much the field along the $x$ axis deviates from its value at the centre.
+Right: how much the field along the $x$ axis deviates from its value at the center.
 :::
 
 (combined-multipoles)=
 ## Several Multipoles from One Set of Electrodes
 
 The eight-electrode deflector shows a general recipe.
-To make a multipole of order $n$ from $2m$ identical electrodes, give electrode $k$ the voltage that the pure multipole has at its centre, $U_k = \cos n(\varphi_k - \theta)$.
+To make a multipole of order $n$ from $2m$ identical electrodes, give electrode $k$ the voltage that the pure multipole has at its center, $U_k = \cos n(\varphi_k - \theta)$.
 Because the electrodes sample $\cos n\varphi$ at $2m$ points around the circle, the harmonics they make are $n$ and its aliases, $2mj \pm n$ for $j = 1, 2, \ldots$, and nothing else.
 Eight electrodes driven as a dipole make $n = 1, 7, 9, 15, \ldots$, and as a quadrupole $n = 2, 6, 10, \ldots$.
 The angle $\theta$ turns the multipole, without turning any metal.

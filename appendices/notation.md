@@ -80,7 +80,7 @@ The slides write the same polynomial with the position $u_a = \omega\, h_a$ of t
 | $\lvert w\rvert^2 w$ | distortion | `distortion` | $C_6 = c_\mathrm{dist}$ | yes |
 
 The imaginary parts are the anisotropic aberrations of magnetic lenses, and they vanish in electrostatic lenses.
-em-ray-tracer fits these terms with `AberrationBasis.round_lens(3)`, to rays from `Rays.from_object_points`, which are centred on the direction of the axis.
+em-ray-tracer fits these terms with `AberrationBasis.round_lens(3)`, to rays from `Rays.from_object_points`, which are centered on the direction of the axis.
 With `rotation="larmor"`, the coefficients refer to the Larmor frame of the lens.
 
 (notation-four-index)=

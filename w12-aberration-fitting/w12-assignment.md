@@ -37,8 +37,8 @@ It provides the Glaser and Schiske lenses of W11, three bundles of object points
 :label: ex_w12_misalignment
 
 1. Reproduce both panels of @fig_w12_parasitic. Derive $|C_{21}| = 3|c_\mathrm{coma}|\,s$, $|C_{12}| = |c_\mathrm{ast}|\,s^2$, and the defocus $c_\mathrm{curv}s^2$ of a shifted lens from @eq_seidel_deviation.
-2. A tilt $t$ about a pivot at a distance $p$ from the object is the tilt about the lens centre plus a shift $t(z_c - p)$. Find the pivot that makes the axial coma smallest, and compare it with the aperture position of @ex_w11_stop_shift. Explain why they agree.
-3. A slightly elliptical bore acts like a weak quadrupole inside the lens. Put a `Quadrupole` of power 0.5 m$^{-1}$ at the lens centre, and fit. Which terms appear, and how large are they on the image side? Correct them with a stigmator 20 mm above the lens, as in W10.
+2. A tilt $t$ about a pivot at a distance $p$ from the object is the tilt about the lens center plus a shift $t(z_c - p)$. Find the pivot that makes the axial coma smallest, and compare it with the aperture position of @ex_w11_stop_shift. Explain why they agree.
+3. A slightly elliptical bore acts like a weak quadrupole inside the lens. Put a `Quadrupole` of power 0.5 m$^{-1}$ at the lens center, and fit. Which terms appear, and how large are they on the image side? Correct them with a stigmator 20 mm above the lens, as in W10.
 ::::
 
 ::::{exercise} Chromatic aberration by fitting

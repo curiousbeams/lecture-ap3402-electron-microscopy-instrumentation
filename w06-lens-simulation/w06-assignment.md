@@ -49,7 +49,7 @@ The starter notebook builds ideal iron pole pieces with gap $S$ and bore diamete
 :label: ex_w06_design
 
 Design a three-plate einzel lens for a 1 keV beam with an asymptotic $C_{s,\infty}$ below 5 mm and $C_{c,\infty}$ below 2 mm.
-The potential difference between neighbouring electrodes, divided by their separation, may not exceed 10 kV/mm.
+The potential difference between neighboring electrodes, divided by their separation, may not exceed 10 kV/mm.
 You may change the bore radius, the plate thickness, the gap, and the middle-plate voltage.
 
 1. Show that at fixed voltages, scaling every dimension by a factor $s$ multiplies $f$, $C_{s,\infty}$ and $C_{c,\infty}$ by $s$ and divides the field between the plates by $s$. Use this to reduce the design to a search over the shape and the voltage ratio only, and explain which combination of $C_{s,\infty}$, the voltage, and the gap you need to minimize.

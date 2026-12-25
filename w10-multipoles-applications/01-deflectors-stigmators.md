@@ -34,7 +34,7 @@ Their dispersions do not cancel, so the filter disperses the beam by energy whil
 (double-deflection)=
 ## Tilting about a Pivot Point
 
-A single deflector tilts the beam about its own centre.
+A single deflector tilts the beam about its own center.
 To scan an SEM probe, the beam is tilted in front of the objective, which turns the tilt into a displacement of the probe: for a sample in the back focal plane, the probe moves by $f\tau$ for a tilt $\tau$.
 On the left of @fig_w10_deflectors, a single deflector 100 mm above the objective does this, but the beam passes the objective up to 0.2 mm off its axis, where it picks up the off-axial aberrations of W11.
 
@@ -48,7 +48,7 @@ For deflectors at $z_1$ and $z_2$ that should tilt the beam by $\tau$ about a pi
 
 which add up to $\tau$ and cancel each other's displacement at $z_p$.
 em-ray-tracer's `DoubleDeflector` takes the tilt, the shift, and the pivot plane, and works out the kicks.
-On the right of @fig_w10_deflectors, the pivot sits in the objective, and the beam passes through its centre at every scan position while the probe moves just as far.
+On the right of @fig_w10_deflectors, the pivot sits in the objective, and the beam passes through its center at every scan position while the probe moves just as far.
 A TEM uses the same pair with the pivot in the specimen plane, to tilt the illumination without moving it off the area being imaged.
 
 :::{figure} #fig-w10-deflectors
