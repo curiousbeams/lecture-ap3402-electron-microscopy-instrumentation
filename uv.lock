@@ -430,14 +430,14 @@ wheels = [
 [[package]]
 name = "em-ray-tracer"
 version = "0.1.0"
-source = { url = "https://github.com/curiousbeams/em-ray-tracer/archive/26d18007da813355fe3d09913ebcb88cec449d3c.tar.gz" }
+source = { url = "https://github.com/curiousbeams/em-ray-tracer/archive/dd87e434577fbe2846233dfdd76987e7aa3278a9.tar.gz" }
 dependencies = [
     { name = "matplotlib" },
     { name = "numpy" },
     { name = "torch", version = "2.16.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform == 'darwin'" },
     { name = "torch", version = "2.16.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform != 'darwin'" },
 ]
-sdist = { hash = "sha256:978bc5f8bba7269ac4daad4fcc78c7fa22babd2ae0e9cd3bd42a0a424288a4b7" }
+sdist = { hash = "sha256:323e852d98f3cdad3277608beb3bfdaaa0d755760f7c7c5391533f9258c114ee" }
 
 [package.metadata]
 requires-dist = [
@@ -1088,7 +1088,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "em-ray-tracer", url = "https://github.com/curiousbeams/em-ray-tracer/archive/26d18007da813355fe3d09913ebcb88cec449d3c.tar.gz" },
+    { name = "em-ray-tracer", url = "https://github.com/curiousbeams/em-ray-tracer/archive/dd87e434577fbe2846233dfdd76987e7aa3278a9.tar.gz" },
     { name = "ipykernel", specifier = ">=6.29,<7" },
     { name = "ipympl", specifier = ">=0.10.0" },
     { name = "ipywidgets", specifier = ">=8.1.8" },

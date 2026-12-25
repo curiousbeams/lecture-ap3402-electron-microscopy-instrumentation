@@ -85,8 +85,8 @@ At high voltage, $\Delta U/U$ should be read as $\Delta\hat\Phi/\hat\Phi$, which
 
 The prefactors 0.18 and 0.6 come from the ray picture, so we can check them with em-ray-tracer.
 @fig_w07_fw50_trace shows a cone of rays, filled uniformly so that every ray carries the same current, focused by a Glaser lens.
-For spherical aberration, the smallest FW50 is $0.178\, C_s\alpha^3$, found $0.375\, C_s\alpha^2$ before the Gaussian image, while the full width of the bundle is smallest, $0.50\, C_s\alpha^3$, at $0.75\, C_s\alpha^2$, the disc of least confusion of W05.
-For chromatic aberration with a Gaussian energy spread, the smallest FW50 is $0.585\, C_c\alpha\,\Delta U/U$.
+For spherical aberration, the smallest FW50 is $0.177\, C_s\alpha^3$, found $0.375\, C_s\alpha^2$ before the Gaussian image, while the full width of the bundle is smallest, $0.50\, C_s\alpha^3$, at $0.75\, C_s\alpha^2$, the disc of least confusion of W05.
+For chromatic aberration with a Gaussian energy spread, the smallest FW50 is $0.586\, C_c\alpha\,\Delta U/U$.
 
 :::{figure} #fig-w07-fw50-trace
 :label: fig_w07_fw50_trace

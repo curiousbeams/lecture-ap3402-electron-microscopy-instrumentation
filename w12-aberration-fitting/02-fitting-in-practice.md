@@ -106,7 +106,7 @@ fit = tracer.fit_aberrations(basis, plane="image", rotation="larmor")
 fit["C10_d1"], fit.significant()
 ```
 
-The significant terms are $C_{30}$, the chromatic defocus `C10_d1`, and `C30_d1`, the change of spherical aberration with energy.
+The significant terms are $C_{30}$, the chromatic defocus `C10_d1`, and `C30_d1`, the change of spherical aberration with energy, plus a defocus of 0.4 nm that only just passes the threshold of three uncertainties.
 `C10_d1` = −0.1258 m is negative because a faster electron is focused less and has not yet crossed the axis at the image plane.
 The $C_c$ of @eq_cc_magnetic in W05 is defined by the relative change of $\hat\Phi_0$ rather than of the kinetic energy, so $C_{10,\delta} = -\kappa\,|M|\,C_{c,o}$.
 This gives $C_{c,o}$ = 75.92 mm, the same as the integral of @eq_cc_magnetic to $7\times10^{-9}$, and $C_{c,i} = M^2 C_{c,o}$ = 204 mm on the image side.

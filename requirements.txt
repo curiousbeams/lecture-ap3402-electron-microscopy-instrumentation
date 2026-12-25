@@ -289,8 +289,8 @@ defusedxml==0.7.1 \
     --hash=sha256:1bb3032db185915b62d7c6209c5a8792be6a32ab2fedacc84e01b52c51aa3e69 \
     --hash=sha256:a352e7e428770286cc899e2542b6cdaedb2b4953ff269a210103ec58f6198a61
     # via nbconvert
-em-ray-tracer @ https://github.com/curiousbeams/em-ray-tracer/archive/26d18007da813355fe3d09913ebcb88cec449d3c.tar.gz \
-    --hash=sha256:978bc5f8bba7269ac4daad4fcc78c7fa22babd2ae0e9cd3bd42a0a424288a4b7
+em-ray-tracer @ https://github.com/curiousbeams/em-ray-tracer/archive/dd87e434577fbe2846233dfdd76987e7aa3278a9.tar.gz \
+    --hash=sha256:323e852d98f3cdad3277608beb3bfdaaa0d755760f7c7c5391533f9258c114ee
     # via lecture-ap3402-electron-microscopy-instrumentation
 executing==2.2.1 \
     --hash=sha256:3632cc370565f6648cc328b32435bd120a1e4ebb20c77e3fdde9a13cd1e533c4 \
