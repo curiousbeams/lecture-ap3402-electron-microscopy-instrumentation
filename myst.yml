@@ -137,6 +137,11 @@ project:
         - file: w12-aberration-fitting/01-aberration-notation.md
         - file: w12-aberration-fitting/02-fitting-in-practice.md
         - file: w12-aberration-fitting/w12-assignment.md
+    - title: "W13: Wave Aberrations"
+      children:
+        - file: w13-wave-aberrations/01-wave-aberrations.md
+        - file: w13-wave-aberrations/02-contrast-transfer.md
+        - file: w13-wave-aberrations/w13-assignment.md
     - title: Appendices
       children:
         - file: appendices/background.md

@@ -90,3 +90,22 @@ W12 writes every term of the aberration function as $\mathrm{Re}[c_{jklm}\,\omeg
 The order is $j + k + l + m - 1$, the pattern repeats $|j - k|$ times around a cone of rays, and a round lens allows only terms with $(j - k) + (l - m) = 0$.
 For axial terms, $C_{nm} e^{im\phi_{nm}} = (n + 1)\, c_{jk00}$ with $n = j + k - 1$ and $m = |k - j|$; @tbl_w12_crosswalk converts the others.
 Chromatic terms, the same terms times $\delta^c$, are named with the suffix `_d{c}` in em-ray-tracer.
+
+(notation-wave-aberrations)=
+## Wave Aberrations
+
+From W13 on, the aberration function of W12, a length, is the wavefront error $W$, and $\chi = 2\pi W/\lambda$ is the phase it puts on the wave.
+With the spatial frequency $k = \alpha/\lambda$, this is abTEM's
+
+$$
+\chi(k, \phi) = \frac{2\pi}{\lambda} \sum_{n,m} \frac{1}{n+1}\, C_{nm}\, (\lambda k)^{n+1} \cos m(\phi - \phi_{nm}).
+$$
+
+| Symbol | Meaning | Elsewhere |
+|---|---|---|
+| $W$ | wavefront error, a length | $\chi$ in W12 |
+| $\chi$ | phase of the wavefront error | $-\gamma$ in Jacob and Arjen's book |
+| $\sin\chi$ | contrast transfer function of a weak phase object | $-\sin\gamma$ in the book |
+| $\sigma_f$ | standard deviation of the focus, $\kappa C_c\,\sigma_E/E$ | abTEM's `focal_spread` is $\sqrt2\,\sigma_f$ |
+| $\sigma_\theta$ | standard deviation of the illumination angle | abTEM's `angular_spread` is $\sqrt2\,\sigma_\theta$ (in mrad) |
+| $\ell_c$ | coherence length, $\lambda/2\pi\sigma_\theta$ | |
