@@ -5,7 +5,7 @@ numbering:
 ---
 
 :::{attention}
-Work in pairs and complete **all four** exercises.
+Work in pairs and complete all four exercises.
 Hand in one executed notebook (or a PDF of it) per pair on Brightspace, with your derivations as Markdown cells or scanned pages.
 Start from the [starter notebook](../notebooks/w04-assignment-starter.ipynb).
 :::
@@ -54,7 +54,7 @@ Overlapping fields are added together.
 
 The [EPFL TEM ray diagrams](https://www.epfl.ch/labs/lsme/tem-ray-diagrams/) (© 2025 Duncan T.L. Alexander, CC BY 4.0) show a column with three condenser lenses, a twin objective lens, and intermediate and projector lenses.
 
-1. Build the column from `ThinLens`, `Aperture` and `Plane` elements, reading positions and focal lengths off the diagrams, and trace ray diagrams for:
+1. Build the column from `ThinLens`, `Aperture`, and `Plane` elements, reading positions and focal lengths off the diagrams, and trace ray diagrams for:
    - TEM bright-field imaging;
    - TEM selected-area diffraction;
    - STEM with a bright-field detector.

@@ -12,8 +12,7 @@ The interactive textbook *Basic Principles of Biological Electron Microscopy* by
 This appendix summarizes the parts of it that are about imaging in general and leaves out those that are specific to biology and cryo-EM, such as sample preparation and three-dimensional reconstruction.
 Each section ends with links to the corresponding sections of the book, where you will find the full explanations.
 
-The summary is written in our own words and in the notation of this course.
-Where the book uses different symbols or sign conventions, we point this out.
+The summary is written in our own words and in the notation of this course, and where the book uses different symbols or sign conventions, we point this out.
 The book is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), except for some figures that it reproduces with permission. This appendix uses none of its figures.
 
 (background-lenses)=
@@ -26,7 +25,7 @@ $$
 $$
 
 The lateral magnification is the ratio of image height to object height, and the angular magnification is the ratio of the angles of a ray at the image and at the object.
-For a thin lens with the same medium on both sides, they are each other's inverse: an image that is demagnified ten times is formed by rays whose angles are ten times larger.
+For a thin lens with the same medium on both sides, they are each other's inverse, so an image that is demagnified ten times is formed by rays whose angles are ten times larger.
 In W04 we will see that this is a special case of the Helmholtz–Lagrange relation ([%s](#eq_helmholtz_lagrange)), which also holds for thick lenses and for lenses that change the electron energy.
 
 :::{note} Notation
@@ -115,12 +114,12 @@ Read more in the book: [Wide field versus scanning](https://interactivetextbooks
 ## The Scanning Electron Microscope
 
 An SEM column consists of the source, one or two condenser lenses with apertures, and an objective lens that forms the probe and houses the scan deflectors.
-The apertures set the current that reaches the specimen, which is many orders of magnitude smaller than the current the source emits: typical probe currents are tens of picoamperes to a few nanoamperes.
+The apertures set the current that reaches the specimen, which is many orders of magnitude smaller than the current the source emits, with typical probe currents of tens of picoamperes to a few nanoamperes.
 They also separate the column into sections that can be pumped to different vacuum levels.
 
 A few practical points recur throughout the course.
 
-- **Dwell time and pixel size.** The beam sweeps continuously, and the time over which the detector integrates the signal for one pixel is the dwell time. The pixel size is not the resolution: by the Nyquist criterion, the pixel should be at most half the smallest feature to be resolved, and pixels much smaller than half the probe add measurement time but no information.
+- **Dwell time and pixel size.** The beam sweeps continuously, and the time over which the detector integrates the signal for one pixel is the dwell time. The pixel size is not the resolution, and by the Nyquist criterion the pixel should be at most half the smallest feature to be resolved, and pixels much smaller than half the probe add measurement time but no information.
 - **Current and probe size.** More current shortens the dwell time, but it makes the probe larger, both through the source contribution (W02, W07) and through Coulomb interactions between the electrons, which spread the beam sideways and increase its energy spread (W08).
 - **Depth of field.** The small angles of an electron probe give a large depth of field, which is why SEM images of rough objects look sharp from front to back.
 - **Astigmatism.** A lens whose field is not perfectly round focuses more strongly in one direction than in the perpendicular one. Through focus, the probe is first a line in one direction and then in the other. Stigmators, quadrupole fields that add an astigmatism of their own, correct it (W10).
@@ -137,7 +136,7 @@ In a thick specimen, an electron scatters many times, and its path can only be f
 
 These interactions produce the signals that microscopes detect:
 
-- **Transmitted and elastically scattered electrons** leave a thin specimen at the bottom. They keep their phase relation with the incident wave, so they can interfere and form phase-contrast images and diffraction patterns. Inelastically scattered electrons cannot.
+- **Transmitted and elastically scattered electrons** leave a thin specimen at the bottom. Unlike inelastically scattered electrons, they keep their phase relation with the incident wave, so they can interfere and form phase-contrast images and diffraction patterns.
 - **Backscattered electrons** (BSE) are beam electrons that leave through the top surface after scattering through more than 90°. Their yield increases with atomic number, which gives compositional contrast, and they come from a depth set by the interaction volume.
 - **Secondary electrons** (SE) are specimen electrons knocked loose by inelastic scattering, with energies below 50 eV and mostly below a few eV. They escape only from the top few nanometers, which makes them sensitive to the topography of the surface. They are collected by an Everhart–Thornley detector, or pulled up through the objective lens to an in-lens detector.
 - **Characteristic X-rays** are emitted when an inner-shell vacancy is filled. Their energies identify the elements in the specimen, which is the basis of energy-dispersive X-ray spectroscopy (EDX). Braking radiation (bremsstrahlung) adds a continuous background. **Auger electrons** and **cathodoluminescence** come from related relaxation processes.
@@ -201,11 +200,11 @@ $$
 
 where the interaction constant $\sigma$ depends only on the beam energy: 0.73 mrad V$^{-1}$ Å$^{-1}$ at 200 keV.
 For small phase shifts, the wave leaving the specimen is $\psi \approx 1 + i\phi$, the **weak phase object** approximation.
-Its intensity is $|1 + i\phi|^2 \approx 1$: a phase object is invisible in a perfectly focused, aberration-free image.
+Its intensity is $|1 + i\phi|^2 \approx 1$, so a phase object is invisible in a perfectly focused, aberration-free image.
 
 The phase becomes visible because the scattered waves travel at an angle to the unscattered wave.
 A component of the specimen with spatial frequency $k$ scatters at an angle $\lambda k$, and over a distance $z$ it falls behind the unscattered wave by a phase $\pi\lambda z k^2$.
-Defocus and aberrations of the objective lens do the same, so the image contrast of a weak phase object is its phase multiplied by a factor that depends on $k$: the **contrast transfer function** (CTF).
+Defocus and aberrations of the objective lens do the same, so the image contrast of a weak phase object is its phase multiplied by a factor that depends on $k$, the **contrast transfer function** (CTF).
 In the book's notation, for a lens with defocus $\Delta f$ and spherical aberration $C_s$,
 
 $$
@@ -213,7 +212,7 @@ $$
 $$
 
 with $\Delta f > 0$ for underfocus.
-The CTF oscillates: some spatial frequencies are transferred with positive contrast, others with negative contrast, and some not at all.
+The CTF oscillates, so some spatial frequencies are transferred with positive contrast, others with negative contrast, and some not at all.
 In the power spectrum of an image of a thin amorphous film, these oscillations show up as **Thon rings**.
 The envelope $E(k)$ describes how partial spatial and temporal coherence, drift, and the detector damp the transfer at high spatial frequency, and so sets the information limit.
 A small amplitude-contrast term adds a constant phase to $\gamma$.

@@ -5,7 +5,7 @@ numbering:
 ---
 
 :::{attention}
-Work in pairs and complete **all four** exercises.
+Work in pairs and complete all four exercises.
 Hand in one executed notebook (or a PDF of it) per pair on Brightspace, with your derivations as Markdown cells or scanned pages.
 Start from the [starter notebook](../notebooks/w14-assignment-starter.ipynb).
 It provides Ronchigrams in the wave and the ray picture, the measurement of aberrations from shifts of the Ronchigram, diffractograms under tilted illumination, and the 300 kV objective of W13 with a misalignment.
@@ -35,7 +35,7 @@ It provides Ronchigrams in the wave and the ray picture, the measurement of aber
 ::::{exercise} Measuring and correcting
 :label: ex_w14_measure
 
-1. Run `measure_aberrations` for the example of the starter, then repeat it with other films (`seed`) and probe steps (`ds`). How much do the coefficients change? That spread is the precision of the method.
+1. Run `measure_aberrations` for the example of the starter, then repeat it with other films (`seed`) and probe steps (`ds`). How much do the coefficients change, and what does that say about the precision of the method?
 2. Close the loop: subtract the measured $C_{12}$, $C_{21}$, and $C_{23}$, as an ideal corrector would, measure again, and repeat three times. Plot the remaining coefficients against the round. Where does each stop, and why? Does averaging over several films help?
 3. Shift the objective by 5 µm with `fit_objective(shift=(5 * um, 0.0))`, make its Ronchigram at an underfocus of 2 µm with `Ronchigram(amax=15 * mrad, n=2048, film_correlation=0.7 * nm)`, and measure it with `ds=0.5 * nm` and `patch=64`. Compare the measured axial coma with the fit, and explain with W12 where it comes from. Why does the measurement fail at an underfocus of 1 µm?
 ::::

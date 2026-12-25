@@ -9,8 +9,7 @@ numbering:
     start: 2
 ---
 
-In the previous page we saw that a round lens images a point to a disk whose radius grows as the cube of the angle.
-Tracing rays tells us how big that disk is for one lens at one setting.
+On the previous page we saw that a round lens images a point to a disk whose radius grows as the cube of the angle, and tracing rays tells us how big that disk is for one lens at one setting.
 It would be more useful to have the coefficient as a formula, computed from the paraxial rays we already know, so that we can see which parts of the field contribute and how the coefficient scales.
 This page derives that formula, checks it against traced rays, and does the same for the chromatic aberration caused by the energy spread of the beam.
 Both coefficients feed directly into the probe size in W07.
@@ -56,8 +55,7 @@ Since $F_3$ is cubic, $F_3(\alpha h, \alpha h') = \alpha^3 F_3(h, h')$, and the 
 C_s = -\int_{z_o}^{z_i} \sqrt{\frac{\hat\varphi}{\hat\varphi_o}}\; h\, F_3(h, h', z)\, dz.
 :::
 
-This is the **spherical aberration coefficient**.
-We have recovered the scaling of @fig_w05_cubic: the miss distance grows as $\alpha^3$, and its coefficient is an integral over the paraxial axial ray.
+This is the **spherical aberration coefficient**, and with it we have recovered the scaling of @fig_w05_cubic, since the miss distance grows as $\alpha^3$ and its coefficient is an integral over the paraxial axial ray.
 
 (cs-integrals)=
 ## The Aberration Integrals
@@ -81,14 +79,11 @@ C_{s,o} = \frac{1}{16\sqrt{\varphi_o}} \int_{z_o}^{z_i} \sqrt{\varphi}\left[\lef
 Here $h$ is the axial ray with $h(z_o) = 0$ and $h'(z_o) = 1$, and the integrals run over the whole path from the object to the image, drift spaces included.
 The subscript $o$ is a reminder that $C_{s,o}$ multiplies the object-side angle $\alpha_o$ in @eq_cs_definition.
 
-> To compute $C_s$, we only need the axial field and one paraxial ray.
-> No non-paraxial tracing is required.
+> To compute $C_s$, we only need the axial field and one paraxial ray, without any non-paraxial tracing.
 
-A few things are worth noticing.
-The integrands are not unique: integrating by parts moves contributions from one term to another, and only the total has a physical meaning.
+The integrands are not unique, since integrating by parts moves contributions from one term to another, and only the total has a physical meaning.
 In the form of @eq_cs_magnetic, the term $h'^4/2$ does not involve the field, so the drift spaces contribute too, and the integral must include them.
-The field terms weigh $h^4$ and $h^2 h'^2$, so they are largest where the axial ray is far from the axis.
-This is why the aberration of a lens is dominated by the region where the beam is widest.
+The field terms weigh $h^4$ and $h^2 h'^2$, so they are largest where the axial ray is far from the axis, and the aberration of a lens is dominated by the region where the beam is widest.
 
 ### Object and Image Side
 
@@ -103,12 +98,11 @@ At equal potentials on both sides, the Helmholtz–Lagrange relation ([%s](#eq_h
 :::
 
 For a lens that demagnifies ten times, the image-side coefficient is $10^4$ times smaller than the object-side one, even though they describe the same disk.
-When we quote the $C_s$ of an objective lens, we refer it to the specimen side, where the angles are large: the image side when the lens forms a probe, and the object side when it forms an image.
+When we quote the $C_s$ of an objective lens, we refer it to the specimen side, where the angles are large, which is the image side when the lens forms a probe, and the object side when it forms an image.
 
 (through-focus)=
 ### Through Focus
 
-Where do the aberrated rays go?
 A ray with image-side angle $\alpha_i$ crosses the axis a distance $C_{s,i}\,\alpha_i^2$ before the Gaussian image, so the outer rays focus first.
 Together, the rays form an envelope, called the caustic, and the beam is narrowest not at the Gaussian image but upstream of it.
 
@@ -125,8 +119,7 @@ We return to this choice in W07, and for waves in W13.
 (cs-check)=
 ## Integral Against Ray Tracing
 
-em-ray-tracer can measure the coefficient directly.
-`fit_aberrations` fits the positions of non-paraxial rays at a plane to a polynomial in their launch slopes.
+em-ray-tracer can measure the coefficient directly with `fit_aberrations`, which fits the positions of non-paraxial rays at a plane to a polynomial in their launch slopes.
 Its coefficient `C30` is the term in $\alpha^3$, in the $C_{nm}$ notation we will use from W12 on (see the [notation appendix](#notation)).
 Before the fit, it removes the image rotation and inversion, so an uncorrected round lens has a positive `C30`.
 It refers the coefficient to the object-side slope and measures the deviation at the image, so
@@ -145,34 +138,29 @@ Image-side spherical aberration of Glaser (left) and Schiske (right) lenses with
 
 For the Glaser lens, @eq_cs_magnetic and the fit agree to within $10^{-5}$ over the whole range.
 For the Schiske lens, @eq_cs_electrostatic agrees to $5 \times 10^{-4}$ at 1 kV.
-That difference is not numerical.
-It is $5 \times 10^{-5}$ at 100 V and $5 \times 10^{-3}$ at 10 kV, proportional to the voltage, because the Scherzer integral is non-relativistic and em-ray-tracer is not.
+The difference is not numerical, since it is $5 \times 10^{-5}$ at 100 V and $5 \times 10^{-3}$ at 10 kV, proportional to the voltage, because the Scherzer integral is non-relativistic and em-ray-tracer is not.
 
 Both coefficients fall as the lenses get stronger, in part because a stronger lens forms its image closer to its center, where the field acts on a narrower beam.
-For the Glaser lens near $k^2 = 2$, the image-side $C_s$ is about $0.4a$.
-That is the right order of magnitude for an uncorrected objective lens, which has a half-width of a few millimeters and a $C_s$ of about a millimeter.
+For the Glaser lens near $k^2 = 2$, the image-side $C_s$ is about $0.4a$, which is the right order of magnitude for an uncorrected objective lens, with a half-width of a few millimeters and a $C_s$ of about a millimeter.
 
 (scherzer-theorem)=
 ## Scherzer's Theorem
 
-In @eq_cs_magnetic, the term in $BB''$ can be negative.
-It is tempting to look for a field profile that makes $C_s$ vanish.
-Scherzer showed that no such profile exists {cite:p}`10.1007/BF01349606`.
+In @eq_cs_magnetic, the term in $BB''$ can be negative, which suggests looking for a field profile that makes $C_s$ vanish, but Scherzer showed that no such profile exists {cite:p}`10.1007/BF01349606`.
 After further integrations by parts, the integrands of @eq_cs_magnetic and @eq_cs_electrostatic can be written as sums of squares, so they are positive for every field.
 The same holds for the chromatic aberration coefficient below.
 
 > **Scherzer's theorem.** A lens that is rotationally symmetric, static, free of space charge, and forms a real image always has positive spherical and chromatic aberration.
 
 Every way of correcting these aberrations breaks one of the assumptions.
-The correctors in modern microscopes give up rotational symmetry: they combine multipole lenses, which we meet in W09 and W10.
+The correctors in modern microscopes give up rotational symmetry, combining multipole lenses, which we meet in W09 and W10.
 Time-dependent fields, and charged foils or space charge in the beam, break the second and third assumptions.
-Electron mirrors get around the theorem differently: the electrons turn around, which our derivation, written for electrons moving forward along $z$, does not allow.
+Electron mirrors get around the theorem differently, because the electrons turn around, which our derivation, written for electrons moving forward along $z$, does not allow.
 
 (chromatic-aberration)=
 ## Chromatic Aberration
 
-No electron source is perfectly monochromatic.
-A Schottky emitter has an energy spread $\Delta E$ of about 0.7 eV and a cold field emitter about 0.3 eV.
+No electron source is perfectly monochromatic, and a Schottky emitter has an energy spread $\Delta E$ of about 0.7 eV and a cold field emitter about 0.3 eV.
 An electron with a slightly higher energy is focused slightly less, so it crosses the axis after the Gaussian image.
 
 We can find the size of the effect with the same perturbation approach.
@@ -196,22 +184,18 @@ C_{c,o} = \sqrt{\varphi_o} \int_{z_o}^{z_i} \frac{3}{8}\, \frac{\varphi'^2}{\var
 :::
 
 with the relative energy spread $\Delta\varphi_o/\varphi_o = \Delta E / E$.
-Both integrands are positive everywhere, as Scherzer's theorem promised.
+Both integrands are positive everywhere, as Scherzer's theorem requires.
 Referred to the image-side angle, $C_{c,i} = M^2 C_{c,o}$.
 
-> Chromatic aberration grows linearly with the angle and with the relative energy spread.
-> Spherical aberration grows with the cube of the angle.
-> At small angles, chromatic aberration therefore wins, which is why it limits low-voltage microscopes, where $\Delta E/E$ is large.
+> Chromatic aberration grows linearly with the angle and with the relative energy spread, and spherical aberration with the cube of the angle, so at small angles chromatic aberration dominates, which is why it limits low-voltage microscopes, where $\Delta E/E$ is large.
 
-Here the notebook traces one ray through the same lens at two beam voltages, $V(1 \pm \delta)$, and compares the separation at the image with @eq_cc_magnetic and @eq_cc_electrostatic.
+Here the notebook traces one ray through the same lens at two beam voltages, $V(1 \pm \delta)$, and compares the separation at the image with @eq_cc_magnetic and @eq_cc_electrostatic, which agree with it to within $5 \times 10^{-5}$.
 In W12 we fit chromatic aberration directly, from rays with an energy spread.
-They agree to within $5 \times 10^{-5}$.
 For the Glaser lens near $k^2 = 2$, $C_{c,i} \approx 0.66a$, comparable to $C_{s,i}$, as for real objective lenses.
 
 ## Fitting with em-ray-tracer
 
-Here is how the dots in @fig_w05_integral_vs_fit were computed.
-We trace a cone of rays at a small angle, so that the third-order term dominates the fifth, and fit the axial aberration basis at the paraxial image:
+The dots in @fig_w05_integral_vs_fit come from a cone of rays traced at a small angle, so that the third-order term dominates the fifth, and fitted with the axial aberration basis at the paraxial image:
 
 ```{code} python
 from em_ray_tracer import AberrationBasis, IntegratorParams, ODESolver, OpticalSystem, Plane, Rays, RayTracer

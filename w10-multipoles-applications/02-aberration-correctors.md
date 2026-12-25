@@ -9,23 +9,22 @@ numbering:
     start: 3
 ---
 
-In W05 we met [Scherzer's theorem](#scherzer-theorem): a lens that is rotationally symmetric, static, free of space charge, and forms a real image always has positive spherical and chromatic aberration.
-In W07 we saw what that costs: the probe of a microscope is limited by $C_s$ and $C_c$, not by the wavelength.
+In W05 we met [Scherzer's theorem](#scherzer-theorem), by which a lens that is rotationally symmetric, static, free of space charge, and forms a real image always has positive spherical and chromatic aberration.
+In W07 we saw the consequence, a probe limited by $C_s$ and $C_c$ rather than by the wavelength.
 A corrector gets around the theorem by giving up rotational symmetry, combining multipoles so that their aberrations cancel those of the round lenses.
 This page shows how the two kinds of spherical-aberration correctors in use today work, and checks one of them with em-ray-tracer.
 
 (round-from-multipoles)=
 ## Round Effects from Non-Round Elements
 
-The spherical aberration of a round lens is a round, third-order deviation, $\Delta w' \propto -|w|^2 w$ for a ray at height $w$, that bends the outer rays too strongly towards the axis.
+The spherical aberration of a round lens is a round, third-order deviation, $\Delta w' \propto -|w|^2 w$ for a ray at height $w$, that bends the outer rays too strongly toward the axis.
 To cancel it, we need an element that bends them away, by an amount that is the same in every direction.
-A single multipole cannot do this, because its field has $n$-fold symmetry.
-A combination of multipoles can, if their non-round parts cancel and a round remainder is left.
+A single multipole cannot do this, because its field has $n$-fold symmetry, but a combination of multipoles can, if their non-round parts cancel and leave a round remainder.
 
 (quadrupole-octupole)=
 ## Quadrupoles and Octupoles
 
-An octupole's field grows as $r^3$, like spherical aberration, but with four-fold symmetry: it pushes rays outwards along two directions and inwards along the two at 45° to them.
+An octupole's field grows as $r^3$, like spherical aberration, but with four-fold symmetry, pushing rays outward along two directions and inward along the two at 45° to them.
 Scherzer proposed in 1947 to use quadrupoles to make the beam astigmatic, so that it passes one octupole as a line along $x$, and another as a line along $y$.
 Each octupole then acts on the rays in one direction only, where its push can be made to oppose the round lens, and a third octupole at a round crossover takes care of what is left.
 Making this work took fifty years, because every element has to be aligned and stable to a small fraction of its strength.
@@ -34,13 +33,10 @@ At the end of the 1990s, a quadrupole–octupole corrector improved the resoluti
 (thick-hexapole)=
 ## The Thick Hexapole
 
-A hexapole is simpler.
-To first order in its strength, it only adds three-fold astigmatism, $A_2$: the triangle of W09.
-To second order, something new appears.
+A hexapole is simpler, since to first order in its strength it only adds three-fold astigmatism, $A_2$, the triangle of W09, but to second order it also gives a round term.
 
 Take a hexapole of length $L$ and integrated strength $K$, in which a ray obeys $w'' = -(K/L)\,\bar w^2$, as for em-ray-tracer's thin `Multipole(3, K)` spread over $L$.
-A ray enters parallel to the axis at $w_0$.
-To first order, it leaves with the slope $-K\bar w_0^2$, which is $A_2$.
+A ray that enters parallel to the axis at $w_0$ leaves, to first order, with the slope $-K\bar w_0^2$, which is $A_2$.
 Inside the hexapole, though, the ray has already moved by $-(K/L)z^2\bar w_0^2/2$ by the time it reaches depth $z$, and the hexapole acts on the moved ray.
 Putting the moved ray back into the equation and integrating again gives, at the exit,
 
@@ -49,7 +45,7 @@ Putting the moved ray back into the equation and integrating again gives, at the
 w' = -K\,\bar w_0^2 + \frac{K^2 L}{3}\,|w_0|^2 w_0 .
 :::
 
-The second term is round and third order, and it points away from the axis: the opposite of the spherical aberration of a round lens.
+The second term is round and third order, and it points away from the axis, opposite to the spherical aberration of a round lens.
 It grows with the square of the strength and with the length, so a thin hexapole does not have it.
 
 (hexapole-corrector)=
@@ -91,15 +87,14 @@ The spherical aberration of the pair follows @eq_hexapole_pair_c30, and the thre
 
 Replacing the thin objective by a Glaser lens with $f$ = 8.46 mm and $C_s$ = 166 mm, @eq_hexapole_k_star gives $K^*$ = 34 900 m$^{-2}$.
 At that strength, the traced column has $C_{30}$ = 3.4 µm, a correction to two parts in $10^5$.
-The correction is not free: the fifth-order spherical aberration $C_{50}$ grows from 3.9 m to 60 m.
+The fifth-order spherical aberration $C_{50}$ grows in the process, from 3.9 m to 60 m.
 In a corrected microscope, it is the fifth-order aberrations, and the stability of the many power supplies, that set the new limit on the aperture angle.
 
 (chromatic-correction)=
 ## Chromatic Aberration
 
-Neither corrector touches $C_c$.
-Its correction needs elements whose focusing depends on the electron energy in the opposite way to a round lens: combinations of electrostatic and magnetic quadrupoles, whose energy dependences differ like those of the deflectors on the [previous page](./01-deflectors-stigmators.md), or electron mirrors.
+Neither corrector changes $C_c$, and correcting it needs elements whose focusing depends on the electron energy in the opposite way to a round lens, such as combinations of electrostatic and magnetic quadrupoles, whose energy dependences differ like those of the deflectors on the [previous page](./01-deflectors-stigmators.md), or electron mirrors.
 Such correctors exist, but they are rarer and more complicated than spherical-aberration correctors.
 In W13 we see what limiting the energy spread instead does to the contrast transfer of a TEM.
 
-> Multipoles can do what round lenses cannot. A pair of thick hexapoles, separated by a $-1$ transfer, leaves only a round, negative spherical aberration that cancels the objective's.
+> Combinations of multipoles can correct what round lenses cannot, and a pair of thick hexapoles, separated by a $-1$ transfer, leaves only a round, negative spherical aberration that cancels the objective's.

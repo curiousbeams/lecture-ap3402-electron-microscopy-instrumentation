@@ -5,7 +5,7 @@ numbering:
 ---
 
 :::{attention}
-Work in pairs and complete **all four** exercises.
+Work in pairs and complete all four exercises.
 Hand in one executed notebook (or a PDF of it) per pair on Brightspace, with your derivations as Markdown cells or scanned pages.
 Start from the [starter notebook](../notebooks/w10-assignment-starter.ipynb).
 It provides the objective with an out-of-round defect of @fig_w10_stigmator, a hexapole field, the thin-lens corrector column of @fig_w10_hexapole, and an aberration fit at the probe.

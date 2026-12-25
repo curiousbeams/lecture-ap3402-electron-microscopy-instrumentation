@@ -9,8 +9,7 @@ numbering:
     start: 4
 ---
 
-Because the paraxial ray equation is linear, every element of a column maps the position and slope of a ray linearly onto new ones.
-That map is a matrix, and a whole column is a product of matrices.
+Because the paraxial ray equation is linear, every element of a column maps the position and slope of a ray linearly onto new ones, so each element is a matrix, and a whole column is a product of matrices.
 Ray diagrams built this way give an intuitive picture of a microscope: where the beam converges, where crossovers and images form, and how apertures limit the angles and the current.
 We will use them to model a scanning electron microscope with two condenser lenses, an objective lens, and two apertures.
 
@@ -57,20 +56,18 @@ You will use this in the assignment to derive the lens equation @eq_lens_equatio
 
 ### Apertures
 
-Apertures play a different role from lenses and drifts.
-They do not transform rays, they select which rays continue:
+Apertures play a different role from lenses and drifts, because instead of transforming rays they select which rays continue:
 
 - if $|r(z_\text{ap})| \le R$, the ray passes unchanged;
 - if $|r(z_\text{ap})| > R$, the ray is stopped.
 
-In a ray diagram, apertures clip the bundle.
-They set the beam current and the angles that reach the specimen, rather than any focusing.
+In a ray diagram, apertures clip the bundle, and they set the beam current and the angles that reach the specimen rather than any focusing.
 
 ### Beyond Two Dimensions
 
 A magnetic lens rotates the image, which mixes $x$ and $y$, so a full description needs a $4\times 4$ matrix acting on $(x, x', y, y')$.
 em-ray-tracer goes one step further and uses $6\times 6$ matrices acting on $(x, x', y, y', \delta, 1)$, where $\delta$ is the relative energy deviation of the ray.
-The constant 1 in the last entry makes a deflector a matrix too: a deflection by $\alpha_x$ adds $\alpha_x$ to $x'$ whatever the ray, which lives in the last column.
+The constant 1 in the last entry makes a deflector a matrix too, because a deflection by $\alpha_x$ adds $\alpha_x$ to $x'$ whatever the ray, which is an entry in the last column.
 For a round system without deflectors, the top-left $2\times 2$ block is the matrix of @eq_transfer_matrix_rays.
 
 ## A Scanning Electron Microscope
@@ -107,8 +104,7 @@ trace.transmission("specimen")          # the fraction of the rays that reach th
 system.transfer_map(0.0, 1.5).matrix    # the 6 x 6 system matrix
 ```
 
-An aperture does not delete the rays it stops.
-It marks them in a mask, `alive`, that travels with the rays, so that every array keeps one row per ray from source to specimen.
+An aperture does not delete the rays it stops, but marks them in a mask, `alive`, that travels with the rays, so that every array keeps one row per ray from source to specimen.
 
 :::{figure} #fig-w04-sem-column
 :label: fig_w04_sem_column
@@ -117,9 +113,8 @@ C1 forms a crossover just below it, C2 images that crossover above the objective
 The spray and objective apertures stop the outer rays, and only 22% of the fan reaches the specimen.
 :::
 
-For this column, the system matrix from the source to the specimen has $B \approx 0$ and $A = -0.077$.
-The specimen plane is an image of the source, demagnified 13 times.
-In W07 we will see why that demagnification matters: the size of the probe can be no smaller than the demagnified image of the source.
+For this column, the system matrix from the source to the specimen has $B \approx 0$ and $A = -0.077$, so the specimen plane is an image of the source, demagnified 13 times.
+That demagnification matters in W07, because the probe can be no smaller than the demagnified image of the source.
 
 ## Interactive Electron Columns
 
@@ -153,7 +148,7 @@ This principle of reciprocity means that a bright-field STEM image recorded with
 
 Things to try:
 
-1. **Read the STEM column upwards** with the toggle, so that the two columns line up plane for plane. Which plane of the STEM column corresponds to the source of the TEM column?
+1. **Read the STEM column upward** with the toggle, so that the two columns line up plane for plane. Which plane of the STEM column corresponds to the source of the TEM column?
 2. **Change the beam direction.** A tilted parallel beam in the TEM corresponds to which part of the bright-field disc in the STEM detector plane?
 3. **Use the preset modes** of the electron-column widget above to switch between TEM imaging and diffraction, and predict which STEM detector plane each one corresponds to.
 

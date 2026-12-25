@@ -5,7 +5,7 @@ numbering:
 ---
 
 :::{attention}
-Work in pairs and complete **all four** exercises.
+Work in pairs and complete all four exercises.
 Hand in one executed notebook (or a PDF of it) per pair on Brightspace, with your derivations as Markdown cells or scanned pages.
 Start from the [starter notebook](../notebooks/w05-assignment-starter.ipynb), which provides the paraxial tracing helper used on the W05 pages.
 :::

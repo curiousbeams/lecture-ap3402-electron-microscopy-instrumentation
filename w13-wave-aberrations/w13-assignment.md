@@ -5,7 +5,7 @@ numbering:
 ---
 
 :::{attention}
-Work in pairs and complete **all four** exercises.
+Work in pairs and complete all four exercises.
 Hand in one executed notebook (or a PDF of it) per pair on Brightspace, with your derivations as Markdown cells or scanned pages.
 Start from the [starter notebook](../notebooks/w13-assignment-starter.ipynb).
 It provides the aberration function in abTEM's notation, round probes by a Hankel transform, probes of any symmetry and images of weak phase objects by Fourier transforms, and the 300 kV Glaser objective of the [CTF page](./02-contrast-transfer.md).

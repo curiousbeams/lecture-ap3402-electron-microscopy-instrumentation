@@ -20,8 +20,7 @@ em-ray-tracer accepts an axial profile in two forms.
 `RoundFieldLens.from_axial_analytical` takes a function of $z$ written with `torch` operations and differentiates it by automatic differentiation.
 The boundary-element solution is such a function, @eq_bem_axial, so its derivatives in em-ray-tracer are exact.
 
-The potential depends linearly on the electrode voltages.
-One solution with 1 V on the middle electrode therefore serves every excitation: `axial_torch(scale=V_m)` multiplies it by $V_m$.
+The potential depends linearly on the electrode voltages, so one solution with 1 V on the middle electrode serves every excitation, and `axial_torch(scale=V_m)` multiplies it by $V_m$.
 For a magnetic lens solved for the scalar potential, `axial_torch(scale=-MU0 * NI, derivative=1)` returns the axial field $B(z) = -\mu_0 NI\, \psi_1'(z)$, with $\psi_1$ the solution for one ampere-turn.
 
 ```{code} python
@@ -64,7 +63,7 @@ Changing the beam potential by a small relative amount moves the focal plane by
 which defines the **asymptotic chromatic aberration coefficient** $C_{c,\infty}$.
 A ray at angle $\alpha$ then misses the focal plane by $C_{c,\infty}\,\alpha\,\Delta\hat\Phi_0/\hat\Phi_0$, the same form as @eq_cc_magnetic.
 
-We measure $C_{s,\infty}$ the way the reader's appendix describes: trace rays at increasing heights and fit @eq_cs_asymptotic.
+We measure $C_{s,\infty}$ the way the reader's appendix describes, by tracing rays at increasing heights and fitting @eq_cs_asymptotic.
 @fig_w06_cs_fit shows this for the einzel lens of W03 with the middle plate at −8 kV and a 10 kV beam.
 The miss distance grows as $\alpha^3$, and plotting $\Delta r/\alpha^3$ against $\alpha^2$ gives a straight line whose intercept is $C_{s,\infty}$ = 640 mm and whose slope is the fifth-order coefficient.
 The lens has $f$ = 13.2 mm and $C_{c,\infty}$ = 42.7 mm.
@@ -85,8 +84,7 @@ C_{s,i} = (1 + |M|)^4\, C_{s,\infty},
 C_{c,i} = (1 + |M|)^2\, C_{c,\infty}.
 :::
 
-The second relation follows from the thin-lens equation.
-The first we can check with em-ray-tracer: for a weak Glaser lens ($f = 36a$), the fitted image-side `C30` agrees with $(1 + |M|)^4 C_{s,\infty}$ to 0.1% from $|M|$ = 0.04 all the way to $|M|$ = 1, where the coefficient is sixteen times the asymptotic one.
+The second relation follows from the thin-lens equation, and the first we can check with em-ray-tracer, since for a weak Glaser lens ($f = 36a$), the fitted image-side `C30` agrees with $(1 + |M|)^4 C_{s,\infty}$ to 0.1% from $|M|$ = 0.04 all the way to $|M|$ = 1, where the coefficient is sixteen times the asymptotic one.
 A lens used at unit magnification is much worse than the same lens focusing a parallel beam.
 
 (how-accurate)=
@@ -101,14 +99,12 @@ Solving the same lens with `FDGrid` and passing the axial samples to em-ray-trac
 | 0.050 mm | −0.39% | −0.95% | −0.32% |
 | 0.025 mm | −0.19% | −0.48% | −0.16% |
 
-The errors halve when $h$ halves, so they fall as $h$, not as $h^2$ as in @fig_w06_convergence.
-The difference is the geometry.
+The errors halve when $h$ halves, so they fall as $h$, not as $h^2$ as in @fig_w06_convergence, because of the geometry.
 The two-tube lens has no corners, but the einzel plates have sharp ones, where the potential varies too rapidly for a regular grid to follow, and the error made there spreads to the axis.
 Grading the mesh near corners, as finite-element programs do, or rounding the corners, as real electrodes have, restores the faster convergence.
 
 The reader puts the agreement between simulations and measurements at a few percent for the excitation at which a lens focuses, and within ten percent for $C_s$.
-Numerical error of the size in the table is well below that.
-Imperfect machining and alignment, which we have ignored, are usually the larger effects.
+Numerical error of the size in the table is well below that, and imperfect machining and alignment, which we have ignored, are usually the larger effects.
 
 (einzel-modes)=
 ## Decelerating or Accelerating?
@@ -124,12 +120,10 @@ Asymptotic spherical aberration (left) and chromatic aberration relative to the 
 
 At the same focal length, the accelerating lens has several times less spherical aberration and between a third and a fifth of the chromatic aberration.
 For $f \approx 7.4$ mm, for example, the accelerating lens has $C_{s,\infty}$ = 21 mm and $C_{c,\infty}$ = 5.1 mm, and the decelerating one 138 mm and 28 mm.
-In the decelerating lens, the electrons pass the region where the field acts on them at low energy, where a given relative energy change matters most.
-In the accelerating lens they pass it fast.
-The price is the voltage: for $f \approx 7.4$ mm with a 10 kV beam, the accelerating lens needs +60 kV on its middle plate, while the decelerating lens needs −9.5 kV.
+In the decelerating lens, the electrons pass the region where the field acts on them at low energy, where a given relative energy change matters most, while in the accelerating lens they pass it fast.
+The accelerating lens needs a higher voltage, +60 kV on its middle plate for $f \approx 7.4$ mm with a 10 kV beam, against −9.5 kV for the decelerating lens.
 
-That voltage has to be held off across the gaps.
-On the surface of a conductor the field is normal to it and equal to $\sigma/\varepsilon_0$, so the boundary-element charges give the surface field directly.
+That voltage has to be held off across the gaps, and since on the surface of a conductor the field is normal to it and equal to $\sigma/\varepsilon_0$, the boundary-element charges give the surface field directly.
 On the flat faces of the middle plate it is 0.34 V/mm per volt, the voltage divided by the 3 mm gap.
 At the sharp corners of the bore the computed field is ten times larger, and it grows further as the panels are refined, because the field at a perfectly sharp edge is infinite.
 Real electrodes are rounded, and as a rule of thumb the field between electrodes in vacuum should stay below about 10 kV/mm.
@@ -151,15 +145,14 @@ Beyond that the rays cross the axis inside the field and are bent back, and the 
 Near the minimum, $C_{s,\infty}$ and $C_{c,\infty}$ are both close to the focal length.
 
 The reader gives two rules for weak magnetic lenses: $C_c$ approaches $f$, and $C_s$ approaches $2.4 f^3/(S^2 + 0.45\,d^2)$.
-The first holds well: at the weakest excitations we traced, $C_{c,\infty}/f$ = 0.996.
+The first holds well, with $C_{c,\infty}/f$ = 0.996 at the weakest excitations we traced.
 The second gets the scaling right, since the traced $C_{s,\infty}$ grows as $f^3$, but for these pole pieces the prefactor is 1.70 instead of 2.4.
 Prefactors like this depend on the shape of the pole pieces, which is one reason to compute rather than estimate.
 
 At the minimum focal length, the peak field is 0.7 T, well below saturation.
 Now scale every dimension of the lens by a factor $s$ and keep the excitation.
-The field becomes $1/s$ times stronger and $s$ times shorter, so $B_0^2 a^2$, which sets the focusing, is unchanged: the lens focuses the same way in units of its own size, with $f$, $C_s$ and $C_c$ all multiplied by $s$, while the peak field is divided by $s$.
-Saturation at about 2 T therefore stops us at $s \approx 0.35$: a bore of 3.5 mm and a minimum focal length of about 2 mm at 200 kV, with $C_s$ and $C_c$ of the same size.
-These are the coefficients of real objective lenses.
+The field becomes $1/s$ times stronger and $s$ times shorter, so $B_0^2 a^2$, which sets the focusing, is unchanged, so the lens focuses the same way in units of its own size, with $f$, $C_s$, and $C_c$ all multiplied by $s$, while the peak field is divided by $s$.
+Saturation at about 2 T therefore stops us at $s \approx 0.35$, a bore of 3.5 mm and a minimum focal length of about 2 mm at 200 kV, with $C_s$ and $C_c$ of the same size, which are the coefficients of real objective lenses.
 
 > Smaller lenses have smaller aberrations, until the field they need saturates the iron or breaks down the vacuum.
 

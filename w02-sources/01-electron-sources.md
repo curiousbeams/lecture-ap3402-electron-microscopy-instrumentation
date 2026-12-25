@@ -5,8 +5,7 @@ numbering:
   enumerator: W02.%s
 ---
 
-Every electron microscope starts with an electron source.
-In W01 we saw that a scanning microscope needs current in a small probe to image quickly, and that a TEM needs a well-collimated beam to show phase contrast.
+Every electron microscope starts with an electron source, and in W01 we saw that a scanning microscope needs current in a small probe to image quickly, and that a TEM needs a well-collimated beam to show phase contrast.
 Both requirements are set by one property of the source, its brightness.
 This page introduces the parameters that describe a source, shows why brightness is the one that matters, and compares the four source types in use today.
 
@@ -18,13 +17,12 @@ To get them into the vacuum, we have to give them that energy or let them tunnel
 Electron sources use three ways of doing this.
 
 - **Thermionic emission.** Heat the cathode until the high-energy tail of the electron distribution clears the barrier. A tungsten hairpin runs at about 2700 K, and a LaB$_6$ crystal, with its lower work function, at about 1800 K.
-- **Field emission.** Apply a field of several volts per nanometer to a sharp tip, so that the barrier becomes thin enough for electrons to tunnel through it at room temperature. This is the cold field emitter.
-- **Schottky emission.** Combine both: a heated tip in a strong field, which lowers the barrier (the Schottky effect) without making it thin enough to tunnel through.
+- **Field emission.** Apply a field of several volts per nanometer to a sharp tip, so that the barrier becomes thin enough for electrons to tunnel through it at room temperature, as in a cold field emitter.
+- **Schottky emission.** Combine both, with a heated tip in a strong field, which lowers the barrier (the Schottky effect) without making it thin enough to tunnel through.
 
 Photoemission, where a laser pulse supplies the energy, is used for time-resolved microscopy but is not discussed here.
 
-Around the emitter sits an electron gun.
-An extractor (or anode) at a few kilovolts positive pulls the electrons into a beam.
+The emitter sits in an electron gun, where an extractor (or anode) at a few kilovolts positive pulls the electrons into a beam.
 Between the two, a Wehnelt (thermionic sources) or suppressor (Schottky sources) electrode at a negative potential pushes back the electrons emitted from where we do not want them.
 A gun lens and an accelerator then bring the beam to its final energy, and alignment coils point it down the column.
 
@@ -54,13 +52,10 @@ B = \frac{d^2 I}{dA\, d\Omega},
 
 where $d^2 I$ is the current that passes through a small area $dA$ within a small solid angle $d\Omega$, in A m$^{-2}$ sr$^{-1}$.
 
-An aperture changes neither the current density nor the angular density of the rays it lets through.
-It only reduces the area or the angle, and the current with it, so it leaves $B$ unchanged.
-A lens does not change $B$ either: if it demagnifies a source image, the area shrinks and the solid angle grows by the same factor.
-We will prove this in W04, as the Helmholtz–Lagrange relation ([%s](#eq_helmholtz_lagrange)).
+An aperture changes neither the current density nor the angular density of the rays it lets through, but only reduces the area or the angle, and the current with it, so it leaves $B$ unchanged.
+A lens does not change $B$ either, because if it demagnifies a source image, the area shrinks and the solid angle grows by the same factor, as we will prove in W04 with the Helmholtz–Lagrange relation ([%s](#eq_helmholtz_lagrange)).
 
-Acceleration does change $B$.
-The transverse momentum of an electron is unchanged by a field along the axis, while its longitudinal momentum grows, so its angle shrinks as $1/p$ and the solid angle as $1/p^2$.
+Acceleration does change $B$, because the transverse momentum of an electron is unchanged by a field along the axis, while its longitudinal momentum grows, so its angle shrinks as $1/p$ and the solid angle as $1/p^2$.
 With $p^2 = 2me\hat\Phi$, the quantity that is conserved through the whole column is the **reduced brightness**
 
 :::{math}
@@ -75,7 +70,7 @@ The reader defines $B_r = B/\Phi$, which is the same at low voltage and 20% larg
 :label: fig_w02_phase_space
 Rays from a source of 10 µm rms size and 2 mrad half-angle, plotted as points in the $(x, x')$ plane at the source and at its image, demagnified three times by a thin lens.
 The lens shrinks the cloud in $x$ and stretches it in $x'$, so the density of points is unchanged.
-An aperture right after the lens removes 38% of the rays (grey), but the density of the remaining points is again unchanged.
+An aperture right after the lens removes 38% of the rays (gray), but the density of the remaining points is again unchanged.
 The rays were traced with em-ray-tracer.
 :::
 
@@ -84,8 +79,7 @@ Each ray is a point in the space of positions and slopes, its phase space, and t
 A theorem of classical mechanics, Liouville's theorem, says that this density cannot change along the beam, as long as the electrons only feel the fields of the optics and not each other.
 Apertures can cut away parts of the cloud, and lenses can reshape it, but nothing in the optics can compress it.
 
-> Reduced brightness is set by the source and conserved through the column.
-> No lens or aperture can increase it.
+> Reduced brightness is set by the source and conserved through the column, and no lens or aperture can increase it.
 
 Only two effects change it: Coulomb interactions between electrons (W08), which heat the beam, and energy filtering, which removes electrons from within the cloud.
 
@@ -105,8 +99,7 @@ A 0.1 nm probe at a semi-angle of 20 mrad can then carry at most about 0.2 nA.
 Halving the probe diameter costs a factor of four in current, and so does halving the angle.
 In W07 we will see that aberrations limit how large $\alpha$ can be, which makes @eq_probe_current the starting point of every probe-forming calculation.
 
-In practice, a probe does not have sharp edges, and the reader defines a practical brightness with the diameter that contains 50% of the current, the FW50.
-We will use this definition from W07 on.
+In practice, a probe does not have sharp edges, and the reader defines a practical brightness with the diameter that contains 50% of the current, the FW50, which we use from W07 on.
 
 (energy-spread)=
 ## Energy Spread

@@ -5,9 +5,9 @@ numbering:
 ---
 
 :::{attention}
-Work in pairs and complete **all four** exercises.
+Work in pairs and complete all four exercises.
 Hand in one executed notebook (or a PDF of it) per pair on Brightspace, with your derivations as Markdown cells or scanned pages.
-Start from the [starter notebook](../notebooks/w07-assignment-starter.ipynb), which provides the wavelength, the relativistic potential, a FW50 function for traced rays, and the Glaser objective used below.
+Start from the [starter notebook](../notebooks/w07-assignment-starter.ipynb), which provides the wavelength, the relativistic potential, an FW50 function for traced rays, and the Glaser objective used below.
 :::
 
 ## Derivations
@@ -26,8 +26,8 @@ Start from the [starter notebook](../notebooks/w07-assignment-starter.ipynb), wh
 ::::{exercise} A probe-size calculator
 :label: ex_w07_calculator
 
-Implement @eq_source_image to @eq_barth_kruit as a function of the half-angle, the current, the beam voltage, the brightness, the energy spread, $C_s$ and $C_c$.
-Take a Schottky source with $d_v$ = 30 nm, $B_r = 10^8$ A m$^{-2}$ sr$^{-1}$ V$^{-1}$ and a FW50 energy spread of 1 eV, at 80 kV, with $C_s$ = 1 mm and $C_c$ = 2 mm.
+Implement @eq_source_image to @eq_barth_kruit as a function of the half-angle, the current, the beam voltage, the brightness, the energy spread, $C_s$, and $C_c$.
+Take a Schottky source with $d_v$ = 30 nm, $B_r = 10^8$ A m$^{-2}$ sr$^{-1}$ V$^{-1}$, and an FW50 energy spread of 1 eV, at 80 kV, with $C_s$ = 1 mm and $C_c$ = 2 mm.
 
 1. Compute all four contributions and the probe size for $\alpha$ = 10 mrad and a source-to-probe magnification of 1/150. What is the current?
 2. At that current, plot the contributions and the probe size against $\alpha$, and find the best angle. Which contributions balance there?
@@ -41,7 +41,7 @@ Take a Schottky source with $d_v$ = 30 nm, $B_r = 10^8$ A m$^{-2}$ sr$^{-1}$ V$^
 The starter notebook sets up a Glaser objective at 30 kV that images a point $30a$ upstream, as in @fig_w07_fw50_trace.
 
 1. Reproduce the left panel of @fig_w07_fw50_trace. Repeat with a cone in which every ring of rays of the same width in angle carries the same current, so that the current density is highest near the axis. Does the 0.18 change? Why does the way you fill the cone matter for the FW50 but not for the disc of least confusion?
-2. Give the source a size: replace the point object by object points spread as a two-dimensional Gaussian, so that their image alone has a FW50 equal to the spherical aberration's 0.18 $C_s\alpha^3$. Trace the probe and find its smallest FW50 through focus. Compare with the 1.3-power rule of @eq_barth_kruit (without diffraction) and with addition in quadrature. Repeat for a source image twice and half as large.
+2. Give the source a size: replace the point object by object points spread as a two-dimensional Gaussian, so that their image alone has an FW50 equal to the spherical aberration's 0.18 $C_s\alpha^3$. Trace the probe and find its smallest FW50 through focus. Compare with the 1.3-power rule of @eq_barth_kruit (without diffraction) and with addition in quadrature. Repeat for a source image twice and half as large.
 3. Do the same with the RMS diameter instead of the FW50. Show that for the RMS diameter, addition in quadrature is exact. (Hint: what is the variance of the sum of two independent random variables?)
 4. Why can ray tracing not check the 0.54 of the diffraction term, or the fourth-power rule between diffraction and spherical aberration? What would you need instead?
 ::::
@@ -49,12 +49,12 @@ The starter notebook sets up a Glaser objective at 30 kV that images a point $30
 ::::{exercise} A low-voltage SEM
 :label: ex_w07_sem
 
-A Schottky source with $d_v$ = 30 nm, $B_r = 10^8$ A m$^{-2}$ sr$^{-1}$ V$^{-1}$ and a FW50 energy spread of 1 eV is extracted at 5 kV.
+A Schottky source with $d_v$ = 30 nm, $B_r = 10^8$ A m$^{-2}$ sr$^{-1}$ V$^{-1}$, and an FW50 energy spread of 1 eV is extracted at 5 kV.
 The gun lens is a thin electrostatic lens with source-side coefficients $C_{s,g} = C_{c,g}$ = 5 mm.
 The objective has target-side coefficients $C_s = C_c$ = 5 mm, the final beam energy is 5 keV, and the probe current is 100 pA.
 
 1. Find the best half-angle and the probe size, first without and then with the gun lens, using @eq_gun_lens. Which contribution dominates, and what is the source-to-probe magnification?
 2. Derive @eq_gun_lens from the Helmholtz–Lagrange relation, @eq_helmholtz_lagrange.
-3. Replace the source by a cold field emitter with $d_v$ = 2 nm, $B_r = 10^9$ A m$^{-2}$ sr$^{-1}$ V$^{-1}$ and a FW50 energy spread of 0.3 eV, behind the same gun lens. How much smaller is the probe at 100 pA? Above which current does the gun lens add more than 10% to the probe size?
+3. Replace the source by a cold field emitter with $d_v$ = 2 nm, $B_r = 10^9$ A m$^{-2}$ sr$^{-1}$ V$^{-1}$, and an FW50 energy spread of 0.3 eV, behind the same gun lens. How much smaller is the probe at 100 pA? Above which current does the gun lens add more than 10% to the probe size?
 4. Keep the Schottky source and change the final beam energy to 1 keV and to 30 keV, with the same lenses. Plot the probe size at 100 pA against the beam energy. In W08 we will add the Coulomb interactions in the column to this calculation.
 ::::

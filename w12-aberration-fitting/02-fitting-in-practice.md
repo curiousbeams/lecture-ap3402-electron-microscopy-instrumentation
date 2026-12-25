@@ -16,8 +16,7 @@ Then we use it on two problems that matter in a real column: a misaligned lens a
 (least-squares-fit)=
 ## A Linear Least-Squares Problem
 
-Every term of @eq_four_index_deviation is linear in the real and imaginary parts of its coefficient.
-The fit is therefore a linear least-squares problem.
+Every term of @eq_four_index_deviation is linear in the real and imaginary parts of its coefficient, so the fit is a linear least-squares problem.
 Each ray contributes two rows, the $x$ and $y$ of its deviation at the image, and each real parameter is a column, its deviation for every ray.
 em-ray-tracer solves this system by a QR factorization, which also gives two measures of quality:
 
@@ -32,9 +31,7 @@ fit = tracer.fit_aberrations(basis, plane="image", rotation="larmor", reference=
 fit.uncertainty["o12w10"], fit.significant()
 ```
 
-The uncertainty is the standard error of a least-squares fit, which assumes the residual is noise.
-For traced rays it is not.
-The residual is what the basis leaves out, and that is systematic, as we will see.
+The uncertainty is the standard error of a least-squares fit, which assumes the residual is noise, but for traced rays the residual is what the basis leaves out, which is systematic, as we will see below.
 
 (choosing-the-bundle)=
 ## Choosing the Rays
@@ -42,22 +39,20 @@ The residual is what the basis leaves out, and that is systematic, as we will se
 For the Glaser lens of W11, `full(3)` has 29 terms and 55 real parameters, against eight for the round lens.
 Three things decide whether a fit to these terms can be trusted.
 
-**The rays must tell the terms apart.**
-W11's bundle, two rings of four object points, is too symmetric: on it, some of the cubic distortion-like terms take the same values at every point, and no fit can separate them.
-em-ray-tracer refuses the fit and names the terms it cannot constrain.
-A sunflower spiral of 25 object points has no such symmetry.
+**Separating the terms.**
+W11's bundle, two rings of four object points, is too symmetric, because on it some of the cubic distortion-like terms take the same values at every point, and no fit can separate them.
+em-ray-tracer then raises an error that names the terms it cannot constrain, and a sunflower spiral of 25 object points, which has no such symmetry, avoids the problem.
 
-**The expansion point matters.**
-By default, the fit measures slopes and positions from the mean of the input rays.
-The 25 points of the spiral have their mean about 1 µm from the axis.
-About that point, the round lens looks misaligned: 15 terms are significant, 8 of which a round lens forbids, such as two-fold astigmatism and axial coma.
+**The expansion point.**
+By default, the fit measures slopes and positions from the mean of the input rays, which for the 25 points of the spiral lies about 1 µm from the axis.
+About that point, the round lens looks misaligned, with 15 significant terms, 8 of which a round lens forbids, such as two-fold astigmatism and axial coma.
 They are real, but they describe the same lens seen from 1 µm off its axis.
 About the axis, with `reference=(0, 0)`, only the 7 terms the round lens allows remain, and every other term is within 1.4 uncertainties of zero.
 Through the factors of @tbl_w12_crosswalk, those 7 agree with the `round_lens` fit of W11.
 
-**Leaving out an order biases the rest.**
+**Truncation.**
 @fig_w12_leakage fits an on-axis cone at the Gaussian image with third- and fifth-order bases, as the aperture opens.
-The third-order fit drifts: at 14 mrad its $C_{30}$ is 1.9 % too large and it reports a defocus of $-5.2$ µm, while the fifth-order fit keeps $C_{30}$ constant to $2\times10^{-4}$ and its defocus below 30 nm.
+The third-order fit drifts, and at 14 mrad its $C_{30}$ is 1.9 % too large and it reports a defocus of $-5.2$ µm, while the fifth-order fit keeps $C_{30}$ constant to $2\times10^{-4}$ and its defocus below 30 nm.
 The fifth-order spherical aberration has leaked into the terms that were fitted.
 The error bars of the third-order fit stay about 20 times smaller than the bias, so the spurious defocus looks significant at 19 uncertainties.
 
@@ -66,18 +61,17 @@ The error bars of the third-order fit stay about 20 times smaller than the bias,
 $C_{30}$ (left) and $C_{10}$ (right) of the Glaser lens fitted to an on-axis cone at the Gaussian image with bases of third (green, with error bars) and fifth order (orange), against the aperture semi-angle.
 :::
 
-A square grid of object points shows a milder form of the same thing: its four-fold symmetry lets the left-out fifth order leak into terms that repeat four times around the field, and two terms that a round lens forbids reach six uncertainties.
+A square grid of object points shows a milder form of the same bias, because its four-fold symmetry lets the left-out fifth order leak into terms that repeat four times around the field, and two terms that a round lens forbids reach six uncertainties.
 
 > The uncertainty of a fit says how well the rays determine a coefficient within the basis, not whether the basis is right. To check a fit, refit with the next order, a smaller aperture, or different rays, and see how far the numbers move.
 
 (parasitic-aberrations)=
 ## Parasitic Aberrations of a Misaligned Lens
 
-Every em-ray-tracer component takes a `shift` and a `tilt`.
-Let's shift the Glaser lens by $s$ and fit the axial basis to a cone from the axis.
+Every em-ray-tracer component takes a `shift` and a `tilt`, so let's shift the Glaser lens by $s$ and fit the axial basis to a cone from the axis.
 In the frame of the lens, the object point now sits at $-s$, so the cone is an off-axial bundle, and W11's coefficients predict what it shows: axial coma $|C_{21}| = 3|c_\mathrm{coma}|\,s$, two-fold astigmatism $|C_{12}| = |c_\mathrm{ast}|\,s^2$, and a defocus $c_\mathrm{curv}s^2$.
 The traced fits agree with all three to $10^{-4}$, and @fig_w12_parasitic shows the axial coma.
-A shift of only 10 µm gives 3.4 mm of axial coma, whose comet is 3.4 nm long at 1 mrad, a third of the 11 nm blur of spherical aberration; at smaller angles it wins, because it grows only as $\alpha^2$.
+A shift of only 10 µm gives 3.4 mm of axial coma, whose comet is 3.4 nm long at 1 mrad, a third of the 11 nm blur of spherical aberration, and at smaller angles the coma dominates, because it grows only as $\alpha^2$.
 
 :::{figure} #fig-w12-parasitic
 :label: fig_w12_parasitic
@@ -88,10 +82,10 @@ The dotted line on the right is a shift that puts the object point at the same o
 Tilting the lens about its center, at $z_c$ = 50 mm from the object, also puts the object point off the lens's axis, at $t z_c$.
 But it also turns every bundle toward the center of the lens, which is the aperture position of @ex_w11_stop_shift.
 There the isotropic coma nearly cancels against the spherical aberration, and the axial coma is $3|c_\mathrm{coma} - C_{30}/z_c|\,t z_c$, mostly the anisotropic coma that no aperture removes.
-The traced fits follow this to four digits: 0.82 mm per mrad of tilt, twenty times less than a shift with the same offset.
-Which way the beam meets the lens matters as much as where, and W14 measures the axial coma of a misaligned column from its images.
+The traced fits follow this to four digits, with 0.82 mm per mrad of tilt, twenty times less than a shift with the same offset.
+The direction in which the beam meets the lens therefore matters as much as the position, and W14 measures the axial coma of a misaligned column from its images.
 
-> A lens out of line shows axial aberrations that its off-axial coefficients predict: a shifted lens sees the beam as an object point off its axis.
+> A misaligned lens shows axial aberrations that its off-axial coefficients predict, because in the frame of a shifted lens the beam comes from an object point off its axis.
 
 (fitting-chromatic)=
 ## Chromatic Aberration
@@ -109,8 +103,7 @@ fit["C10_d1"], fit.significant()
 The significant terms are $C_{30}$, the chromatic defocus `C10_d1`, and `C30_d1`, the change of spherical aberration with energy, plus a defocus of 0.4 nm that only just passes the threshold of three uncertainties.
 `C10_d1` = −0.1258 m is negative because a faster electron is focused less and has not yet crossed the axis at the image plane.
 The $C_c$ of @eq_cc_magnetic in W05 is defined by the relative change of $\hat\Phi_0$ rather than of the kinetic energy, so $C_{10,\delta} = -\kappa\,|M|\,C_{c,o}$.
-This gives $C_{c,o}$ = 75.92 mm, the same as the integral of @eq_cc_magnetic to $7\times10^{-9}$, and $C_{c,i} = M^2 C_{c,o}$ = 204 mm on the image side.
-The two-voltage measurement of W05 is no longer needed.
+This gives $C_{c,o}$ = 75.92 mm, the same as the integral of @eq_cc_magnetic to $7\times10^{-9}$, and $C_{c,i} = M^2 C_{c,o}$ = 204 mm on the image side, without the two-voltage measurement of W05.
 
 :::{tip} Notebook
 The figures on this page are made in [](../notebooks/w12-fitting.ipynb).

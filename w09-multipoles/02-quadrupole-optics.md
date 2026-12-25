@@ -38,7 +38,7 @@ At high beam energies, where round lenses run out of strength, quadrupoles there
 (scoff-model)=
 ## The Sharp-Cut-Off Model
 
-The simplest model of a quadrupole of length $L$ takes $k(z)$ as a block: 1 inside and 0 outside.
+The simplest model of a quadrupole of length $L$ takes $k(z)$ as a block, 1 inside and 0 outside.
 This is the sharp-cut-off fringe field (SCOFF) model.
 Inside, @eq_quad_ray_equations has constant coefficients, and the solutions are cosines and sines in the focusing plane and their hyperbolic versions in the defocusing plane.
 From entrance to exit, the transfer matrices are
@@ -56,8 +56,8 @@ As in W04, the focal length is $-1/C$, from the lower-left element:
 f_x = \frac{1}{\beta\sin\beta L}, \qquad f_y = -\frac{1}{\beta\sinh\beta L}.
 :::
 
-For a weak quadrupole, $\beta L \ll 1$, both reduce to $f_x = -f_y = 1/(\beta^2 L)$: a converging lens in one plane and an equally strong diverging lens in the other.
-For a stronger one, the focusing plane is weaker and the defocusing plane stronger than that, with $-f_x/f_y = \sinh\beta L/\sin\beta L$: 1.09 at $\beta L = 0.5$, 1.40 at 1, and 2.13 at 1.5.
+For a weak quadrupole, $\beta L \ll 1$, both reduce to $f_x = -f_y = 1/(\beta^2 L)$, which is a converging lens in one plane and an equally strong diverging lens in the other.
+For a stronger one, the focusing plane is weaker and the defocusing plane stronger than that, with $-f_x/f_y = \sinh\beta L/\sin\beta L$, which is 1.09 at $\beta L = 0.5$, 1.40 at 1, and 2.13 at 1.5.
 At $\beta L = \pi$, $f_x$ is infinite, and a ray that enters parallel to the axis leaves parallel to it, on the other side.
 
 (quadrupole-check)=
@@ -72,27 +72,25 @@ They agree with @eq_quad_focal_lengths to three digits over the whole range.
 :::{figure} #fig-w09-quadrupole
 :label: fig_w09_quadrupole
 A magnetic quadrupole traced with em-ray-tracer.
-Left: rays entering parallel to the axis at three heights, in the focusing ($x$) and defocusing ($y$) planes, for $\beta L = 1$; the shaded band is the quadrupole.
+Left: rays entering parallel to the axis at three heights, in the focusing ($x$) and defocusing ($y$) planes, for $\beta L = 1$, and the shaded band is the quadrupole.
 Right: ratio of the focal lengths in the two planes from the traced transfer matrix, against the sharp-cut-off model.
 :::
 
 A real quadrupole has fringe fields that extend about one bore radius beyond its ends.
 For a weak quadrupole, the model still works if $L$ is replaced by an effective length, $\int k\,dz$ divided by the peak value.
-For a strong one, the shape of the fringe field matters, which is where a ray tracer earns its keep.
+For a strong one, the shape of the fringe field matters, and the rays have to be traced through it.
 
 (quadrupole-doublet)=
 ## Two Quadrupoles
 
-A single quadrupole cannot form a round image.
-Two can at least focus in both planes.
+A single quadrupole cannot form a round image, but two can at least focus in both planes.
 Put a quadrupole that focuses in $x$ and one that focuses in $y$, with the same strength, a distance $d$ apart.
 In the thin-lens limit, the combination has the focal length $1/f = 1/f_1 + 1/f_2 - d/(f_1 f_2)$ in each plane, and with $f_2 = -f_1$ this is $1/f = d/f_1^2$ in both planes.
 In the plane where the first quadrupole focuses, a ray reaches the second one closer to the axis, where its defocusing is weaker.
-In the other plane, the ray reaches the second one further out, where its focusing is stronger.
-Either way, the focusing wins.
+In the other plane, the ray reaches the second one further out, where its focusing is stronger, so in both planes the focusing outweighs the defocusing.
 This is the principle of strong focusing that keeps the beams of particle accelerators together.
 
 The two planes still focus at different distances and with different magnifications, so a doublet makes a stretched, astigmatic image of a point.
 Three or four quadrupoles, set up symmetrically, can make the image round, and next week we see how such quadrupole multiplets, together with octupoles or hexapoles, correct the aberrations of round lenses.
 
-> A quadrupole is a lens that focuses in one plane and defocuses in the other, with a power that grows linearly with its field. Pairs and multiplets of quadrupoles focus in both planes.
+> A quadrupole is a lens that focuses in one plane and defocuses in the other, with a power that grows linearly with its field, and pairs and multiplets of quadrupoles focus in both planes.

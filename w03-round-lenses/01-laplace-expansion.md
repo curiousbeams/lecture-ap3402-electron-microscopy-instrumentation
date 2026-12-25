@@ -5,8 +5,7 @@ numbering:
   enumerator: W03.%s
 ---
 
-A round lens has an infinite number of field values, one at every point of the space between its electrodes or pole pieces.
-Remarkably, near the optic axis all of them follow from a single function of $z$: the potential (or field) on the axis itself.
+A round lens has a field value at every point of the space between its electrodes or pole pieces, but near the optic axis all of them follow from a single function of $z$, the potential (or field) on the axis itself.
 This page shows why, and how far from the axis we can trust it.
 Everything we do in the coming weeks, from paraxial focusing to spherical aberration, starts from this expansion.
 
@@ -71,8 +70,7 @@ which, starting from $a_0 = \varphi$, we can unroll in one go: $a_n = (-1)^n \va
 = \varphi(z) - \frac{r^2}{4}\, \varphi''(z) + \frac{r^4}{64}\, \varphi^{(4)}(z) - \frac{r^6}{2304}\, \varphi^{(6)}(z) + \cdots
 :::
 
-> The whole potential near the axis is fixed by the axial potential $\varphi(z)$ and its even derivatives.
-> To describe a round electrostatic lens, it is enough to know one function of one variable.
+> The whole potential near the axis is fixed by the axial potential $\varphi(z)$ and its even derivatives, so one function of one variable describes a round electrostatic lens.
 
 The field components follow by differentiation, $\mathbf{E} = -\nabla \Phi$:
 
@@ -82,13 +80,11 @@ E_r(r, z) = \frac{r}{2}\, \varphi''(z) - \frac{r^3}{16}\, \varphi^{(4)}(z) + \cd
 E_z(r, z) = -\varphi'(z) + \frac{r^2}{4}\, \varphi'''(z) - \cdots
 :::
 
-Close to the axis the radial field grows linearly with $r$.
-A force proportional to the distance from the axis is exactly what a lens needs, and we will see in [](#round-lenses) that it is the $r^2$ term of @eq_near_axis_expansion that focuses, while the $r^4$ term is the origin of spherical aberration.
+Close to the axis the radial field grows linearly with $r$, which is what a lens needs, and we will see in [](#round-lenses) that it is the $r^2$ term of @eq_near_axis_expansion that focuses, while the $r^4$ term is the origin of spherical aberration.
 
 ### Magnetic Lenses
 
-The same argument holds for magnetic lenses.
-In the current-free bore of a magnetic lens $\nabla \times \mathbf{B} = 0$ and $\nabla \cdot \mathbf{B} = 0$, so $\mathbf{B} = -\mu_0 \nabla \psi$ with a magnetic scalar potential $\psi$ that again satisfies Laplace's equation.
+The same argument holds for magnetic lenses, since in their current-free bore $\nabla \times \mathbf{B} = 0$ and $\nabla \cdot \mathbf{B} = 0$, so $\mathbf{B} = -\mu_0 \nabla \psi$ with a magnetic scalar potential $\psi$ that again satisfies Laplace's equation.
 Writing the axial field as $B(z) \equiv B_z(0, z) = -\mu_0\, \psi'(z)$, @eq_near_axis_expansion applied to $\psi$ gives
 
 :::{math}
@@ -97,13 +93,12 @@ B_z(r, z) = B(z) - \frac{r^2}{4}\, B''(z) + \cdots, \qquad
 B_r(r, z) = -\frac{r}{2}\, B'(z) + \frac{r^3}{16}\, B'''(z) - \cdots
 :::
 
-The radial field $B_r$ appears wherever the axial field changes, at the entrance and exit of the lens.
-We will see that this fringe field is what starts the electrons rotating about the axis.
+The radial field $B_r$ appears wherever the axial field changes, at the entrance and exit of the lens, and this fringe field starts the electrons rotating about the axis, as we will see.
 
 (fem-fields)=
 ## How Far from the Axis Can We Trust It?
 
-Let's check @eq_near_axis_expansion numerically on a real electrode geometry: an einzel lens of three plates with a round bore, with the middle plate at a different voltage from the two grounded outer plates.
+Let's check @eq_near_axis_expansion numerically on a real electrode geometry, an einzel lens of three plates with a round bore, with the middle plate at a different voltage from the two grounded outer plates.
 We compute its potential with the ring-charge solver in `lens_solvers.py`, which we will build ourselves in W06.
 For now we only need two things from it: the potential $\Phi(r, z)$ at any point, and the exact derivatives $\varphi^{(n)}(z)$ on the axis.
 
@@ -125,13 +120,13 @@ lens.axial_derivative(z, n=4)   # the fourth derivative of phi(z), exact
 
 :::{figure} #fig-w03-einzel
 :label: fig_w03_einzel
-Top: equipotentials inside the bore of an einzel lens whose middle plate (orange) is at −8 kV relative to the grounded outer plates (grey).
+Top: equipotentials inside the bore of an einzel lens whose middle plate (orange) is at −8 kV relative to the grounded outer plates (gray).
 Bottom: the axial potential $\varphi(z)$ and its second derivative $\varphi''(z)$, which sets the radial field near the axis through @eq_near_axis_field.
 :::
 
-Inside the bore the equipotentials bulge towards the low-potential middle plate.
+Inside the bore the equipotentials bulge toward the low-potential middle plate.
 The force on an electron is $-e\mathbf{E}$, so by @eq_near_axis_field its radial part is $-\tfrac{e r}{2}\varphi''(z)$.
-Around the middle electrode, where $\varphi''(z) > 0$, the force pushes electrons towards the axis, and near the outer plates, where $\varphi''(z) < 0$, it pushes them away.
+Around the middle electrode, where $\varphi''(z) > 0$, the force pushes electrons toward the axis, and near the outer plates, where $\varphi''(z) < 0$, it pushes them away.
 Whether such a lens focuses overall is not obvious from the field alone, and we will answer it in [](#electrostatic-lenses).
 
 Now we truncate the series @eq_near_axis_expansion after the term in $r^{2N}$ and compare it with the potential the solver computes directly:
@@ -144,8 +139,7 @@ Largest difference along $z$ between the truncated expansion and the directly co
 Near the axis, each extra term gains several orders of magnitude, and at a tenth of the bore radius the expansion to $r^{10}$ agrees with the direct calculation to round-off.
 Closer to the electrodes the gains shrink, and near the bore radius adding terms barely helps.
 
-> A Taylor series converges only up to the nearest point where the function stops being analytic, and for a lens that is the electrode surface.
-> The near-axis expansion is therefore a statement about the region well inside the bore, which, fortunately, is where the electrons are.
+> A Taylor series converges only up to the nearest point where the function stops being analytic, which for a lens is the electrode surface, so the near-axis expansion describes the region well inside the bore, where the electrons are.
 
 (lens-fields-widget)=
 ## Try It

@@ -6,9 +6,7 @@ numbering:
 ---
 
 Up to now our lenses have been either analytic models, such as the Glaser and Schiske fields, or fields computed by the solvers in `lens_solvers.py`, which we used without looking inside.
-Real lenses are designed the other way around.
-We propose a geometry of electrodes or pole pieces, compute its field, trace rays through it, and change the geometry until the lens does what we want.
-This week is about that loop.
+Real lenses are designed the other way around, in a loop in which we propose a geometry of electrodes or pole pieces, compute its field, trace rays through it, and change the geometry until the lens does what we want.
 On this page we build the field solvers and test how accurate they are, and on the [next page](./02-lens-properties.md) we turn computed fields into focal lengths and aberration coefficients.
 
 (simulation-workflow)=
@@ -21,8 +19,7 @@ A lens simulation has four steps.
 3. **Paraxial rays.** The two fundamental rays, and from them the focal length, the image position, and the magnification (W04).
 4. **Aberrations.** Either from integrals over the paraxial rays (W05) or by tracing non-paraxial rays and fitting.
 
-We have done steps 3 and 4.
-This page is about step 2, which is where most of the numerical error comes from.
+We have done steps 3 and 4, and this page is about step 2, where most of the numerical error comes from.
 
 (three-methods)=
 ## Three Ways to Solve Laplace's Equation
@@ -35,9 +32,8 @@ There are three common ways to solve this problem numerically.
 - **Boundary elements (BEM)**, also called the charge density method. Place unknown charges on the electrode surfaces and choose them so that every electrode is at its voltage. The potential anywhere then follows from Coulomb's law. There is no grid in space, and the potential is smooth everywhere, without jumps from one mesh cell to the next.
 
 For round lenses, all three are used in the two dimensions $(r, z)$.
-A three-dimensional calculation with the same computer resources is far less accurate, and electron optics needs fields accurate enough to place electrons in the image to within a fraction of a nanometre after centimetres of travel.
-We implement the first and the last.
-Both are short enough to read in full in the [solver source](../appendices/lens-solvers-source.md).
+A three-dimensional calculation with the same computer resources is far less accurate, and electron optics needs fields accurate enough to place electrons in the image to within a fraction of a nanometer after centimeters of travel.
+We implement the first and the last, both short enough to read in full in the [solver source](../appendices/lens-solvers-source.md).
 
 (finite-differences)=
 ## Finite Differences
@@ -111,8 +107,7 @@ Requiring the potential at the midpoint of every panel to equal its electrode's 
 The diagonal entries need care, because $K(m)$ diverges logarithmically when the point approaches the ring, as it does on the panel itself.
 The solver integrates that logarithm analytically and the rest by Gaussian quadrature.
 
-The payoff comes on the axis.
-There $m = 0$ and $K = \pi/2$, so the axial potential is a sum of simple terms over the rings $(a_k, z_k)$ of every panel,
+The method pays off on the axis, where $m = 0$ and $K = \pi/2$, so the axial potential is a sum of simple terms over the rings $(a_k, z_k)$ of every panel,
 
 :::{math}
 :label: eq_bem_axial
@@ -138,7 +133,7 @@ from lens_solvers import RingBEM
 bem = RingBEM()
 for z0, z1, v in [(-4.5 * mm, -3.5 * mm, 0.0), (-0.5 * mm, 0.5 * mm, -8000.0), (3.5 * mm, 4.5 * mm, 0.0)]:
     outline = [(2 * mm, z0), (2 * mm, z1), (10 * mm, z1), (10 * mm, z0), (2 * mm, z0)]
-    bem.electrode(outline, v, n=40, grade=0.5)        # 40 panels per side, packed towards the corners
+    bem.electrode(outline, v, n=40, grade=0.5)        # 40 panels per side, packed toward the corners
 bem.electrode([(0, -30 * mm), (15 * mm, -30 * mm), (15 * mm, 30 * mm), (0, 30 * mm)], 0.0, n=120)  # grounded can
 bem.solve()
 bem.axial_derivative(z, 4)                            # phi''''(z), exact
@@ -149,17 +144,15 @@ The potential of a set of charges goes to zero at infinity, so every grounded el
 The finite-difference grid, in contrast, needs a closed box with a boundary condition on every edge.
 
 (derivatives-matter)=
-## Derivatives Are Where the Accuracy Goes
+## Accuracy of the Derivatives
 
-The paraxial equation of an electrostatic lens needs $\varphi$, $\varphi'$ and $\varphi''$.
+The paraxial equation of an electrostatic lens needs $\varphi$, $\varphi'$, and $\varphi''$.
 The aberration integrals of W05 need $\varphi''''$, and so does non-paraxial tracing at expansion order 3.
 Any error in the axial potential is amplified by every derivative we take of it.
 
-@fig_w06_derivatives shows $\varphi''''$ of the W03 einzel lens computed four ways.
-The boundary-element solution gives it in closed form.
-Differencing the finite-difference solution four times gives almost the same curve: the direct solve leaves an error that varies smoothly along the axis, and smooth errors survive differentiation.
-The trouble starts when the samples carry small random errors.
-Rounding them to 0.01 V, about the precision of a field exported with six significant digits, adds noise that each derivative amplifies by a factor of order $1/h$, and four derivatives turn a 0.01 V error into an error in $\varphi''''$ almost half the size of $\varphi''''$ itself.
+@fig_w06_derivatives shows $\varphi''''$ of the W03 einzel lens computed four ways, of which the boundary-element solution gives it in closed form.
+Differencing the finite-difference solution four times gives almost the same curve, because the direct solve leaves an error that varies smoothly along the axis, and smooth errors survive differentiation.
+Random errors in the samples behave differently, and rounding the samples to 0.01 V, about the precision of a field exported with six significant digits, adds noise that each derivative amplifies by a factor of order $1/h$, so that four derivatives turn a 0.01 V error into an error in $\varphi''''$ almost half the size of $\varphi''''$ itself.
 Iterative solvers stopped at a tolerance, and irregular finite-element meshes, produce the same kind of noise.
 
 :::{figure} #fig-w06-derivatives
@@ -172,8 +165,7 @@ The B-spline is the fit that em-ray-tracer makes to any sampled field.
 em-ray-tracer handles sampled fields by fitting a B-spline to them, which smooths the noise at the cost of some bias where the field changes quickly.
 For the rounded samples in @fig_w06_derivatives, the spline brings the error down to 7%.
 
-> Before trusting an aberration coefficient computed from someone else's field, plot the fourth derivative of the axial potential.
-> If it is noisy, so is the coefficient.
+> Before trusting an aberration coefficient computed from someone else's field, plot the fourth derivative of the axial potential, because if it is noisy, so is the coefficient.
 
 (ideal-iron)=
 ## Magnetic Lenses with Ideal Iron
@@ -193,12 +185,11 @@ Three numbers check the solution:
 
 :::{figure} #fig-w06-magnetic-field
 :label: fig_w06_magnetic_field
-Top: surfaces of constant magnetic scalar potential $\psi$ between two ideal iron pole pieces (grey) with $S = d = 10$ mm. The field lines cross them at right angles.
+Top: surfaces of constant magnetic scalar potential $\psi$ between two ideal iron pole pieces (gray) with $S = d = 10$ mm. The field lines cross them at right angles.
 Bottom: the axial field, and a Glaser field with the same peak and full width at half maximum.
 :::
 
-The peak field is 104 µT per ampere-turn, so a peak of 1 T takes about 9600 ampere-turns.
-Real iron saturates near 2 T.
+The peak field is 104 µT per ampere-turn, so a peak of 1 T takes about 9600 ampere-turns, and real iron saturates near 2 T.
 Before the field between the pole pieces reaches that value, the pole tips and the narrowest parts of the yoke saturate, and the field spreads out along the axis.
 Describing that needs a finite-element calculation with field-dependent permeability, which is beyond our two solvers.
 For excitations well below saturation, the ideal-iron model is a good description of the field near the axis.

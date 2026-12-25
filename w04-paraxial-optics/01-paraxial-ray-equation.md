@@ -5,10 +5,8 @@ numbering:
   enumerator: W04.%s
 ---
 
-In W03 we saw that the field near the axis of a round lens follows from its axial potential $\varphi(z)$ or axial field $B(z)$.
-This page turns that into an equation of motion.
-We keep only terms linear in the distance from the axis $r$ and in the slope $r' = dr/dz$, the paraxial approximation, and drop everything of higher order.
-The higher orders are the aberrations, which are the subject of W05.
+In W03 we saw that the field near the axis of a round lens follows from its axial potential $\varphi(z)$ or axial field $B(z)$, and this page turns that into an equation of motion.
+We keep only terms linear in the distance from the axis $r$ and in the slope $r' = dr/dz$, the paraxial approximation, and drop the higher orders, which are the aberrations of W05.
 
 (paraxial-electrostatic)=
 ## Electrostatic Focusing
@@ -34,14 +32,12 @@ Equating the two and dividing by $2e\varphi/m$ gives the paraxial ray equation o
 r'' + \frac{\varphi'}{2\varphi}\, r' + \frac{\varphi''}{4\varphi}\, r = 0.
 :::
 
-> The term in $\varphi''$ is the focusing force of the curved potential.
-> The term in $\varphi'$ is a damping of the slope: an electron that speeds up along $z$ keeps its transverse momentum, so its slope decreases.
+> The term in $\varphi''$ is the focusing force of the curved potential, and the term in $\varphi'$ damps the slope, because an electron that speeds up along $z$ keeps its transverse momentum, so its slope decreases.
 
 (paraxial-always-positive)=
 ### Electrostatic Lenses Always Converge
 
-In W03 we claimed that an einzel lens converges whether its middle electrode is more positive or more negative than the outer ones.
-Here is the proof.
+In W03 we claimed that an einzel lens converges whether its middle electrode is more positive or more negative than the outer ones, and we can now prove it.
 Substitute $r = R\, \varphi^{-1/4}$ in @eq_paraxial_electrostatic.
 After a few lines of algebra, the terms in $R'$ cancel and we are left with the Picht equation,
 
@@ -50,9 +46,8 @@ After a few lines of algebra, the terms in $R'$ cancel and we are left with the 
 R'' + \frac{3}{16}\left(\frac{\varphi'}{\varphi}\right)^2 R = 0.
 :::
 
-The coefficient of $R$ is never negative, so wherever the potential changes, $R$ is bent towards the axis.
-Outside the lens $\varphi$ is constant and $R$ is just a scaled $r$.
-A ray that enters a lens parallel to the axis therefore always leaves it converging.
+The coefficient of $R$ is never negative, so wherever the potential changes, $R$ is bent toward the axis.
+Outside the lens $\varphi$ is constant and $R$ is just a scaled $r$, so a ray that enters a lens parallel to the axis always leaves it converging.
 
 > Every round electrostatic lens between two field-free regions is a converging lens.
 
@@ -72,8 +67,7 @@ y'' = \frac{\eta}{\sqrt{\Phi_0}}\left(B\, x' + \tfrac{1}{2} B'\, x\right),
 
 where $\Phi_0$ is the beam potential, which a magnetic field does not change.
 The magnetic force mixes $x$ and $y$, so the electron does not stay in a plane through the axis.
-Rotations are easiest in complex notation.
-With $u = x + iy$, the two equations become one:
+Rotations are easiest in complex notation, and with $u = x + iy$, the two equations become one:
 
 $$
 u'' = 2i\Omega\, u' + i\Omega'\, u, \qquad \Omega(z) = \frac{\eta B(z)}{2\sqrt{\Phi_0}}.
@@ -89,8 +83,7 @@ w'' + \frac{\eta^2 B^2(z)}{4\Phi_0}\, w = 0, \qquad \theta(z) = \frac{\eta}{2\sq
 
 In the rotating (Larmor) frame, $x$ and $y$ decouple and both feel the same restoring force, proportional to $B^2$.
 
-> A magnetic lens focuses through rotation.
-> In the Larmor frame the rotation disappears, and what is left is a restoring force that is positive whatever the sign of $B$.
+> A magnetic lens focuses through rotation, and in the Larmor frame the rotation disappears, leaving a restoring force that is positive whatever the sign of $B$.
 
 ## The General Paraxial Ray Equation
 
@@ -104,7 +97,7 @@ r'' + \frac{\gamma\varphi'}{2\hat\varphi}\, r' + \frac{\gamma\varphi'' + \eta^2 
 
 This is the relativistic form, in which $\hat\varphi$ replaces $\varphi$ and the Lorentz factor $\gamma$ appears in front of the electrostatic terms.
 Setting $\gamma = 1$ and $\hat\varphi = \varphi$ recovers @eq_paraxial_electrostatic and @eq_paraxial_magnetic.
-At 200 kV, $\hat\varphi$ is 20% larger than $\varphi$, so the correction is not optional for a TEM.
+At 200 kV, $\hat\varphi$ is 20% larger than $\varphi$, so the correction matters for a TEM.
 This is the equation em-ray-tracer integrates when we choose `ODESolver.paraxial()`, in the lab frame, where the rotation appears as the $x$–$y$ coupling of @eq_paraxial_magnetic_lab.
 
 (fundamental-rays)=
@@ -124,12 +117,12 @@ Any ray that starts at height $r_o$ with slope $r'_o$ is then
 r(z) = r_o\, g(z) + r'_o\, h(z).
 :::
 
-The reader and slides call these rays $r_b$ and $r_a$; see the [notation appendix](#notation).
+The reader and slides call these rays $r_b$ and $r_a$, as the [notation appendix](#notation) lists.
 The fundamental rays give the imaging properties of the lens directly:
 
-- **Image plane.** Where $h(z_i) = 0$: all rays from one object point meet again, whatever their slope.
+- **Image plane.** Where $h(z_i) = 0$, all rays from one object point meet again, whatever their slope.
 - **Magnification.** By @eq_ray_combination, an object point at height $r_o$ lands at $r_o\, g(z_i)$, so $M = g(z_i)$.
-- **Focal point.** Where $g$ crosses the axis: rays entering parallel to the axis are focused there.
+- **Focal point.** Rays entering parallel to the axis are focused where $g$ crosses the axis.
 
 ### A Conserved Quantity
 
@@ -157,13 +150,12 @@ At the image, $h = 0$, $g = M$ and $h' = M_\alpha$, the angular magnification, s
 M\, M_\alpha = \sqrt{\frac{\hat\varphi(z_o)}{\hat\varphi(z_i)}}.
 :::
 
-This is the Helmholtz–Lagrange relation.
-At constant energy $M M_\alpha = 1$: an image that is demagnified 100 times is formed by rays whose angles are 100 times larger.
-We will meet its consequences again for brightness (W02) and probe forming (W07).
+This is the Helmholtz–Lagrange relation, which at constant energy gives $M M_\alpha = 1$, so an image that is demagnified 100 times is formed by rays whose angles are 100 times larger.
+It underlies the conservation of brightness of W02 and the probe-forming optics of W07.
 
 :::{figure} #fig-w04-wronskian
 :label: fig_w04_wronskian
-Inside a Schiske lens the electrons slow down, so $\hat\varphi$ dips (grey) and $g h' - g' h$ rises (blue).
+Inside a Schiske lens the electrons slow down, so $\hat\varphi$ dips (gray) and $g h' - g' h$ rises (blue).
 Their combination in @eq_wronskian stays constant (green), here computed from rays traced with em-ray-tracer.
 :::
 
@@ -185,7 +177,7 @@ There are two ways to define these elements.
 :::{figure} #fig-w04-fundamental-rays
 :label: fig_w04_fundamental_rays
 The field ray $g$ and axial ray $h$ through a Glaser lens with $k^2 = 1$ at 200 kV, in the Larmor frame, for an object at $z = -16a$ (off the left of the plot).
-The dotted lines are the asymptotes of $g$: they define the asymptotic focus and principal plane.
+The dotted lines are the asymptotes of $g$, which define the asymptotic focus and principal plane.
 The real focus, where $g$ actually crosses the axis, lies a third of $a$ further downstream.
 :::
 
@@ -197,16 +189,14 @@ Writing $\omega = \sqrt{1 + k^2}$, the real focal length is $a / \sin(\pi/\omega
 Real and asymptotic focal lengths of a Glaser lens against its strength, exact (lines) and traced with em-ray-tracer (dots).
 :::
 
-For weak lenses, the two agree.
-As the lens strengthens, the real focal length keeps decreasing towards $a$, which is why objective lenses are operated at high excitation.
+For weak lenses the two agree, but as the lens strengthens, the real focal length keeps decreasing toward $a$, which is why objective lenses are operated at high excitation.
 The asymptotic focal length instead grows again and diverges at $k^2 = 3$.
-There, a ray that enters parallel to the axis crosses it once inside the field and leaves parallel again: the lens is telescopic.
+There, a ray that enters parallel to the axis crosses it once inside the field and leaves parallel again, so the lens is telescopic.
 This explains the turn-around of @fig_w03_glaser_focal_length, which used the asymptotic focal length.
 
 ## Tracing with em-ray-tracer
 
-Here is how the figures on this page were made.
-`Rays.principal` launches unit rays in $x$, $x'$, $y$ and $y'$, which are the fundamental rays $g$ and $h$ in each direction.
+For the figures on this page, `Rays.principal` launches unit rays in $x$, $x'$, $y$, and $y'$, which are the fundamental rays $g$ and $h$ in each direction.
 Tracing them gives the trajectories and, through `gaussian_image`, the asymptotic image position and the complex magnification $M e^{i\theta}$:
 
 ```{code} python

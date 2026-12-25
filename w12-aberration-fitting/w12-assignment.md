@@ -5,7 +5,7 @@ numbering:
 ---
 
 :::{attention}
-Work in pairs and complete **all four** exercises.
+Work in pairs and complete all four exercises.
 Hand in one executed notebook (or a PDF of it) per pair on Brightspace, with your derivations as Markdown cells or scanned pages.
 Start from the [starter notebook](../notebooks/w12-assignment-starter.ipynb).
 It provides the Glaser and Schiske lenses of W11, three bundles of object points, rays with an energy spread, and a fit that reports each coefficient with its uncertainty.

@@ -8,7 +8,7 @@ numbering:
 Interactive lecture notes for AP3402: Physics of Electron Microscopy Instrumentation, as taught by Georgios Varnavides, Ali Mohammadi-Gheidari, and Jacob Hoogenboom at TU Delft in Q3-Q4 2026-27.
 
 This course is about how an electron microscope works as an instrument: how electrons are emitted, how electric and magnetic fields focus and deflect them, what limits the sharpness of the probe or image, and how modern instruments correct those limits.
-We build the physics up from the fields of a round lens to aberration correction, and at every step we compute.
+We build the physics up from the fields of a round lens to aberration correction, and compute each step numerically.
 Concept demonstrations run as interactive widgets in the page.
 For anything you need to apply yourself, and for all assignments, we use the open-source ray tracer [em-ray-tracer](https://github.com/curiousbeams/em-ray-tracer).
 
@@ -76,5 +76,4 @@ You can run them in two ways.
   uv run jupyter lab
   ```
 
-The notebooks use em-ray-tracer, which is installed from a fixed version so that everyone runs the same code.
-The interactive widgets need no installation.
+The notebooks use em-ray-tracer, which is installed from a fixed version so that everyone runs the same code, while the interactive widgets need no installation.

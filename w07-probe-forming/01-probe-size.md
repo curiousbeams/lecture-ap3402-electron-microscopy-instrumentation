@@ -5,8 +5,8 @@ numbering:
   enumerator: W07.%s
 ---
 
-A scanning electron microscope, a scanning transmission electron microscope, an electron-beam lithography system, and a focused-beam deposition tool all do the same thing first: they focus the electrons from a source into a small spot on a target, the probe.
-What they do with it afterwards differs, but how well they do it is described by two numbers, the **size** of the probe and the **current** in it.
+A scanning electron microscope, a scanning transmission electron microscope, an electron-beam lithography system, and a focused-beam deposition tool all first focus the electrons from a source into a small spot on a target, the probe.
+What they do with it afterward differs, but how well they do it is described by two numbers, the **size** of the probe and the **current** in it.
 This week brings together what we have learned so far: the brightness and energy spread of the source (W02), the demagnification of a lens system (W04), and the aberrations of the final lens (W05 and W06).
 This page works out how they combine into a probe size, and the [next page](./02-probe-current.md) how much current a probe of a given size can carry.
 
@@ -25,23 +25,19 @@ Here we only need the three properties of the source, $M$ and $\alpha$, and the 
 (fw50)=
 ## What We Mean by Probe Size
 
-A probe has no sharp edge.
-The current density falls off with the distance from the center, and this distribution is the point spread function.
-For a Gaussian distribution, the full width at half maximum (FWHM) is a fine measure of size.
-Many probes are far from Gaussian, though.
+A probe has no sharp edge, since the current density falls off with the distance from the center, in a distribution called the point spread function.
+For a Gaussian distribution, the full width at half maximum (FWHM) is a fine measure of size, but many probes are far from Gaussian.
 A probe limited by spherical aberration can have a bright core on a broad halo, so that its FWHM is small but contains almost none of the current.
-We therefore use the **FW50**, the diameter of the circle that contains half of the current.
-For a Gaussian probe, the FW50 equals the FWHM.
+We therefore use the **FW50**, the diameter of the circle that contains half of the current, which for a Gaussian probe equals the FWHM.
 
 (probe-contributions)=
 ## Four Contributions
 
-The probe is the image of the source, blurred by diffraction and by the aberrations of the lens.
-Each of these contributes a FW50 diameter.
+The probe is the image of the source, blurred by diffraction and by the aberrations of the lens, and each of these contributes an FW50 diameter.
 
 **The source image.**
 The source is imaged with magnification $M$ to a size $d_I = M d_v$.
-Rather than tracking $M$, we can use the conservation of brightness: from @eq_probe_current, a probe of diameter $d_I$ and half-angle $\alpha$ carries the current $I = (\pi^2/4) B_r \hat\Phi d_I^2\alpha^2$, so
+Rather than tracking $M$, we can use the conservation of brightness, by which, from @eq_probe_current, a probe of diameter $d_I$ and half-angle $\alpha$ carries the current $I = (\pi^2/4) B_r \hat\Phi d_I^2\alpha^2$, so
 
 :::{math}
 :label: eq_source_image
@@ -49,8 +45,7 @@ d_I = \frac{2}{\pi}\sqrt{\frac{I}{B_r\hat\Phi}}\,\frac{1}{\alpha},
 :::
 
 with $\hat\Phi$ the relativistic beam potential at the target.
-At a given current, a larger angle allows a smaller source image.
-This is the only contribution that carries current: the others only blur.
+At a given current, a larger angle allows a smaller source image, and this is the only contribution that carries current, while the others only blur.
 
 **Diffraction.**
 An aperture of half-angle $\alpha$ focuses a wave into an Airy pattern.
@@ -62,8 +57,7 @@ d_A = 0.54\,\frac{\lambda}{\alpha}.
 :::
 
 **Spherical aberration.**
-In W05 we found that the narrowest cross-section of a spherically aberrated bundle, the disc of least confusion, has a diameter of $0.5\, C_s\alpha^3$.
-That disc is set by the outermost rays.
+In W05 we found that the narrowest cross-section of a spherically aberrated bundle, the disc of least confusion, has a diameter of $0.5\, C_s\alpha^3$, set by the outermost rays.
 Half of the current fits into a much smaller circle, at a slightly different focus:
 
 :::{math}
@@ -72,8 +66,7 @@ d_S = 0.18\, C_s\alpha^3.
 :::
 
 **Chromatic aberration.**
-Electrons with less energy are focused closer to the lens.
-For an energy distribution whose FW50 width is $\Delta U$, at beam energy $U = eV$,
+Electrons with less energy are focused closer to the lens, and for an energy distribution whose FW50 width is $\Delta U$, at beam energy $U = eV$,
 
 :::{math}
 :label: eq_chromatic_fw50
@@ -93,14 +86,13 @@ For chromatic aberration with a Gaussian energy spread, the smallest FW50 is $0.
 Size of a uniformly filled cone of rays focused by a Glaser lens, traced with em-ray-tracer, against the defocus from the Gaussian image.
 Left: spherical aberration only, as the diameter that holds half of the rays (FW50) and the full diameter.
 Right: chromatic aberration only, for a Gaussian energy distribution.
-The dotted lines are 0.18, 0.5 and 0.6.
+The dotted lines are 0.18, 0.5, and 0.6.
 :::
 
 (barth-kruit)=
 ## Adding the Contributions
 
-If all four distributions were Gaussian, their FW50 diameters would add in quadrature.
-They are not, and there is no exact rule.
+If all four distributions were Gaussian, their FW50 diameters would add in quadrature, but they are not, and there is no exact rule.
 Barth and Kruit (*Optik* **101**, 101, 1996) computed the probe properly, including the wave optics of diffraction and spherical aberration at the best focus, the convolution with the source image, and the spread over energies, for a wide range of parameters.
 The rule that fits their results best is
 
@@ -109,18 +101,17 @@ The rule that fits their results best is
 d_p = \left[\left(\left(d_A^4 + d_S^4\right)^{1.3/4} + d_I^{1.3}\right)^{2/1.3} + d_C^2\right]^{1/2}.
 :::
 
-Diffraction and spherical aberration combine first, with a fourth-power rule: both are part of the same wave, and at the best focus they partly compensate.
+Diffraction and spherical aberration combine first, with a fourth-power rule, because both are part of the same wave and partly compensate at the best focus.
 The source image is then added with a 1.3-power rule, and chromatic aberration last, in quadrature.
 Because every exponent is larger than one, the total is always smaller than the plain sum of the contributions.
 
 (optimum-angle)=
 ## The Best Angle
 
-At a fixed current, the source image and diffraction shrink as the angle grows, as $1/\alpha$, while the aberrations grow, as $\alpha$ and $\alpha^3$.
-There is therefore a best angle.
+At a fixed current, the source image and diffraction shrink as the angle grows, as $1/\alpha$, while the aberrations grow, as $\alpha$ and $\alpha^3$, so there is a best angle.
 @fig_w07_contributions shows the contributions for a Schottky source in a 30 kV SEM, with 50 pA in the probe and an objective with $C_s = C_c$ = 5 mm.
 The smallest probe is 0.84 nm, at $\alpha$ = 7.6 mrad, where all four contributions are between 0.34 and 0.50 nm.
-That is typical: at the best angle, the contributions that fall with $\alpha$ are balanced against those that grow.
+This is typical, since at the best angle the contributions that fall with $\alpha$ are balanced against those that grow.
 
 :::{figure} #fig-w07-contributions
 :label: fig_w07_contributions

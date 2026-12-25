@@ -26,8 +26,8 @@ d_p = \left[\left(\left(d_A^4 + d_S^4\right)^{1.3/4} + d_I^{1.3}\right)^{2/1.3} 
 :::
 
 The Boersch effect enters through $\Delta U$ in the chromatic term $d_C$.
-Part of it is already included in the energy spread quoted for a source: close to the tip, the electrons are slow and crowded, and in Schottky sources the Boersch effect can be the largest contribution to the energy spread [@Bronsgeest_2007].
-Any crossover further down the column adds more.
+Part of it is already included in the energy spread quoted for a source, because close to the tip the electrons are slow and crowded, and in Schottky sources the Boersch effect can be the largest contribution to the energy spread [@Bronsgeest_2007].
+Any crossover further down the column adds to it.
 
 (low-voltage-sem)=
 ## A Low-Voltage SEM
@@ -46,13 +46,12 @@ The half-angle of the beam in the first segment follows from the conservation of
 \alpha_1 = \frac{2}{\pi d_v}\sqrt{\frac{I}{B_r\hat\Phi_c}}.
 :::
 
-It depends on the current, but not on the angle at the probe.
-At a given current, the displacement in the first segment is therefore fixed, and it simply makes the source look larger.
+It depends on the current but not on the angle at the probe, so at a given current the displacement in the first segment is fixed and makes the source look larger.
 
 @fig_w08_probe shows the current against the probe size at the best angle, with $d_{ee}$ from the estimates of @eq_td_combined.
 Up to about 1 nA, the interactions make no difference.
 At 10 nA with the whole column at 1 kV, the first segment has blurred the source from 30 nm to an effective size of about 270 nm, and the probe grows from 25 nm to 80 nm.
-The best angle grows too, from 12 to 30 mrad: a larger angle means a smaller magnification of the blurred source, at the cost of more aberration.
+The best angle grows too, from 12 to 30 mrad, because a larger angle means a smaller magnification of the blurred source, at the cost of more aberration.
 With the column at 10 kV and the beam decelerated to 1 keV only in the objective, the probe at 10 nA is 27 nm.
 
 :::{figure} #fig-w08-probe
@@ -60,7 +59,7 @@ With the column at 10 kV and the beam decelerated to 1 keV only in the objective
 Current against probe size at the best half-angle for a 1 keV SEM with a Schottky source, without interactions, and with the trajectory displacement of a column at 1 kV and at 10 kV.
 :::
 
-The second segment contributes almost nothing at these currents: it is short, and the probe is a pencil beam.
+The second segment contributes almost nothing at these currents, because it is short and the probe is a pencil beam.
 For this column, the interactions that matter happen in the long stretch between the source and the objective.
 
 (coulomb-design-rules)=
@@ -70,20 +69,18 @@ The scaling of @eq_td_holtsmark and @eq_td_pencil, and examples like the one abo
 
 - **Keep the beam energy high**, and decelerate only in or just before the final lens. Both estimates fall steeply with the beam energy.
 - **Keep the column short**, and especially the parts that carry a lot of current.
-- **Remove unwanted current early.** The gun emits far more than the probe needs. An aperture close to the source keeps the rest from crowding the column.
+- **Remove unwanted current early.** The gun emits far more than the probe needs, and an aperture close to the source keeps the rest from crowding the column.
 - **Avoid unnecessary crossovers**, and keep the beam angle large where there is one. In the Holtsmark regime, the displacement falls as $\alpha^{-4/3}$.
 
-These rules pull against others.
-A shorter column leaves less room for detectors and deflectors, and a larger angle means larger aberrations.
+These rules conflict with others, since a shorter column leaves less room for detectors and deflectors, and a larger angle means larger aberrations.
 
 (multi-beam)=
 ## Many Beams Instead of One
 
 An SEM that must image a large area quickly needs current, and both the brightness of the source and the Coulomb interactions limit how much current one beam can carry into a small probe.
-A way around both limits is to use many beams.
-A Schottky source emits into a much wider cone than a single probe uses.
+A way around both limits is to use many beams, since a Schottky source emits into a much wider cone than a single probe uses.
 The multi-beam SEM developed in Delft cuts that cone into a 14 by 14 array of beamlets and focuses all 196 of them onto the sample side by side [@Mohammadi-Gheidari_2010; @Mohammadi-Gheidari_2011].
-Each beam carries only a small current, so its own interactions are small: they grow as $I^{2/3}$ in the Holtsmark regime and as $I^3$ in the pencil-beam regime, so splitting the current over $N$ beams reduces them per beam by at least $N^{2/3}$.
+Each beam carries only a small current, so its own interactions are small, and since they grow as $I^{2/3}$ in the Holtsmark regime and as $I^3$ in the pencil-beam regime, splitting the current over $N$ beams reduces them per beam by at least $N^{2/3}$.
 The total current, and so the imaging speed, grows with the number of beams.
 Where the beams share a crossover, though, electrons from different beams meet, and the interactions there have to be checked.
 

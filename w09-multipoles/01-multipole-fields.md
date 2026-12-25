@@ -7,17 +7,16 @@ numbering:
 
 The round lenses of the previous weeks focus a beam, but they cannot steer it.
 To move a beam across a sample, to bring it back onto the axis after a misaligned lens, or to undo the astigmatism of a lens that is not quite round, we need forces that point in a chosen direction.
-Fields that do this have no rotational symmetry, and they come from electrodes or pole pieces arranged around the beam: the multipoles.
-This page works out their fields and how to make them from real electrodes.
-The [next page](./02-quadrupole-optics.md) treats the most important one as a lens, the quadrupole.
+Fields that do this have no rotational symmetry, and they come from electrodes or pole pieces arranged around the beam, called multipoles.
+This page works out their fields and how to make them from real electrodes, and the [next page](./02-quadrupole-optics.md) treats the most important one, the quadrupole, as a lens.
 
 (why-multipoles)=
 ## What Multipoles Are For
 
-Even a basic SEM needs several.
+Even a basic SEM needs several kinds of multipoles.
 - **Deflectors** (dipoles) tilt and shift the beam to align it with the lenses, and scan it across the sample.
 - **Stigmators** (quadrupoles) correct the astigmatism of lenses whose bores or pole pieces are slightly out of round.
-- **Correctors** combine quadrupoles, hexapoles, and octupoles to cancel the spherical and chromatic aberration of the objective. We meet them next week.
+- **Correctors** combine quadrupoles, hexapoles, and octupoles to cancel the spherical and chromatic aberration of the objective, as we see next week.
 
 (multipole-expansion)=
 ## The Multipole Expansion
@@ -30,8 +29,7 @@ Laplace's equation in the cross-section, in polar coordinates, is solved by $r^n
 \Phi(r, \varphi) = \sum_{n=0}^{\infty}\left(\frac{r}{a}\right)^n\left(\phi_n\cos n\varphi + \psi_n\sin n\varphi\right).
 :::
 
-Each term is a multipole of order $n$, with a strength $\phi_n$ (normal) or $\psi_n$ (skew) equal to its potential at the wall.
-The skew term is the normal one turned by $90°/n$.
+Each term is a multipole of order $n$, with a strength $\phi_n$ (normal) or $\psi_n$ (skew) equal to its potential at the wall, and the skew term is the normal one turned by $90°/n$.
 With the complex coordinate $w = x + iy$, as in the off-axial notation we use later, each term is the real part of a power of $\bar w = x - iy$:
 
 :::{math}
@@ -53,14 +51,14 @@ The field of an $n$-pole grows as $r^{n-1}$ and repeats $n$ times around the axi
 
 @fig_w09_multipole_fields shows the equipotentials and the force on an electron, $\mathbf F = e\nabla\Phi$, for the first four multipoles.
 
-- **The dipole** ($n = 1$) has a uniform field, so every electron gets the same kick: the beam is deflected as a whole.
-- **The quadrupole** ($n = 2$) has a field that grows linearly with the distance from the axis, like a lens. It pulls electrons outwards along one axis and pushes them inwards along the other: it focuses in one plane and defocuses in the other.
+- **The dipole** ($n = 1$) has a uniform field, so every electron gets the same kick, and the beam is deflected as a whole.
+- **The quadrupole** ($n = 2$) has a field that grows linearly with the distance from the axis, like a lens. It pulls electrons outward along one axis and pushes them inward along the other, so it focuses in one plane and defocuses in the other.
 - **The hexapole** ($n = 3$) has a field that grows as $r^2$, with three-fold symmetry. Close to the axis it does almost nothing, but it bends the edge of a wide beam into a triangle.
 - **The octupole** ($n = 4$) has a field that grows as $r^3$, like spherical aberration, but with four-fold symmetry instead of round.
 
 :::{figure} #fig-w09-multipole-fields
 :label: fig_w09_multipole_fields
-Equipotentials (grey) and the force on an electron (green arrows) inside a dipole, quadrupole, hexapole, and octupole.
+Equipotentials (gray) and the force on an electron (green arrows) inside a dipole, quadrupole, hexapole, and octupole.
 The arcs mark electrodes at a positive (orange) and negative (blue) potential.
 :::
 
@@ -88,15 +86,13 @@ The color of each electron marks how far from the axis it started.
 
 Magnetic multipoles are built from pole pieces with coils, and in the space between the poles the magnetic scalar potential obeys the same Laplace equation.
 A pole wound with $N$ turns carrying a current $I$ plays the role of an electrode at the potential $NI$.
-The field pattern is therefore the same, but the force on an electron moving along the axis, $-e\mathbf v\times\mathbf B$, is perpendicular to $\mathbf B$.
-A magnetic multipole therefore acts like an electrostatic one turned by $90°/n$.
+The field pattern is the same, but the force on an electron moving along the axis, $-e\mathbf v\times\mathbf B$, is perpendicular to $\mathbf B$, so a magnetic multipole acts like an electrostatic one turned by $90°/n$.
 Magnetic multipoles are used where the beam energy is high, and electrostatic ones where it is low, or where they must switch fast, as in scanning.
 
 (electrode-harmonics)=
 ## From Electrodes to Harmonics
 
-Real electrodes do not produce a pure $\cos n\varphi$ on the wall.
-They are pieces of metal at a fixed voltage, separated by gaps.
+Real electrodes, pieces of metal at fixed voltages separated by gaps, do not produce a pure $\cos n\varphi$ on the wall.
 What they do produce is a potential $V(\varphi)$ on the wall, and since @eq_multipole_expansion at $r = a$ is a Fourier series, the strengths are its Fourier coefficients,
 
 :::{math}
@@ -108,8 +104,7 @@ What they do produce is a potential $V(\varphi)$ on the wall, and since @eq_mult
 Any electrode set makes the multipole we want plus others we do not.
 The unwanted ones have higher orders, so they grow faster with $r$ and matter most for wide beams.
 
-Take a deflector.
-@fig_w09_deflector_harmonics compares three designs.
+@fig_w09_deflector_harmonics compares three designs of a deflector.
 - **Two plates**, each covering half the circle at $\pm U$, give a dipole with a hexapole of a third of its strength at the wall.
 - **Two 120° electrodes** at $\pm U$, separated by grounded 60° electrodes, cancel the hexapole. The first unwanted term is then $n = 5$, at a fifth of the dipole.
 - **Eight electrodes**, with $\pm U_1$ on the four next to the $y$ axis and $\pm U_2$ on the four next to the $x$ axis, cancel both $n = 3$ and $n = 5$ when $U_2/U_1 = 1 + \sqrt 2$. The first unwanted term is $n = 7$.
@@ -126,12 +121,10 @@ Right: how much the field along the $x$ axis deviates from its value at the cent
 (combined-multipoles)=
 ## Several Multipoles from One Set of Electrodes
 
-The eight-electrode deflector shows a general recipe.
-To make a multipole of order $n$ from $2m$ identical electrodes, give electrode $k$ the voltage that the pure multipole has at its center, $U_k = \cos n(\varphi_k - \theta)$.
+The eight-electrode deflector follows a general recipe, in which a multipole of order $n$ is made from $2m$ identical electrodes by giving electrode $k$ the voltage that the pure multipole has at its center, $U_k = \cos n(\varphi_k - \theta)$.
 Because the electrodes sample $\cos n\varphi$ at $2m$ points around the circle, the harmonics they make are $n$ and its aliases, $2mj \pm n$ for $j = 1, 2, \ldots$, and nothing else.
 Eight electrodes driven as a dipole make $n = 1, 7, 9, 15, \ldots$, and as a quadrupole $n = 2, 6, 10, \ldots$.
-The angle $\theta$ turns the multipole, without turning any metal.
-Since the voltages simply add, one set of electrodes can make a dipole and a quadrupole at the same time, to align a beam and correct its astigmatism in one place.
+The angle $\theta$ turns the multipole without moving the electrodes, and since the voltages simply add, one set of electrodes can make a dipole and a quadrupole at the same time, to align a beam and correct its astigmatism in one place.
 Twelve electrodes can do the same with a hexapole added.
 
 (multipole-widget)=

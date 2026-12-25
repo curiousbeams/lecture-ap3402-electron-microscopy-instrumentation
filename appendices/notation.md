@@ -9,7 +9,6 @@ numbering:
 
 Electron optics has several notations in use, and the course reader, the slides, textbooks, and codes do not always agree.
 This appendix lists the symbols used on this site, what they correspond to elsewhere, and how they appear in em-ray-tracer.
-It grows with the course.
 
 | Symbol | Meaning | Elsewhere | em-ray-tracer |
 |---|---|---|---|
@@ -31,8 +30,7 @@ It grows with the course.
 | $C_{c,o}$, $C_{c,i}$ | chromatic aberration referred to the object or image side | $C_c$ | `C10_d1` $= -\kappa\,\lvert M \rvert\, C_{c,o}$ with `chromatic=1` (W12) |
 | $\Delta E / E$ | relative energy deviation | $\Delta U / U$ | state column `delta`: a ray sees the potential $\varphi + \delta V$ |
 
-em-ray-tracer works in SI units throughout: meters, volts, and tesla.
-The ray state is $(x, x', y, y', \delta)$.
+em-ray-tracer works in SI units throughout, in meters, volts, and tesla, with the ray state $(x, x', y, y', \delta)$.
 
 (notation-axial-aberrations)=
 ## Axial Aberrations
@@ -88,7 +86,7 @@ With `rotation="larmor"`, the coefficients refer to the Larmor frame of the lens
 
 W12 writes every term of the aberration function as $\mathrm{Re}[c_{jklm}\,\omega^j\bar\omega^k w^l\bar w^m]$, the notation of the GPT code, which em-ray-tracer's `AberrationBasis.full` names `o{j}{k}w{l}{m}`.
 The order is $j + k + l + m - 1$, the pattern repeats $|j - k|$ times around a cone of rays, and a round lens allows only terms with $(j - k) + (l - m) = 0$.
-For axial terms, $C_{nm} e^{im\phi_{nm}} = (n + 1)\, c_{jk00}$ with $n = j + k - 1$ and $m = |k - j|$; @tbl_w12_crosswalk converts the others.
+For axial terms, $C_{nm} e^{im\phi_{nm}} = (n + 1)\, c_{jk00}$ with $n = j + k - 1$ and $m = |k - j|$, and @tbl_w12_crosswalk converts the others.
 Chromatic terms, the same terms times $\delta^c$, are named with the suffix `_d{c}` in em-ray-tracer.
 
 (notation-wave-aberrations)=

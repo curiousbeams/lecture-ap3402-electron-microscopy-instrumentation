@@ -8,7 +8,7 @@ numbering:
 The paraxial ray equation of W04 is linear in the distance from the axis and in the slope.
 That is what makes every ray from an object point meet again at one image plane, and it is also why the paraxial picture cannot tell us how sharp that image is.
 Real rays leave the object at finite angles and pass through the lens at finite distances from the axis, where the field is not exactly linear in $r$.
-In this page we drop the paraxial approximation: we write the field off the axis to higher order, write the exact equations of motion, and trace rays through them.
+On this page we drop the paraxial approximation, write the field off the axis to higher order, write the exact equations of motion, and trace rays through them.
 The difference between these rays and the paraxial ones is the aberration of the lens.
 
 (cartesian-expansion)=
@@ -39,14 +39,12 @@ We will call the highest power of $r$ that we keep in $F_x$ and $F_y$ the **expa
 - order 3 adds the terms in $r^3$, which bring in $B'''$ (or $\varphi''''$ for an electrostatic lens);
 - order 5 adds the terms in $r^5$, and so on.
 
-> The expansion order is how much of the off-axis field we keep.
-> It says nothing yet about how accurately we treat the motion of the electron in that field.
+> The expansion order is how much of the off-axis field we keep, and it says nothing yet about how accurately we treat the motion of the electron in that field.
 
 (exact-ray-equations)=
 ## The Exact Ray Equations
 
-In W04 we approximated the velocity as $v_z (x', y', 1)$ and the speed as constant across the beam.
-Let's not.
+In W04 we approximated the velocity as $v_z (x', y', 1)$ and the speed as constant across the beam, and here we drop both approximations.
 The electron moves along the unit vector $(x', y', 1)/w$, with
 
 $$
@@ -97,8 +95,7 @@ For a magnetic lens, $B_y = -\tfrac{y}{2}B'$ and $B_z = B$, and the first line b
 
 Let's trace rays through a magnetic lens with @eq_exact_ray and see what changes.
 We take a Glaser lens with $k^2 = 0.5$ at 200 kV, place a point object $20a$ in front of it, and launch cones of rays at increasing semi-angles $\alpha_o$.
-At the paraxial (Gaussian) image, every paraxial ray would arrive exactly on the axis.
-The traced rays do not.
+At the paraxial (Gaussian) image, every paraxial ray would arrive exactly on the axis, but the traced rays do not.
 
 :::{figure} #fig-w05-cubic
 :label: fig_w05_cubic
@@ -107,22 +104,18 @@ On these logarithmic axes the points fall on a line of slope 3.
 The dashed line is $C_{30}\,\alpha_o^3$, with $C_{30}$ fitted to the order-3 rays.
 :::
 
-Three things stand out in @fig_w05_cubic.
+We note three things in @fig_w05_cubic.
 
-1. The miss distance grows as $\alpha_o^3$ over more than two decades.
-   Doubling the angle makes the blur eight times larger.
+1. The miss distance grows as $\alpha_o^3$ over more than two decades, so doubling the angle makes the blur eight times larger.
    This is spherical aberration, and its coefficient sets the scale of the line.
 2. Even at expansion order 1, the rays miss the axis, and they do so as $\alpha_o^3$.
-   This is the non-linearity of the motion: the factors $w$ and the slope–field products in @eq_exact_ray are themselves of third order.
-   The coefficient is wrong, though, here about 60% of the right one.
-3. Orders 3 and 5 agree.
-   The terms in $r^3$ complete the third-order aberration, and the terms in $r^5$ only matter at angles larger than the ones we traced.
+   This comes from the non-linearity of the motion, since the factors $w$ and the slope–field products in @eq_exact_ray are themselves of third order, but the coefficient is only about 60% of the right one.
+3. Orders 3 and 5 agree, because the terms in $r^3$ complete the third-order aberration, and the terms in $r^5$ only matter at angles larger than the ones we traced.
 
-> Third-order aberrations need the field to third order (expansion order 3) and the motion to third order.
-> Keeping only one of the two gets the scaling right and the size wrong.
+> Third-order aberrations need the field to third order (expansion order 3) and the motion to third order, and keeping only one of the two gets the scaling right but the size wrong.
 
 For an electrostatic Schiske lens with $k = 0.9$, the order-1 rays come closer, at about 87% of the right coefficient, but the conclusion is the same.
-In W06 we will see why this matters: an order-3 trace needs the fourth derivative of the axial potential, which a field solver has to deliver accurately.
+This matters in W06, because an order-3 trace needs the fourth derivative of the axial potential, which a field solver has to deliver accurately.
 
 (non-paraxial-widget)=
 ## Rays in Three Dimensions
@@ -143,12 +136,11 @@ It leaves out the relativistic corrections ($\gamma = 1$, $\hat\Phi = \Phi$), wh
 :::{tip} Things to try
 1. With the magnetic lens, drag the scene to look along the axis.
    The rays are helices, and the readout gives the Larmor rotation between object and image.
-   Switch to the electrostatic lens: the rotation disappears.
+   Switch to the electrostatic lens, and the rotation disappears.
 2. Set the expansion order to *paraxial*.
    The spot in the inset closes to a point, and the narrowest part of the bundle is the Gaussian image.
    Switch back to order 3 and watch the spot open into a disk, with its narrowest point moving upstream of the Gaussian image.
-3. Halve the cone angle at order 3 and read off the spot radius.
-   It shrinks by about a factor of eight.
+3. Halve the cone angle at order 3 and check that the spot radius shrinks by about a factor of eight.
    Now switch between orders 1 and 3 for each lens.
    Order 1 gives about a seventh of the magnetic lens's spot, but about four fifths of the electrostatic lens's.
 4. Move the detector upstream of the waist (negative defocus) and follow the colors in the inset.
@@ -157,8 +149,7 @@ It leaves out the relativistic corrections ($\gamma = 1$, $\hat\Phi = \Phi$), wh
 
 ## Tracing with em-ray-tracer
 
-Here is the core of @fig_w05_cubic.
-`Rays.from_cone` launches rings of rays from one object point, and `ODESolver.nonparaxial` integrates @eq_exact_ray with the field expanded to the order we choose:
+The code behind @fig_w05_cubic uses `Rays.from_cone`, which launches rings of rays from one object point, and `ODESolver.nonparaxial`, which integrates @eq_exact_ray with the field expanded to the order we choose:
 
 ```{code} python
 from em_ray_tracer import IntegratorParams, ODESolver, OpticalSystem, Plane, Rays, RayTracer, RoundFieldLens

@@ -6,8 +6,7 @@ numbering:
 ---
 
 An electron microscope can image individual atoms, map the elements in a semiconductor device, and resolve the structure of a protein.
-It does so with a beam of electrons that is formed, focused, and steered by electric and magnetic fields.
-This course is about those fields and what they do to the beam.
+It does so with a beam of electrons that is formed, focused, and steered by electric and magnetic fields, and this course is about those fields and what they do to the beam.
 This first page sets the scene: why we use electrons at all, what the main types of microscopes look like, and what limits them.
 We will spend the rest of the course making each of these limits quantitative.
 
@@ -22,8 +21,7 @@ d = \frac{\lambda}{2 n \sin\alpha},
 :::
 
 where $\lambda$ is the wavelength of the light, $n$ the refractive index around the specimen, and $\alpha$ the largest angle at which the objective lens accepts light.
-With visible light and the best objectives, $n\sin\alpha \approx 1.4$, so $d$ is about 200 nm.
-Finer details call for a shorter wavelength.
+With visible light and the best objectives, $n\sin\alpha \approx 1.4$, so $d$ is about 200 nm, and finer details call for a shorter wavelength.
 
 In 1924, Louis de Broglie proposed that every particle with momentum $p$ has a wavelength $\lambda = h/p$, where $h$ is Planck's constant.
 An electron accelerated from rest through a potential $\Phi_0$ has kinetic energy $e\Phi_0$.
@@ -34,8 +32,7 @@ At the voltages used in microscopes, tens to hundreds of kilovolts, it moves at 
 \lambda = \frac{h}{p} = \frac{h}{\sqrt{2 m e \hat\Phi_0}}, \qquad \hat\Phi_0 = \Phi_0 \left(1 + \frac{e\Phi_0}{2mc^2}\right),
 :::
 
-where $m$ is the rest mass of the electron and $\hat\Phi_0$ is the relativistically corrected potential.
-We will meet $\hat\Phi$ throughout the course.
+where $m$ is the rest mass of the electron and $\hat\Phi_0$ is the relativistically corrected potential, which we will meet throughout the course.
 
 | Voltage | $\lambda$ (pm) | non-relativistic $\lambda$ (pm) | $v/c$ |
 |---|---|---|---|
@@ -46,7 +43,7 @@ We will meet $\hat\Phi$ throughout the course.
 
 At 200 kV, the wavelength is 2.5 pm, five orders of magnitude shorter than that of visible light and a hundred times smaller than the distance between atoms.
 Yet the best uncorrected electron microscopes resolve about 0.2 nm, and the best corrected ones about 0.05 nm.
-The reason is in @eq_abbe: electron lenses are so imperfect that the angle $\alpha$ has to be kept to about 10 mrad, compared with about 1 rad in a light microscope.
+The reason is in @eq_abbe, because electron lenses are so imperfect that the angle $\alpha$ has to be kept to about 10 mrad, compared with about 1 rad in a light microscope.
 Why electron lenses are imperfect, and what can be done about it, is a large part of this course.
 
 (history)=
@@ -59,7 +56,7 @@ Ruska shared the 1986 Nobel Prize in Physics for this work.
 
 In 1936, Otto Scherzer proved that every round electron lens has positive spherical and chromatic aberration, which no lens design can remove {cite:p}`10.1007/BF01349606`.
 In 1947 he also pointed out ways around his theorem, for example by giving up rotational symmetry.
-It took another fifty years of progress in electronics, mechanics, and computing before aberration correctors worked in practice: in 1998, Haider and coworkers demonstrated a corrected TEM, based on a design by Rose {cite:p}`10.1038/33823`.
+It took another fifty years of progress in electronics, mechanics, and computing before aberration correctors worked in practice, and in 1998 Haider and coworkers demonstrated a corrected TEM, based on a design by Rose {cite:p}`10.1038/33823`.
 Today, corrected microscopes routinely resolve the atoms in a crystal, and their design is one of the destinations of this course (W09–W14).
 
 (microscope-types)=
@@ -81,8 +78,7 @@ How they are combined depends on how the image is formed.
 - A **scanning transmission electron microscope** (STEM) also scans a focused probe, but across a thin specimen, and records the electrons transmitted through it.
   Most modern TEMs can be operated in both modes, and we will see in W04 that the two are related by reciprocity.
 
-The widget below shows the ray paths through an SEM and an S/TEM column.
-We will use it again in W04, once we know how to compute those paths.
+The widget below shows the ray paths through an SEM and an S/TEM column, which we will use again in W04, once we know how to compute those paths.
 
 :::{anywidget} https://curiousbeams.github.io/em-widgets/observable-notebook.mjs
 {
@@ -98,7 +94,7 @@ We will use it again in W04, once we know how to compute those paths.
 :::
 
 (scanning)=
-## Scanning Takes Time
+## The Time to Scan an Image
 
 A scanning microscope records one pixel at a time, so the time to record an image is
 
@@ -131,10 +127,9 @@ Diffraction dominates at small angles and the aberrations at large ones, and the
 The formulas are derived in W05–W07.
 :::
 
-@fig_w01_probe_size shows the competition for an SEM.
-Diffraction favors large angles and the aberrations favor small ones, so there is an optimum.
+@fig_w01_probe_size shows this competition for an SEM, in which diffraction favors large angles and the aberrations favor small ones, so there is an optimum.
 At 5 kV, chromatic aberration is the stronger of the two aberrations at the optimum, because the energy spread of the source is a larger fraction of the beam energy.
-Shifting the optimum means changing the lenses: smaller aberrations allow larger angles, and so smaller probes and more current.
+Shifting the optimum means changing the lenses, since smaller aberrations allow larger angles, and so smaller probes and more current.
 By W07 we will be able to compute each of these curves for a real column, and from W09 on we will see how correctors change them.
 
 :::{tip} Notebook

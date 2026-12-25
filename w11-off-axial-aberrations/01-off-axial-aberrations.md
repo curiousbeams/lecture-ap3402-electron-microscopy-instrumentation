@@ -5,11 +5,10 @@ numbering:
   enumerator: W11.%s
 ---
 
-So far, every aberration we met was axial: it blurs the image of a point on the axis, and it is the same for every point near it.
+So far, every aberration we met was axial, blurring the image of a point on the axis in the same way for every point near it.
 A TEM images a whole field of view, an SEM scans its probe away from the axis, and a multi-beam SEM sends dozens of beams through its objective side by side.
 Points away from the axis are imaged with further aberrations, which grow with their distance from the axis.
-This page shows where these off-axial aberrations come from and what they look like.
-The [next page](./02-fitting-field-aberrations.md) computes them for a real lens with em-ray-tracer.
+This page shows where these off-axial aberrations come from and what they look like, and the [next page](./02-fitting-field-aberrations.md) computes them for a real lens with em-ray-tracer.
 
 (shifted-spherical)=
 ## Spherical Aberration Seen from Off the Axis
@@ -29,8 +28,7 @@ Expanding the error in powers of $\alpha_a$ gives
 + \underbrace{|\alpha_c|^2\alpha_c}_{\text{distortion}}.
 :::
 
-The axial spherical aberration is still there.
-Four new terms appear, each with its own dependence on the aperture ($\alpha_a$) and on the field ($\alpha_c$), and together they are the off-axial aberrations of third order.
+The axial spherical aberration is still there, and four new terms appear, each with its own dependence on the aperture ($\alpha_a$) and on the field ($\alpha_c$), which together are the off-axial aberrations of third order.
 A real lens has them for more reasons than this one, so each gets its own coefficient, but the structure stays the same.
 
 (five-aberrations)=
@@ -47,32 +45,31 @@ em-ray-tracer describes a round lens by the object position $w = x + iy$ and the
 + c_\mathrm{dist}|w|^2 w .
 :::
 
-These are the only third-order terms that rotational symmetry allows: turning both $w$ and $\omega$ by an angle turns $\Delta w$ by the same angle.
+These are the only third-order terms that rotational symmetry allows, since turning both $w$ and $\omega$ by an angle must turn $\Delta w$ by the same angle.
 @fig_w11_patterns shows the pattern each makes for an object point on the $x$ axis.
 
 - **Spherical aberration** blurs every point the same way, into a round disc.
 - **Coma** grows linearly with the distance from the axis. Each cone of rays becomes a circle of radius $|c_\mathrm{coma}||\omega|^2|w|$, displaced from the image point by twice its radius, so the circles of all cones fill a comet with a 60° tail pointing away from the axis.
 - **Astigmatism** grows as the square of the distance. At the image plane it maps each cone of rays onto a circle, traversed the other way round, but it focuses the rays in the radial and in the tangential direction at different distances, into two short lines at right angles.
-- **Field curvature** also grows as the square of the distance. It is a defocus that depends on $|w|^2$: the sharp image lies on a curved surface instead of a plane.
-- **Distortion** grows as the cube of the distance. It does not blur at all, but moves each image point, so that a square grid is imaged with its lines bent outwards (pincushion) or inwards (barrel).
+- **Field curvature** also grows as the square of the distance. It is a defocus that depends on $|w|^2$, so the sharp image lies on a curved surface instead of a plane.
+- **Distortion** grows as the cube of the distance. It does not blur at all, but moves each image point, so that a square grid is imaged with its lines bent outward (pincushion) or inward (barrel).
 
 :::{figure} #fig-w11-patterns
 :label: fig_w11_patterns
 The patterns of the five third-order aberrations for an object point on the $x$ axis, made by three cones of rays (blue, green, orange from the inside out).
 Astigmatism is drawn for the outer cone at three focus settings, which shows its two line foci.
-Distortion is drawn on a grid of object points (grey), whose images it moves (orange).
+Distortion is drawn on a grid of object points (gray), whose images it moves (orange).
 :::
 
 (anisotropic-aberrations)=
 ## Anisotropic Aberrations
 
 In a magnetic lens, the electrons spiral around the axis, and the image is rotated.
-The coefficients of coma, astigmatism, and distortion then become complex: their real parts are the isotropic aberrations above, and their imaginary parts are anisotropic ones, turned by 90°.
+The coefficients of coma, astigmatism, and distortion then become complex, with real parts that are the isotropic aberrations above and imaginary parts that are anisotropic ones, turned by 90°.
 Anisotropic coma tilts the comet sideways, anisotropic astigmatism turns the line foci, and anisotropic distortion twists the image of a square grid into a spiral.
-This is why @eq_seidel_deviation writes the second coma term with the complex conjugate $\bar c_\mathrm{coma}$: anisotropic coma enters it with the opposite sign.
+This is why @eq_seidel_deviation writes the second coma term with the complex conjugate $\bar c_\mathrm{coma}$, because anisotropic coma enters it with the opposite sign.
 The two coma terms are tied together because all the terms derive from a single aberration function, which we meet in W12 and W13.
-Spherical aberration and field curvature have no anisotropic part.
-Electrostatic lenses do not rotate the image, so all their coefficients are real.
+Spherical aberration and field curvature have no anisotropic part, and electrostatic lenses, which do not rotate the image, have only real coefficients.
 
 (notation-off-axial)=
 ## Notation

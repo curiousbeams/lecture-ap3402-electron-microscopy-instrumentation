@@ -5,7 +5,7 @@ numbering:
 ---
 
 :::{attention}
-Work in pairs and complete **all four** exercises.
+Work in pairs and complete all four exercises.
 Hand in one executed notebook (or a PDF of it) per pair on Brightspace, with your derivations as Markdown cells or scanned pages.
 Start from the [starter notebook](../notebooks/w15-assignment-starter.ipynb).
 It provides the MEMS einzel lens of the lecture at any size, its focal properties from em-ray-tracer, the probe model of W07, and the lens with one or more electrodes moved sideways.

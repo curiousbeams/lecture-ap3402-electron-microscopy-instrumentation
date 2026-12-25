@@ -5,7 +5,7 @@ numbering:
 ---
 
 :::{attention}
-Work in pairs and complete **all four** exercises.
+Work in pairs and complete all four exercises.
 Hand in one executed notebook (or a PDF of it) per pair on Brightspace, with your derivations as Markdown cells or scanned pages.
 Start from the [starter notebook](../notebooks/w09-assignment-starter.ipynb).
 It provides a Fourier analysis of a wall potential, the power of a thin multipole, a helper that traces a parallel beam, and the block quadrupole of @fig_w09_quadrupole.

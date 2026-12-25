@@ -5,7 +5,7 @@ numbering:
 ---
 
 :::{attention}
-Work in pairs and complete **all four** exercises.
+Work in pairs and complete all four exercises.
 Hand in one executed notebook (or a PDF of it) per pair on Brightspace, with your derivations as Markdown cells or scanned pages.
 Start from the [starter notebook](../notebooks/w02-assignment-starter.ipynb), which loads the data for Exercise [](#ex_w02_double_slit).
 :::
@@ -50,7 +50,7 @@ It also lists the accelerating voltage, the exposure time, the slit length, the 
 ::::{exercise} A biprism
 :label: ex_w02_biprism
 
-A point source sits a distance $a$ above a biprism wire of radius $r_w$, which deflects electrons towards it by an angle $\alpha$, and a detector a distance $b$ below the wire.
+A point source sits a distance $a$ above a biprism wire of radius $r_w$, which deflects electrons toward it by an angle $\alpha$, and a detector a distance $b$ below the wire.
 
 1. Trace a fan of rays through `Biprism` in em-ray-tracer for $a$ = 0.15 m, $b$ = 0.25 m, $r_w$ = 0.25 µm, and deflections from 5 to 30 µrad. Measure the width of the overlap region at the detector and the separation of the two virtual sources, and compare them with geometrical expressions that include the shadow of the wire.
 2. Show that the two rays that reach the same detector point passed the plane of the wire a distance $d_\text{eff} = 2\alpha a b/(a + b)$ apart. Use the double-slit results to write down the fringe spacing at the detector and the visibility for an rms illumination angle $\sigma$ at the wire.

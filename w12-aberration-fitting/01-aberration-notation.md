@@ -8,13 +8,12 @@ numbering:
 In W11 we fitted the five third-order aberrations that a round lens allows.
 A misaligned lens, a multipole corrector, or a deflector breaks the round symmetry, and many more terms appear.
 This week we learn to name all of them, in one notation that covers every term, and to fit them so that we can trust the numbers.
-This page introduces the aberration function and the four-index notation.
-The [next page](./02-fitting-in-practice.md) turns to the fit itself.
+This page introduces the aberration function and the four-index notation, and the [next page](./02-fitting-in-practice.md) turns to the fit itself.
 
 (aberration-function)=
 ## One Function for All Aberrations
 
-In W11, the two coma terms were tied together: the second carried the conjugate of the first coefficient in @eq_seidel_deviation.
+In W11, the two coma terms were tied together, since the second carried the conjugate of the first coefficient in @eq_seidel_deviation.
 The reason is that all the ray deviations of a lens derive from one scalar function of the slope $\omega$ and the object point $w$ of a ray, the **aberration function** $\chi(\omega, w)$:
 
 :::{math}
@@ -54,19 +53,18 @@ The four indices tell us what a term does without any algebra.
 
 - **Order.** The deviation has order $n = j + k + l + m - 1$ in the slope and the object point together.
 - **Symmetry in the aperture.** The pattern of a cone of rays repeats $|j - k|$ times around it: once for coma, twice for astigmatism, three times for three-fold astigmatism.
-- **Growth across the field.** The term grows as the distance of the object point from the axis to the power $l + m$. Terms with $l = m = 0$ are the same for every object point: these are the axial aberrations.
+- **Growth across the field.** The term grows as the distance of the object point from the axis to the power $l + m$. Terms with $l = m = 0$, the axial aberrations, are the same for every object point.
 - **Turning across the field.** As the object point goes once around the axis, the pattern turns $l - m$ times.
 - **Round lenses.** Turning both $\omega$ and $w$ by an angle $\phi$ multiplies $f$ by $e^{i[(j-k)+(l-m)]\phi}$. A round lens can only have terms that are unchanged by this, so $(j - k) + (l - m) = 0$.
 - **Real terms.** When $j = k$ and $l = m$, the monomial is real, and only the real part of $c$ counts. Spherical aberration, defocus, and field curvature have no anisotropic part for this reason.
 
-A term and its partner with the indices swapped in pairs, $k\,j\,m\,l$, describe the same aberration with the conjugate coefficient, so a basis keeps only one of each pair.
-@fig_w12_terms shows ten of them.
+A term and its partner with the indices swapped in pairs, $k\,j\,m\,l$, describe the same aberration with the conjugate coefficient, so a basis keeps only one of each pair, and @fig_w12_terms shows ten of them.
 
 :::{figure} #fig-w12-terms
 :label: fig_w12_terms
-The patterns of ten terms of the aberration function, labelled by their indices $j\,k\,l\,m$, for a real coefficient.
+The patterns of ten terms of the aberration function, labeled by their indices $j\,k\,l\,m$, for a real coefficient.
 Each object point of a 5×5 grid sends two cones of rays (blue, orange), drawn as small circles around the point, which the term deforms.
-The top row has the axial aberrations, the same everywhere; the bottom row has the off-axial ones of W11 and one term that a round lens does not allow.
+The top row has the axial aberrations, the same everywhere, and the bottom row has the off-axial ones of W11 and one term that a round lens does not allow.
 :::
 
 (notation-crosswalk)=
@@ -82,7 +80,7 @@ C_{nm}\, e^{i m \phi_{nm}} = (n + 1)\, c_{jk00} ,
 :::
 
 and @tbl_w12_crosswalk lists the terms we use most.
-We checked every factor in the notebook by fitting the same rays in both notations: they agree to all printed digits.
+We checked every factor in the notebook by fitting the same rays in both notations, and they agree to all printed digits.
 
 :::{table} The aberrations we meet most, in three notations. The last column converts the four-index coefficient.
 :label: tbl_w12_crosswalk
