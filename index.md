@@ -49,12 +49,12 @@ The course starts on 8 February 2027. Further dates follow the TU Delft academic
 | W03 | [Round lenses](#laplace-cylindrical) |
 | W04 | [Paraxial optics and transfer matrices](#paraxial-electrostatic) |
 | W05 | [Non-paraxial tracing and first aberrations](#cartesian-expansion) |
-| W06 | Lens simulation: finite differences and boundary elements |
-| W07 | Probe-forming systems |
-| W08 | Coulomb interactions |
-| W09 | Multipoles I |
-| W10 | Multipoles II: stigmators, deflectors, and correctors |
-| W11 | Off-axial aberrations |
+| W06 | [Lens simulation: finite differences and boundary elements](#simulation-workflow) |
+| W07 | [Probe-forming systems](#probe-column) |
+| W08 | [Coulomb interactions](#electron-spacing) |
+| W09 | [Multipoles I](#why-multipoles) |
+| W10 | [Multipoles II: stigmators, deflectors, and correctors](#deflection-angle) |
+| W11 | [Off-axial aberrations](#shifted-spherical) |
 | W12 | Aberration fitting and notation |
 | W13 | Wave aberrations |
 | W14 | Measuring and correcting wave aberrations |

@@ -1,0 +1,13 @@
+---
+title: Coulomb Monte Carlo Source Code
+short_title: Coulomb Monte Carlo
+---
+
+The course Monte Carlo simulation of stochastic Coulomb interactions in [`notebooks/coulomb_mc.py`](../notebooks/coulomb_mc.py), used in W08.
+It follows a stream of electrons through one field-free beam segment, with every electron pushing on every other one, and measures their trajectory displacement and energy spread.
+It also holds the analytic estimates for the same segment, @eq_td_holtsmark to @eq_td_combined.
+Like the [lens solvers](./lens-solvers-source.md), it is short enough to read in one sitting.
+
+```{literalinclude} ../notebooks/coulomb_mc.py
+:linenos:
+```

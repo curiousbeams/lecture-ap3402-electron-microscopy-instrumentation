@@ -262,18 +262,40 @@ class RingBEM:
         terms = (-1) ** n * factorial * eval_legendre(n, u / R) / R ** (n + 1)
         return terms @ self._c
 
-    def axial_torch(self):
+    def axial_torch(self, scale=1.0, points=8, derivative=0):
         """phi(0, z) as a torch function of a 0-d z, for ``RoundFieldLens.from_axial_analytical``.
 
-        em-ray-tracer differentiates it with autograd, so its derivatives are exact too.
+        em-ray-tracer differentiates it with autograd, so its derivatives are exact too. ``scale``
+        multiplies the potential, which is how one solution with unit voltages is reused at any
+        excitation. ``points`` is the number of rings per panel in the on-axis sum: 8 reuses the
+        quadrature of the solve, and 2 (a 2-point Gauss rule on each panel) is four times
+        faster and, for panels much shorter than their distance to the axis, as accurate.
+
+        ``derivative=1`` returns d phi / dz instead. For a magnetic lens solved for the scalar
+        potential psi of ideal iron pole pieces, ``axial_torch(scale=-MU0, derivative=1)`` is
+        the axial field B(z) = -mu0 psi'(z).
         """
         import torch
 
-        a = torch.as_tensor(self._a)
-        zs = torch.as_tensor(self._zs)
-        c = torch.as_tensor(self._c)
+        if points == 8:
+            a, zs, c = self._a, self._zs, self._c
+        else:
+            x, w = np.polynomial.legendre.leggauss(points)
+            p0, p1 = np.array(self.starts), np.array(self.ends)
+            length = np.linalg.norm(p1 - p0, axis=1)
+            pts = p0[:, None, :] + ((x + 1) / 2)[None, :, None] * (p1 - p0)[:, None, :]
+            a, zs = pts[..., 0].ravel(), pts[..., 1].ravel()
+            c = (self.sigma[:, None] * length[:, None] * w[None, :] / 2 * pts[..., 0] / (2 * EPS0)).ravel()
+        a, zs, c = (torch.as_tensor(v) for v in (a, zs, scale * c))
 
-        def phi(z):
-            return (c / torch.sqrt(a**2 + (z - zs) ** 2)).sum()
+        if derivative == 0:
+            def phi(z):
+                return (c / torch.sqrt(a**2 + (z - zs) ** 2)).sum()
+        elif derivative == 1:
+            def phi(z):
+                u = z - zs
+                return -(c * u / (a**2 + u**2) ** 1.5).sum()
+        else:
+            raise ValueError("derivative must be 0 or 1")
 
         return phi

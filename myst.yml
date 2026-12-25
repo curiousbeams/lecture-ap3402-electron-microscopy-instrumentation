@@ -73,6 +73,9 @@ project:
     BEM: boundary element method
     CTF: contrast transfer function
     PSF: point spread function
+    FW50: full width containing 50% of the current
+    FEM: finite element method
+    SCOFF: sharp cut-off fringe field
   toc:
     - file: index.md
     - title: "W01: Introduction"
@@ -99,11 +102,42 @@ project:
         - file: w05-non-paraxial-optics/01-non-paraxial-ray-equations.md
         - file: w05-non-paraxial-optics/02-spherical-aberration.md
         - file: w05-non-paraxial-optics/w05-assignment.md
+    - title: "W06: Lens Simulation"
+      children:
+        - file: w06-lens-simulation/01-field-solvers.md
+        - file: w06-lens-simulation/02-lens-properties.md
+        - file: w06-lens-simulation/w06-assignment.md
+    - title: "W07: Probe-Forming Systems"
+      children:
+        - file: w07-probe-forming/01-probe-size.md
+        - file: w07-probe-forming/02-probe-current.md
+        - file: w07-probe-forming/w07-assignment.md
+    - title: "W08: Coulomb Interactions"
+      children:
+        - file: w08-coulomb-interactions/01-coulomb-interactions.md
+        - file: w08-coulomb-interactions/02-coulomb-in-the-probe.md
+        - file: w08-coulomb-interactions/w08-assignment.md
+    - title: "W09: Multipoles I"
+      children:
+        - file: w09-multipoles/01-multipole-fields.md
+        - file: w09-multipoles/02-quadrupole-optics.md
+        - file: w09-multipoles/w09-assignment.md
+    - title: "W10: Multipoles II"
+      children:
+        - file: w10-multipoles-applications/01-deflectors-stigmators.md
+        - file: w10-multipoles-applications/02-aberration-correctors.md
+        - file: w10-multipoles-applications/w10-assignment.md
+    - title: "W11: Off-Axial Aberrations"
+      children:
+        - file: w11-off-axial-aberrations/01-off-axial-aberrations.md
+        - file: w11-off-axial-aberrations/02-fitting-field-aberrations.md
+        - file: w11-off-axial-aberrations/w11-assignment.md
     - title: Appendices
       children:
         - file: appendices/background.md
         - file: appendices/notation.md
         - file: appendices/lens-solvers-source.md
+        - file: appendices/coulomb-mc-source.md
     - title: Notebooks
       children:
         - pattern: notebooks/*.ipynb

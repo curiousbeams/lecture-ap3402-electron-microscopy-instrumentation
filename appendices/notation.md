@@ -60,6 +60,28 @@ and the ray deviation at the image is its gradient with respect to $\boldsymbol{
 
 abTEM's `defocus` is $\Delta f = -C_{10}$, so a positive defocus is an underfocus.
 
-% TODO(W11–W12): off-axial (Seidel) terms, their anisotropic parts, and the four-index notation of
-% the aberration-fitting week, described in our own words, with em-ray-tracer's coma, field_astigmatism,
-% field_curvature, distortion, and o{a}{b}w{c}{d} names.
+(notation-off-axial-aberrations)=
+## Off-Axial Aberrations
+
+In W11, the third-order deviation at the image of a round lens, for a ray with object-side slope $\omega = x' + iy'$ from the object point $w = x + iy$, is written as
+
+$$
+\Delta w = C_{30}|\omega|^2\omega + 2c_\mathrm{coma}|\omega|^2 w + \bar c_\mathrm{coma}\,\omega^2\bar w + c_\mathrm{ast}\,\bar\omega w^2 + c_\mathrm{curv}|w|^2\omega + c_\mathrm{dist}|w|^2 w .
+$$
+
+The slides write the same polynomial with the position $u_a = \omega\, h_a$ of the ray in the aperture, where $h_a$ is the axial ray there, and the object position $u_0 = w$.
+
+| Term | Name | em-ray-tracer | Slides | Complex in a magnetic lens |
+|---|---|---|---|---|
+| $\lvert\omega\rvert^2\omega$ | spherical aberration | `C30` | $C_1 = C_{30}/h_a^3$ | no |
+| $\lvert\omega\rvert^2 w$, $\omega^2\bar w$ | coma | `coma` | $C_3 = 2c_\mathrm{coma}/h_a^2$, $C_2 = \bar c_\mathrm{coma}/h_a^2$ | yes |
+| $\bar\omega w^2$ | astigmatism (field astigmatism) | `field_astigmatism` | $C_5 = c_\mathrm{ast}/h_a$ | yes |
+| $\lvert w\rvert^2\omega$ | field curvature | `field_curvature` | $C_4 = c_\mathrm{curv}/h_a$ | no |
+| $\lvert w\rvert^2 w$ | distortion | `distortion` | $C_6 = c_\mathrm{dist}$ | yes |
+
+The imaginary parts are the anisotropic aberrations of magnetic lenses, and they vanish in electrostatic lenses.
+em-ray-tracer fits these terms with `AberrationBasis.round_lens(3)`, to rays from `Rays.from_object_points`, which are centred on the direction of the axis.
+With `rotation="larmor"`, the coefficients refer to the Larmor frame of the lens.
+
+% TODO(W12): the four-index notation of the aberration-fitting week, described in our own words,
+% with em-ray-tracer's o{a}{b}w{c}{d} names.
