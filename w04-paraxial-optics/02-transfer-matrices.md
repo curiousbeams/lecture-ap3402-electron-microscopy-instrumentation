@@ -3,6 +3,10 @@ title: Transfer Matrices & Ray Diagrams
 short_title: Ray Diagrams
 numbering:
   enumerator: W04.%s
+  equation:
+    start: 13
+  figure:
+    start: 4
 ---
 
 Because the paraxial ray equation is linear, every element of a column maps the position and slope of a ray linearly onto new ones.

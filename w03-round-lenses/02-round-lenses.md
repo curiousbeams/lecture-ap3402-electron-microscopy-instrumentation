@@ -3,6 +3,10 @@ title: Electrostatic & Magnetic Round Lenses
 short_title: Round Lenses
 numbering:
   enumerator: W03.%s
+  equation:
+    start: 11
+  figure:
+    start: 3
 ---
 
 (round-lenses)=

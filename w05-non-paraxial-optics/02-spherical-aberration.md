@@ -3,6 +3,10 @@ title: Spherical and Chromatic Aberration
 short_title: Spherical Aberration
 numbering:
   enumerator: W05.%s
+  equation:
+    start: 5
+  figure:
+    start: 2
 ---
 
 In the previous page we saw that a round lens images a point to a disk whose radius grows as the cube of the angle.

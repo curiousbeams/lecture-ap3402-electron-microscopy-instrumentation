@@ -2,6 +2,10 @@
 title: Coherence
 numbering:
   enumerator: W02.%s
+  equation:
+    start: 4
+  figure:
+    start: 2
 ---
 
 Electrons are waves, and a TEM forms its images by interference: between the unscattered wave and the waves scattered by the specimen.
