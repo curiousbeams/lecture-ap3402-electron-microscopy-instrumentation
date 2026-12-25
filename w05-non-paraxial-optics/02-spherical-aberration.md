@@ -26,7 +26,7 @@ For a round lens, in the Larmor frame, all terms of second order vanish by symme
 r'' + \frac{\gamma\varphi'}{2\hat\varphi}\, r' + \frac{\gamma\varphi'' + \eta^2 B^2}{4\hat\varphi}\, r = F_3(r, r', z),
 :::
 
-where the left side is the paraxial equation (@eq_paraxial_general) and $F_3$ collects all terms of third order in $r$ and $r'$.
+where the left side is the paraxial equation ([%s](#eq_paraxial_general)) and $F_3$ collects all terms of third order in $r$ and $r'$.
 The aberrations are small compared with the paraxial ray, so we can find them by perturbation.
 Let's write the ray as the paraxial ray plus a small deviation, $r = r_1 + \Delta r$, and evaluate $F_3$ on the paraxial ray alone.
 The deviation then obeys the paraxial equation with $F_3(r_1, r_1', z)$ as a source.
@@ -94,7 +94,7 @@ This is why the aberration of a lens is dominated by the region where the beam i
 
 A demagnifying lens, such as a probe-forming lens, takes small angles at the object and makes large angles at the image.
 It is usually more natural to refer the aberration to the image-side angle $\alpha_i$.
-At equal potentials on both sides, the Helmholtz–Lagrange relation (@eq_helmholtz_lagrange) gives $\alpha_o = M \alpha_i$, so @eq_cs_definition becomes
+At equal potentials on both sides, the Helmholtz–Lagrange relation ([%s](#eq_helmholtz_lagrange)) gives $\alpha_o = M \alpha_i$, so @eq_cs_definition becomes
 
 :::{math}
 :label: eq_cs_image_side
@@ -203,8 +203,8 @@ Referred to the image-side angle, $C_{c,i} = M^2 C_{c,o}$.
 > Spherical aberration grows with the cube of the angle.
 > At small angles, chromatic aberration therefore wins, which is why it limits low-voltage microscopes, where $\Delta E/E$ is large.
 
-The em-ray-tracer version we use does not yet fit chromatic coefficients.
-Instead, the notebook traces one ray through the same lens at two beam voltages, $V(1 \pm \delta)$, and compares the separation at the image with @eq_cc_magnetic and @eq_cc_electrostatic.
+Here the notebook traces one ray through the same lens at two beam voltages, $V(1 \pm \delta)$, and compares the separation at the image with @eq_cc_magnetic and @eq_cc_electrostatic.
+In W12 we fit chromatic aberration directly, from rays with an energy spread.
 They agree to within $5 \times 10^{-5}$.
 For the Glaser lens near $k^2 = 2$, $C_{c,i} \approx 0.66a$, comparable to $C_{s,i}$, as for real objective lenses.
 

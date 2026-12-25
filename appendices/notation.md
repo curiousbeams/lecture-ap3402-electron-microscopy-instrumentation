@@ -28,8 +28,8 @@ It grows with the course.
 | $k^2$ | Glaser strength, $\eta^2 B_0^2 a^2 / 4\hat\Phi_0$ | | set through `B0` in `RoundFieldLens.glaser` |
 | $k$ | Schiske strength, @eq_schiske | | `k` in `RoundFieldLens.schiske` |
 | $C_{s,o}$, $C_{s,i}$ | spherical aberration referred to the object or image side | $C_3$, $C_s$ | `C30` $= \lvert M \rvert\, C_{s,o}$, see @eq_c30_convention |
-| $C_{c,o}$, $C_{c,i}$ | chromatic aberration referred to the object or image side | $C_c$ | measured by changing `voltage` (not fitted yet) |
-| $\Delta E / E$ | relative energy deviation | $\Delta U / U$ | state column `delta` (not used by the solvers yet) |
+| $C_{c,o}$, $C_{c,i}$ | chromatic aberration referred to the object or image side | $C_c$ | `C10_d1` $= -\kappa\,\lvert M \rvert\, C_{c,o}$ with `chromatic=1` (W12) |
+| $\Delta E / E$ | relative energy deviation | $\Delta U / U$ | state column `delta`: a ray sees the potential $\varphi + \delta V$ |
 
 em-ray-tracer works in SI units throughout: meters, volts, and tesla.
 The ray state is $(x, x', y, y', \delta)$.
@@ -83,5 +83,10 @@ The imaginary parts are the anisotropic aberrations of magnetic lenses, and they
 em-ray-tracer fits these terms with `AberrationBasis.round_lens(3)`, to rays from `Rays.from_object_points`, which are centred on the direction of the axis.
 With `rotation="larmor"`, the coefficients refer to the Larmor frame of the lens.
 
-% TODO(W12): the four-index notation of the aberration-fitting week, described in our own words,
-% with em-ray-tracer's o{a}{b}w{c}{d} names.
+(notation-four-index)=
+## The Four-Index Notation
+
+W12 writes every term of the aberration function as $\mathrm{Re}[c_{jklm}\,\omega^j\bar\omega^k w^l\bar w^m]$, the notation of the GPT code, which em-ray-tracer's `AberrationBasis.full` names `o{j}{k}w{l}{m}`.
+The order is $j + k + l + m - 1$, the pattern repeats $|j - k|$ times around a cone of rays, and a round lens allows only terms with $(j - k) + (l - m) = 0$.
+For axial terms, $C_{nm} e^{im\phi_{nm}} = (n + 1)\, c_{jk00}$ with $n = j + k - 1$ and $m = |k - j|$; @tbl_w12_crosswalk converts the others.
+Chromatic terms, the same terms times $\delta^c$, are named with the suffix `_d{c}` in em-ray-tracer.

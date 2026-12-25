@@ -14,7 +14,7 @@ The difference between these rays and the paraxial ones is the aberration of the
 (cartesian-expansion)=
 ## The Field Off the Axis
 
-In W03 we expanded the potential of a round lens in powers of $r$ (@eq_near_axis_expansion).
+In W03 we expanded the potential of a round lens in powers of $r$ ([%s](#eq_near_axis_expansion)).
 The ray equations are easiest to write in Cartesian coordinates, so let's rewrite that expansion for the field components.
 Let $F(z)$ be the axial profile of the lens: the axial field $B(z)$ for a magnetic lens, or the axial potential $\varphi(z)$ for an electrostatic one.
 Laplace's equation then fixes the field at every point near the axis,

@@ -18,7 +18,7 @@ This page sketches the first and does the second with em-ray-tracer, for a magne
 (off-axial-perturbation)=
 ## Six Integrals from One Perturbation
 
-In W05 we found the spherical aberration of a round lens by perturbation (@eq_aberration_green).
+In W05 we found the spherical aberration of a round lens by perturbation, with @eq_aberration_green.
 The same calculation gives the off-axial aberrations, once we let the paraxial ray start away from the axis.
 
 Let's work in the Larmor frame and combine $x$ and $y$ into $u = x + iy$.
@@ -129,7 +129,7 @@ at the Gaussian image, and distortion moves the spot by $|c_\mathrm{dist}|u_0^3$
 
 :::{figure} #fig-w11-field-growth
 :label: fig_w11_field_growth
-The full width of each aberration pattern (@eq_pattern_sizes) at the image of the Glaser lens, against the distance of the object point from the axis, for a cone of 1 mrad.
+The full width of each aberration pattern, from @eq_pattern_sizes, at the image of the Glaser lens, against the distance of the object point from the axis, for a cone of 1 mrad.
 For distortion, the line shows the displacement of the spot.
 :::
 

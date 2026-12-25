@@ -55,7 +55,7 @@ The course starts on 8 February 2027. Further dates follow the TU Delft academic
 | W09 | [Multipoles I](#why-multipoles) |
 | W10 | [Multipoles II: stigmators, deflectors, and correctors](#deflection-angle) |
 | W11 | [Off-axial aberrations](#shifted-spherical) |
-| W12 | Aberration fitting and notation |
+| W12 | [Aberration fitting and notation](#aberration-function) |
 | W13 | Wave aberrations |
 | W14 | Measuring and correcting wave aberrations |
 | W15 | MEMS electron optics |

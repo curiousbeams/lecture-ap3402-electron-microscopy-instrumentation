@@ -27,7 +27,7 @@ $$
 
 The lateral magnification is the ratio of image height to object height, and the angular magnification is the ratio of the angles of a ray at the image and at the object.
 For a thin lens with the same medium on both sides, they are each other's inverse: an image that is demagnified ten times is formed by rays whose angles are ten times larger.
-In W04 we will see that this is a special case of the Helmholtz–Lagrange relation (@eq_helmholtz_lagrange), which also holds for thick lenses and for lenses that change the electron energy.
+In W04 we will see that this is a special case of the Helmholtz–Lagrange relation ([%s](#eq_helmholtz_lagrange)), which also holds for thick lenses and for lenses that change the electron energy.
 
 :::{note} Notation
 The book writes $u$ and $v$ for the object and image distances and takes the magnification $M_T = v/u$ as positive.
@@ -72,7 +72,7 @@ The Rayleigh criterion, in which the maximum of one Airy pattern falls on the fi
 Which of the two applies in practice depends on how small a dip between two peaks can be detected in the presence of noise.
 For visible light, $d$ is a few hundred nanometers.
 
-Electrons have a de Broglie wavelength of a few picometers at the voltages used in microscopes (@eq_wavelength), so diffraction alone would allow a resolution far below an atomic spacing.
+Electrons have a de Broglie wavelength of a few picometers at the voltages used in microscopes ([%s](#eq_wavelength)), so diffraction alone would allow a resolution far below an atomic spacing.
 In practice, electron microscopes are limited by lens aberrations long before they reach the diffraction limit, which is why correcting them took so much effort (W01).
 
 Read more in the book: [Diffraction and diffraction limit](https://interactivetextbooks.tudelft.nl/basic-principles-of-biological-electron-microscopy/content/2_essential-background.html#diffraction-and-diffraction-limit), [The diffraction limit](https://interactivetextbooks.tudelft.nl/basic-principles-of-biological-electron-microscopy/content/3_basics-of-electron-microscopy.html#the-diffraction-limit), and [Quantum mechanics and the wave character of electrons](https://interactivetextbooks.tudelft.nl/basic-principles-of-biological-electron-microscopy/content/3_basics-of-electron-microscopy.html#quantum-mechanics-and-the-wave-character-of-electrons).

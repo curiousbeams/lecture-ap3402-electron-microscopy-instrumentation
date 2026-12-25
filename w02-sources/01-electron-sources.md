@@ -57,7 +57,7 @@ where $d^2 I$ is the current that passes through a small area $dA$ within a smal
 An aperture changes neither the current density nor the angular density of the rays it lets through.
 It only reduces the area or the angle, and the current with it, so it leaves $B$ unchanged.
 A lens does not change $B$ either: if it demagnifies a source image, the area shrinks and the solid angle grows by the same factor.
-We will prove this in W04, as the Helmholtz–Lagrange relation (@eq_helmholtz_lagrange).
+We will prove this in W04, as the Helmholtz–Lagrange relation ([%s](#eq_helmholtz_lagrange)).
 
 Acceleration does change $B$.
 The transverse momentum of an electron is unchanged by a field along the axis, while its longitudinal momentum grows, so its angle shrinks as $1/p$ and the solid angle as $1/p^2$.

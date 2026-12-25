@@ -13,7 +13,7 @@ The higher orders are the aberrations, which are the subject of W05.
 (paraxial-electrostatic)=
 ## Electrostatic Focusing
 
-Near the axis, the radial field of a round electrostatic lens is $E_r = \tfrac{r}{2}\varphi''(z)$ (@eq_near_axis_field), so Newton's law for the radial motion reads
+Near the axis, the radial field of a round electrostatic lens is $E_r = \tfrac{r}{2}\varphi''(z)$ ([%s](#eq_near_axis_field)), so Newton's law for the radial motion reads
 
 $$
 m \frac{d^2 r}{dt^2} = -e E_r = -\frac{e}{2}\, \varphi''(z)\, r.
@@ -59,7 +59,7 @@ A ray that enters a lens parallel to the axis therefore always leaves it converg
 (paraxial-magnetic)=
 ## Magnetic Focusing and Larmor Rotation
 
-Near the axis, the field of a round magnetic lens is $B_z = B(z)$ with $B_x = -\tfrac{x}{2}B'(z)$ and $B_y = -\tfrac{y}{2}B'(z)$ (@eq_near_axis_magnetic).
+Near the axis, the field of a round magnetic lens is $B_z = B(z)$ with $B_x = -\tfrac{x}{2}B'(z)$ and $B_y = -\tfrac{y}{2}B'(z)$ ([%s](#eq_near_axis_magnetic)).
 With velocity $\mathbf{v} \approx v_z (x', y', 1)$, the $x$-component of the force $-e\,\mathbf{v}\times\mathbf{B}$ is $-e v_z \left(B y' + \tfrac{1}{2} B' y\right)$.
 Dividing by $m v_z^2$ as before, and doing the same for $y$, gives two coupled equations:
 

@@ -40,7 +40,7 @@ $$
 M_\text{drift}(d) = \begin{pmatrix} 1 & d \\ 0 & 1 \end{pmatrix}.
 $$
 
-An ideal thin lens of focal length $f$ changes only the slope, by $-r/f$ (@eq_thin_lens_kick):
+An ideal thin lens of focal length $f$ changes only the slope, by $-r/f$ ([%s](#eq_thin_lens_kick)):
 
 $$
 M_\text{lens}(f) = \begin{pmatrix} 1 & 0 \\ -1/f & 1 \end{pmatrix}.

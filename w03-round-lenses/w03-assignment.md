@@ -18,7 +18,7 @@ Start from the [starter notebook](../notebooks/w03-assignment-starter.ipynb), wh
 An electron with beam potential $\Phi_0$ enters the gap between two parallel plates of length $L$ along the axis.
 The plates have a uniform transverse field $E$ between them and none outside.
 
-1. Show that, for small angles, the electron leaves the plates deflected by $\alpha = E L / (2\Phi_0)$ (@eq_deflector_angle).
+1. Show that, for small angles, the electron leaves the plates deflected by $\alpha = E L / (2\Phi_0)$ ([%s](#eq_deflector_angle)).
 2. Where does the outgoing ray, extended backwards, cross the axis? Why is this point useful when you combine two deflectors?
 3. How does the result change if you use the relativistic momentum? Express your answer in terms of $\hat\Phi_0$.
 ::::
