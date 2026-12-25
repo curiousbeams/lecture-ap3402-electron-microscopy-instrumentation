@@ -5,7 +5,12 @@ numbering:
   enumerator: 1.%s
 ---
 
-Interactive lecture notes for AP3402: Physics of Electron Microscopy Instrumentation, as taught by Georgios Varnavides, Ali Mohammadi-Gheidhari, and Jacob Hoogenboom at TU Delft in Q3-Q4 2026.
+Interactive lecture notes for AP3402: Physics of Electron Microscopy Instrumentation, as taught by Georgios Varnavides, Ali Mohammadi-Gheidari, and Jacob Hoogenboom at TU Delft in Q3-Q4 2026-27.
+
+This course is about how an electron microscope works as an instrument: how electrons are emitted, how electric and magnetic fields focus and deflect them, what limits the sharpness of the probe or image, and how modern instruments correct those limits.
+We build the physics up from the fields of a round lens to aberration correction, and at every step we compute.
+Concept demonstrations run as interactive widgets in the page.
+For anything you need to apply yourself, and for all assignments, we use the open-source ray tracer [em-ray-tracer](https://github.com/curiousbeams/em-ray-tracer).
 
 :::::{tab-set}
 
@@ -31,3 +36,45 @@ Animation illustrating how a scanning/transmission electron microscope (S/TEM) w
 
 :::::
 
+(schedule)=
+## Schedule
+
+Each week has lecture notes and an assignment, which you complete in pairs and hand in on Brightspace before the next week's lecture.
+The course starts on 8 February 2027. Further dates follow the TU Delft academic calendar and are announced on Brightspace.
+
+| Week | Topic |
+|---|---|
+| W01 | [Introduction to electron microscopy](#why-electrons) |
+| W02 | [Sources, brightness, and coherence](#brightness) |
+| W03 | [Round lenses](#laplace-cylindrical) |
+| W04 | [Paraxial optics and transfer matrices](#paraxial-electrostatic) |
+| W05 | [Non-paraxial tracing and first aberrations](#cartesian-expansion) |
+| W06 | Lens simulation: finite differences and boundary elements |
+| W07 | Probe-forming systems |
+| W08 | Coulomb interactions |
+| W09 | Multipoles I |
+| W10 | Multipoles II: stigmators, deflectors, and correctors |
+| W11 | Off-axial aberrations |
+| W12 | Aberration fitting and notation |
+| W13 | Wave aberrations |
+| W14 | Measuring and correcting wave aberrations |
+| W15 | MEMS electron optics |
+
+(running-code)=
+## Running the Code
+
+Each page links to the notebook that makes its figures, and every assignment comes with a starter notebook in [`notebooks/`](./notebooks/).
+You can run them in two ways.
+
+- **In the browser.** Click the launch button at the top of a notebook page to start a Jupyter session on the course's dedicated compute, with everything installed.
+- **On your own computer.** Clone the [repository](https://github.com/curiousbeams/lecture-ap3402-electron-microscopy-instrumentation) and install the dependencies with [uv](https://docs.astral.sh/uv/):
+
+  ```bash
+  git clone https://github.com/curiousbeams/lecture-ap3402-electron-microscopy-instrumentation
+  cd lecture-ap3402-electron-microscopy-instrumentation
+  uv sync
+  uv run jupyter lab
+  ```
+
+The notebooks use em-ray-tracer, which is installed from a fixed version so that everyone runs the same code.
+The interactive widgets need no installation.

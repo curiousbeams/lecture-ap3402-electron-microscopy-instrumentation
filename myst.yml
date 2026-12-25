@@ -4,17 +4,19 @@ project:
   id: curious-beams-lecture-ap3402-electron-microscopy-instrumentation
   title: "AP3402 | Electron Microscopy Instrumentation"
   short_title: EM Instrumentation
-  description: Interactive lecture notes given by Dr. Georgios Varnavides at Delft University of Technology, Q3-Q4 2026.
+  description: Interactive lecture notes for AP3402, Physics of Electron Microscopy Instrumentation, at Delft University of Technology, Q3-Q4 2026-27.
   keywords:
     - Electron Microscopy
+    - Electron Optics
     - Ray Tracing
-    - Non-Paraxial Optics
+    - Paraxial Optics
     - Transfer Matrix
-    - Wave Aberrations
+    - Aberrations
+    - Lens Simulation
+    - Probe Forming
+    - Multipoles
     - Contrast Transfer Function
-    - Point Spread Function
     - Ronchigram
-    - Zemlin Tableaux
   github: https://github.com/curiousbeams/lecture-ap3402-electron-microscopy-instrumentation
   jupyter: true
   # jupyter:
@@ -23,9 +25,11 @@ project:
   #     token: '512ac78f14e1141db1fac17e8b4099c1e5bc7d589518b38c'
   references:
     cbl-apmc: https://cbl.curve.space/articles/curious-beams-workshop-20250131-apmc-4dstem/
+  bibliography:
+    - references.bib
   open_access: true
   license: CC-BY-4.0
-  date: 2026-03-02
+  date: 2027-02-08
   thumbnail: ./figures/thumbnail.png
   requirements:
     - 'Dockerfile'
@@ -36,6 +40,10 @@ project:
     - format: meca
   exclude:
     - README.md
+    - legacy-2026/**
+    - solutions/**
+    - tests/**
+    - notebooks/__pycache__/**
   authors:
     - id: george
       name: Georgios Varnavides
@@ -49,7 +57,7 @@ project:
           ror: 02e2c7k09
     - id: ali
       name: Ali Mohammadi-Gheidari
-      email: a.m.gheidhari@tudelft.nl
+      email: a.m.gheidari@tudelft.nl
       orcid: 0000-0002-8121-7038
       affiliations: [imphys]
     - id: jacob
@@ -61,23 +69,41 @@ project:
     TEM: transmission electron microscopy
     STEM: scanning transmission electron microscopy
     SEM: scanning electron microscopy
+    FD: finite difference
+    BEM: boundary element method
+    CTF: contrast transfer function
+    PSF: point spread function
   toc:
     - file: index.md
-    - title: "W4: Ray Tracing"
+    - title: "W01: Introduction"
       children:
-        - file: w4.01.laplace-expansion.md
-        - file: w4.02.paraxial-odes.md
-        - file: w4.03.ray-diagrams.md
-        - file: w4.04.non-paraxial-odes.md
-        - file: w4.05.assignments.md
-    - title: "W12: Wave Aberrations"
+        - file: w01-introduction/01-introduction.md
+        - file: w01-introduction/w01-assignment.md
+    - title: "W02: Sources and Coherence"
       children:
-        - file: w12.01.aplanatic-aberrations.md
-        - file: w12.02.geometric-distortions.md
-        - file: w12.03.ronchigram-measurements.md
-        - file: w12.04.parallax-imaging.md
-        - file: w12.05.assignments.md
-        - file: w12.06.aberration-utils-source-code.md
+        - file: w02-sources/01-electron-sources.md
+        - file: w02-sources/02-coherence.md
+        - file: w02-sources/w02-assignment.md
+    - title: "W03: Round Lenses"
+      children:
+        - file: w03-round-lenses/01-laplace-expansion.md
+        - file: w03-round-lenses/02-round-lenses.md
+        - file: w03-round-lenses/w03-assignment.md
+    - title: "W04: Paraxial Optics"
+      children:
+        - file: w04-paraxial-optics/01-paraxial-ray-equation.md
+        - file: w04-paraxial-optics/02-transfer-matrices.md
+        - file: w04-paraxial-optics/w04-assignment.md
+    - title: "W05: Non-Paraxial Optics"
+      children:
+        - file: w05-non-paraxial-optics/01-non-paraxial-ray-equations.md
+        - file: w05-non-paraxial-optics/02-spherical-aberration.md
+        - file: w05-non-paraxial-optics/w05-assignment.md
+    - title: Appendices
+      children:
+        - file: appendices/background.md
+        - file: appendices/notation.md
+        - file: appendices/lens-solvers-source.md
     - title: Notebooks
       children:
         - pattern: notebooks/*.ipynb

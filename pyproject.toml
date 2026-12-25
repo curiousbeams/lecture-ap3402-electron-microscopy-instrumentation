@@ -1,17 +1,45 @@
 [project]
 name = "lecture-ap3402-electron-microscopy-instrumentation"
-version = "0.1.0"
-description = "Add your description here"
+version = "0.2.0"
+description = "Interactive lecture notes for AP3402, the physics of electron microscopy instrumentation (TU Delft)"
 readme = "README.md"
 requires-python = ">=3.12"
+# Everything here goes into the kernel image (Dockerfile and requirements.txt);
+# tools for writing and building the site are in the dev group below.
 dependencies = [
-    "abtem>=1.0.9",
+    "em-ray-tracer",          # pinned below
+    "torch>=2.7",             # CPU wheels, pinned to the CPU index below
+    "numpy>=2",
+    "scipy>=1.14",
+    "matplotlib>=3.9",
     "ipympl>=0.10.0",
     "ipywidgets>=8.1.8",
-    "jupyterlab>=4.5.7",
-    "quantem>=0.1.8",
-    "temgymlite",
+    # ipykernel 7 runs widget messages on a subshell thread, so ipympl renders a figure while
+    # a callback on the main thread is redrawing it; 6 keeps every message on one thread
+    "ipykernel>=6.29,<7",
+    "jupyterlab>=4.5.3",
+    "jupyterlab-myst>=2.6.0",
+]
+
+[dependency-groups]
+dev = [
+    "mystmd>=1.15.0",
+    "jupytext>=1.17",
+    "nbclient",
+    "nbformat",
+    "pytest",
 ]
 
 [tool.uv.sources]
-temgymlite = { url = "https://raw.githubusercontent.com/gvarnavi/TemGymLite/main/dist/temgymlite-0.6.0.0-py3-none-any.whl" }
+# A commit tarball rather than git+https, so the slim kernel image needs no git.
+# Bump the hash as em-ray-tracer changes land (then re-lock and re-export), and switch to
+# the PyPI release once it is out.
+em-ray-tracer = { url = "https://github.com/curiousbeams/em-ray-tracer/archive/75089de6f464b0583d00d50720966ec41bb209ea.tar.gz" }
+# The default Linux torch wheel pulls in the CUDA libraries, several GB the
+# CPU-only container never uses.
+torch = [{ index = "pytorch-cpu" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
