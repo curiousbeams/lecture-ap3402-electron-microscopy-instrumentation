@@ -58,7 +58,7 @@ The course starts on 8 February 2027. Further dates follow the TU Delft academic
 | W12 | [Aberration fitting and notation](#aberration-function) |
 | W13 | [Wave aberrations](#lens-phase) |
 | W14 | [Measuring and correcting wave aberrations](#shadow-image) |
-| W15 | MEMS electron optics |
+| W15 | [MEMS electron optics: scaling and tolerances](#scale-invariance) |
 
 (running-code)=
 ## Running the Code

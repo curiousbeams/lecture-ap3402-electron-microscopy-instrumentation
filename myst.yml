@@ -76,6 +76,7 @@ project:
     FW50: full width containing 50% of the current
     FEM: finite element method
     SCOFF: sharp cut-off fringe field
+    MEMS: microelectromechanical systems
   toc:
     - file: index.md
     - title: "W01: Introduction"
@@ -147,6 +148,11 @@ project:
         - file: w14-aberration-measurement/01-ronchigrams.md
         - file: w14-aberration-measurement/02-measuring-correcting.md
         - file: w14-aberration-measurement/w14-assignment.md
+    - title: "W15: MEMS Optics"
+      children:
+        - file: w15-mems-optics/01-scaling.md
+        - file: w15-mems-optics/02-tolerances.md
+        - file: w15-mems-optics/w15-assignment.md
     - title: Appendices
       children:
         - file: appendices/background.md
