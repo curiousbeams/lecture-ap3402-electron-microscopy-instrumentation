@@ -4,17 +4,19 @@ project:
   id: curious-beams-lecture-ap3402-electron-microscopy-instrumentation
   title: "AP3402 | Electron Microscopy Instrumentation"
   short_title: EM Instrumentation
-  description: Interactive lecture notes given by Dr. Georgios Varnavides at Delft University of Technology, Q3-Q4 2026.
+  description: Interactive lecture notes for AP3402, Physics of Electron Microscopy Instrumentation, at Delft University of Technology, Q3-Q4 2026-27.
   keywords:
     - Electron Microscopy
+    - Electron Optics
     - Ray Tracing
-    - Non-Paraxial Optics
+    - Paraxial Optics
     - Transfer Matrix
-    - Wave Aberrations
+    - Aberrations
+    - Lens Simulation
+    - Probe Forming
+    - Multipoles
     - Contrast Transfer Function
-    - Point Spread Function
     - Ronchigram
-    - Zemlin Tableaux
   github: https://github.com/curiousbeams/lecture-ap3402-electron-microscopy-instrumentation
   jupyter: true
   # jupyter:
@@ -23,9 +25,11 @@ project:
   #     token: '512ac78f14e1141db1fac17e8b4099c1e5bc7d589518b38c'
   references:
     cbl-apmc: https://cbl.curve.space/articles/curious-beams-workshop-20250131-apmc-4dstem/
+  bibliography:
+    - references.bib
   open_access: true
   license: CC-BY-4.0
-  date: 2026-03-02
+  date: 2027-02-08
   thumbnail: ./figures/thumbnail.png
   requirements:
     - 'Dockerfile'
@@ -36,48 +40,128 @@ project:
     - format: meca
   exclude:
     - README.md
+    - legacy-2026/**
+    - solutions/**
+    - tests/**
+    - notebooks/__pycache__/**
   authors:
-    - id: george
-      name: Georgios Varnavides
-      email: g.varnavides@tudelft.nl
-      orcid: 0000-0001-8338-3323
+    - id: ali
+      name: Ali Mohammadi-Gheidari
+      email: a.m.gheidari@tudelft.nl
+      orcid: 0000-0002-8121-7038
+      corresponding: true
       affiliations:
         - id: imphys
           department: Imaging Physics, Applied Sciences
           institution: Delft University of Technology
           address: Gebouw 22, Lorentzweg 1, 2628 CJ, Delft, NL
           ror: 02e2c7k09
-    - id: ali
-      name: Ali Mohammadi-Gheidari
-      email: a.m.gheidhari@tudelft.nl
-      orcid: 0000-0002-8121-7038
-      affiliations: [imphys]
     - id: jacob
       name: Jacob Hoogenboom
       email: j.p.hoogenboom@tudelft.nl
       orcid: 0000-0003-4539-8772
+      corresponding: true
+      affiliations: [imphys]
+    - id: george
+      name: Georgios Varnavides
+      email: g.varnavides@tudelft.nl
+      orcid: 0000-0001-8338-3323
+      corresponding: true
       affiliations: [imphys]
   abbreviations:
     TEM: transmission electron microscopy
     STEM: scanning transmission electron microscopy
     SEM: scanning electron microscopy
+    FD: finite difference
+    BEM: boundary element method
+    CTF: contrast transfer function
+    PSF: point spread function
+    FW50: full width containing 50% of the current
+    FEM: finite element method
+    SCOFF: sharp cut-off fringe field
+    MEMS: microelectromechanical systems
   toc:
     - file: index.md
-    - title: "W4: Ray Tracing"
+    - title: "W01: Introduction"
       children:
-        - file: w4.01.laplace-expansion.md
-        - file: w4.02.paraxial-odes.md
-        - file: w4.03.ray-diagrams.md
-        - file: w4.04.non-paraxial-odes.md
-        - file: w4.05.assignments.md
-    - title: "W12: Wave Aberrations"
+        - file: w01-introduction/01-introduction.md
+        - file: w01-introduction/w01-assignment.md
+    - title: "W02: Sources and Coherence"
       children:
-        - file: w12.01.aplanatic-aberrations.md
-        - file: w12.02.geometric-distortions.md
-        - file: w12.03.ronchigram-measurements.md
-        - file: w12.04.parallax-imaging.md
-        - file: w12.05.assignments.md
-        - file: w12.06.aberration-utils-source-code.md
+        - file: w02-sources/01-electron-sources.md
+        - file: w02-sources/02-coherence.md
+        - file: w02-sources/w02-assignment.md
+    - title: "W03: Round Lenses"
+      children:
+        - file: w03-round-lenses/01-laplace-expansion.md
+        - file: w03-round-lenses/02-round-lenses.md
+        - file: w03-round-lenses/w03-assignment.md
+    - title: "W04: Paraxial Optics"
+      children:
+        - file: w04-paraxial-optics/01-paraxial-ray-equation.md
+        - file: w04-paraxial-optics/02-transfer-matrices.md
+        - file: w04-paraxial-optics/w04-assignment.md
+    - title: "W05: Non-Paraxial Optics"
+      children:
+        - file: w05-non-paraxial-optics/01-non-paraxial-ray-equations.md
+        - file: w05-non-paraxial-optics/02-spherical-aberration.md
+        - file: w05-non-paraxial-optics/w05-assignment.md
+    - title: "W06: Lens Simulation"
+      children:
+        - file: w06-lens-simulation/01-field-solvers.md
+        - file: w06-lens-simulation/02-lens-properties.md
+        - file: w06-lens-simulation/w06-assignment.md
+    - title: "W07: Probe-Forming Systems"
+      children:
+        - file: w07-probe-forming/01-probe-size.md
+        - file: w07-probe-forming/02-probe-current.md
+        - file: w07-probe-forming/w07-assignment.md
+    - title: "W08: Coulomb Interactions"
+      children:
+        - file: w08-coulomb-interactions/01-coulomb-interactions.md
+        - file: w08-coulomb-interactions/02-coulomb-in-the-probe.md
+        - file: w08-coulomb-interactions/w08-assignment.md
+    - title: "W09: Multipoles I"
+      children:
+        - file: w09-multipoles/01-multipole-fields.md
+        - file: w09-multipoles/02-quadrupole-optics.md
+        - file: w09-multipoles/w09-assignment.md
+    - title: "W10: Multipoles II"
+      children:
+        - file: w10-multipoles-applications/01-deflectors-stigmators.md
+        - file: w10-multipoles-applications/02-aberration-correctors.md
+        - file: w10-multipoles-applications/w10-assignment.md
+    - title: "W11: Off-Axial Aberrations"
+      children:
+        - file: w11-off-axial-aberrations/01-off-axial-aberrations.md
+        - file: w11-off-axial-aberrations/02-fitting-field-aberrations.md
+        - file: w11-off-axial-aberrations/w11-assignment.md
+    - title: "W12: Aberration Fitting"
+      children:
+        - file: w12-aberration-fitting/01-aberration-notation.md
+        - file: w12-aberration-fitting/02-fitting-in-practice.md
+        - file: w12-aberration-fitting/w12-assignment.md
+    - title: "W13: Wave Aberrations"
+      children:
+        - file: w13-wave-aberrations/01-wave-aberrations.md
+        - file: w13-wave-aberrations/02-contrast-transfer.md
+        - file: w13-wave-aberrations/w13-assignment.md
+    - title: "W14: Measuring Aberrations"
+      children:
+        - file: w14-aberration-measurement/01-ronchigrams.md
+        - file: w14-aberration-measurement/02-measuring-correcting.md
+        - file: w14-aberration-measurement/w14-assignment.md
+    - title: "W15: MEMS Optics"
+      children:
+        - file: w15-mems-optics/01-scaling.md
+        - file: w15-mems-optics/02-tolerances.md
+        - file: w15-mems-optics/w15-assignment.md
+    - title: Appendices
+      children:
+        - file: appendices/background.md
+        - file: appendices/notation.md
+        - file: appendices/lens-solvers-source.md
+        - file: appendices/coulomb-mc-source.md
     - title: Notebooks
       children:
         - pattern: notebooks/*.ipynb
