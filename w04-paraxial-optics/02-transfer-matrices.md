@@ -1,6 +1,7 @@
 ---
 title: Transfer Matrices & Ray Diagrams
 short_title: Ray Diagrams
+label: w04-transfer-matrices
 numbering:
   enumerator: W04.%s
   equation:
@@ -10,8 +11,19 @@ numbering:
 ---
 
 Because the paraxial ray equation is linear, every element of a column maps the position and slope of a ray linearly onto new ones, so each element is a matrix, and a whole column is a product of matrices.
-Ray diagrams built this way give an intuitive picture of a microscope: where the beam converges, where crossovers and images form, and how apertures limit the angles and the current.
-We will use them to model a scanning electron microscope with two condenser lenses, an objective lens, and two apertures.
+Ray diagrams built this way show where the beam converges, where crossovers and images form, and how apertures limit the angles and the current.
+We use them to model a scanning electron microscope with two condenser lenses, an objective lens, and two apertures.
+
+:::{admonition} Learning objectives
+:class: tip
+
+By the end of this page, you should be able to:
+
+1. Calculate the transfer matrix of a column of drifts and thin lenses.
+2. Determine the image planes and magnifications of a column from its transfer matrix.
+3. Construct a ray diagram of an electron column with apertures in em-ray-tracer.
+4. Explain the reciprocity between TEM and STEM imaging.
+:::
 
 (transfer-matrix)=
 ## The Transfer Matrix
@@ -114,8 +126,9 @@ The spray and objective apertures stop the outer rays, and only 22% of the fan r
 :::
 
 For this column, the system matrix from the source to the specimen has $B \approx 0$ and $A = -0.077$, so the specimen plane is an image of the source, demagnified 13 times.
-That demagnification matters in W07, because the probe can be no smaller than the demagnified image of the source.
+That demagnification matters for the [probe size](#probe-contributions), because the probe can be no smaller than the demagnified image of the source.
 
+(column-widget)=
 ## Interactive Electron Columns
 
 The widget below drives an SEM or an S/TEM column from one table of components, like the one above.
@@ -134,6 +147,7 @@ Things to try:
 3. **Switch to the S/TEM column** and step through the preset modes. Between imaging and diffraction, which lens changes, and which plane ends up on the detector?
 4. **Raise the scattering angle** in the S/TEM column, and find the back focal plane, where the direct and scattered beams separate.
 
+(reciprocity)=
 ### Reciprocity
 
 Reverse every ray in a TEM column and swap the source for the detector, and you get a STEM column.

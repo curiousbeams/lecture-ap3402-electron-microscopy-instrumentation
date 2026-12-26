@@ -1,13 +1,23 @@
 ---
 title: Electron Sources and Brightness
 short_title: Sources and Brightness
+label: w02-electron-sources
 numbering:
   enumerator: W02.%s
 ---
 
-Every electron microscope starts with an electron source, and in W01 we saw that a scanning microscope needs current in a small probe to image quickly, and that a TEM needs a well-collimated beam to show phase contrast.
-Both requirements are set by one property of the source, its brightness.
-This page introduces the parameters that describe a source, shows why brightness is the one that matters, and compares the four source types in use today.
+Every electron microscope starts with an electron source.
+A scanning microscope needs [current in a small probe](#scanning) to image quickly, and a TEM needs a well-collimated beam to show phase contrast, and both requirements depend on one property of the source, its brightness.
+
+:::{admonition} Learning objectives
+:class: tip
+
+By the end of this page, you should be able to:
+
+1. Compare thermionic, Schottky, and cold field emission sources in terms of their brightness, energy spread, and virtual source size.
+2. Explain why lenses and apertures conserve the reduced brightness of a beam, using the phase space of its rays.
+3. Calculate the largest current that a source can deliver into a probe of a given diameter and semi-angle.
+:::
 
 (emission)=
 ## Getting Electrons Out of a Metal
@@ -37,7 +47,7 @@ A Schottky tip about 1 µm across has a virtual source of a few tens of nanomete
 A thermionic gun instead forms a real crossover in front of the cathode, tens of micrometers across, which serves as its source.
 
 Everything downstream of the gun sees the virtual source, not the emitting surface, and the lenses image it onto the specimen.
-In a probe-forming instrument they demagnify it, and we will see in W04 that the angles of the rays grow by the same factor.
+In a probe-forming instrument they demagnify it, and we will see in [W04](#w04-paraxial-ray-equation) that the angles of the rays grow by the same factor.
 
 (brightness)=
 ## Brightness
@@ -53,7 +63,7 @@ B = \frac{d^2 I}{dA\, d\Omega},
 where $d^2 I$ is the current that passes through a small area $dA$ within a small solid angle $d\Omega$, in A m$^{-2}$ sr$^{-1}$.
 
 An aperture changes neither the current density nor the angular density of the rays it lets through, but only reduces the area or the angle, and the current with it, so it leaves $B$ unchanged.
-A lens does not change $B$ either, because if it demagnifies a source image, the area shrinks and the solid angle grows by the same factor, as we will prove in W04 with the Helmholtz–Lagrange relation ([%s](#eq_helmholtz_lagrange)).
+A lens does not change $B$ either, because if it demagnifies a source image, the area shrinks and the solid angle grows by the same factor, as we will prove with the Helmholtz–Lagrange relation ([%s](#eq_helmholtz_lagrange)).
 
 Acceleration does change $B$, because the transverse momentum of an electron is unchanged by a field along the axis, while its longitudinal momentum grows, so its angle shrinks as $1/p$ and the solid angle as $1/p^2$.
 With $p^2 = 2me\hat\Phi$, the quantity that is conserved through the whole column is the **reduced brightness**
@@ -81,7 +91,7 @@ Apertures can cut away parts of the cloud, and lenses can reshape it, but nothin
 
 > Reduced brightness is set by the source and conserved through the column, and no lens or aperture can increase it.
 
-Only two effects change it: Coulomb interactions between electrons (W08), which heat the beam, and energy filtering, which removes electrons from within the cloud.
+Only two effects change it: Coulomb interactions between electrons ([W08](#two-effects)), which heat the beam, and energy filtering, which removes electrons from within the cloud.
 
 (probe-current)=
 ### The Most Current in a Probe
@@ -97,16 +107,16 @@ I = \frac{\pi^2}{4}\, B_r\, \hat\Phi_0\, d^2 \alpha^2.
 Take a Schottky source with $B_r = 10^8$ A m$^{-2}$ sr$^{-1}$ V$^{-1}$ at 200 kV ($\hat\Phi_0 = 239$ kV).
 A 0.1 nm probe at a semi-angle of 20 mrad can then carry at most about 0.2 nA.
 Halving the probe diameter costs a factor of four in current, and so does halving the angle.
-In W07 we will see that aberrations limit how large $\alpha$ can be, which makes @eq_probe_current the starting point of every probe-forming calculation.
+Aberrations limit [how large $\alpha$ can be](#optimum-angle), which makes @eq_probe_current the starting point of every probe-forming calculation.
 
-In practice, a probe does not have sharp edges, and the reader defines a practical brightness with the diameter that contains 50% of the current, the FW50, which we use from W07 on.
+In practice, a probe does not have sharp edges, and the reader defines a practical brightness with the diameter that contains 50% of the current, the FW50, which we use from [W07](#fw50) on.
 
 (energy-spread)=
 ## Energy Spread
 
 The electrons leave the emitter with slightly different energies, and the spread $\Delta E$ survives the acceleration.
-It is broadened further by Coulomb interactions in the gun (the Boersch effect, W08) and by ripple on the high voltage.
-In W05 we will see that $\Delta E$ blurs the probe through the chromatic aberration of the lenses, by an amount proportional to $\alpha\, \Delta E/E$.
+It is broadened further by Coulomb interactions in the gun (the [Boersch effect](#two-effects)) and by ripple on the high voltage.
+$\Delta E$ blurs the probe through the [chromatic aberration](#chromatic-aberration) of the lenses, by an amount proportional to $\alpha\, \Delta E/E$.
 A monochromator can reduce $\Delta E$ by filtering out electrons, which also reduces the current, so the quantity it conserves is $B_r / \Delta E$.
 
 (source-types)=
@@ -121,7 +131,7 @@ A monochromator can reduce $\Delta E$ by filtering out electrons, which also red
 
 The values are typical orders of magnitude.
 A cold field emitter is the brightest and has the smallest energy spread, but it needs an extremely good vacuum and its emission fluctuates.
-A Schottky source is somewhat less bright and more stable, and it is the workhorse of most modern SEMs and TEMs.
+A Schottky source is somewhat less bright and more stable, and it is used in most modern SEMs and TEMs.
 Thermionic sources are cheap and robust, and they deliver large total currents, but at a brightness several orders of magnitude lower.
 
 :::{tip} Notebook

@@ -1,6 +1,7 @@
 ---
 title: Computing Off-Axial Aberrations
 short_title: Fitting Field Aberrations
+label: w11-fitting-field-aberrations
 numbering:
   enumerator: W11.%s
   equation:
@@ -9,18 +10,29 @@ numbering:
     start: 2
 ---
 
-The [previous page](./01-off-axial-aberrations.md) gave each of the five third-order aberrations a pattern, but no numbers.
-There are two ways to get those numbers for a real lens, both of which we met in W05 for spherical aberration alone, either evaluating an integral over the paraxial rays for each coefficient, or tracing many rays through the lens and fitting the aberration polynomial to where they land.
+The [previous page](#w11-off-axial-aberrations) gave each of the five third-order aberrations a pattern, but no numbers.
+There are two ways to get those numbers for a real lens, both of which we met in [W05](#w05-spherical-aberration) for spherical aberration alone, either evaluating an integral over the paraxial rays for each coefficient, or tracing many rays through the lens and fitting the aberration polynomial to where they land.
 This page sketches the first and does the second with em-ray-tracer, for a magnetic lens.
+
+:::{admonition} Learning objectives
+:class: tip
+
+By the end of this page, you should be able to:
+
+1. Fit the third-order aberrations of a round lens to rays traced with em-ray-tracer.
+2. Determine which aberration limits the image at a given distance from the axis.
+3. Explain how the position of the aperture changes the off-axial aberrations.
+4. Choose a way to correct or avoid each off-axial aberration in a scanning instrument.
+:::
 
 (off-axial-perturbation)=
 ## Six Integrals from One Perturbation
 
-In W05 we found the spherical aberration of a round lens by perturbation, with @eq_aberration_green.
+In [W05](#aberration-perturbation) we found the spherical aberration of a round lens by perturbation, with @eq_aberration_green.
 The same calculation gives the off-axial aberrations, once we let the paraxial ray start away from the axis.
 
 Let's work in the Larmor frame and combine $x$ and $y$ into $u = x + iy$.
-A paraxial ray that leaves the object point $w$ with slope $\omega$ is a combination of the two [fundamental rays](#fundamental-rays) of W04,
+A paraxial ray that leaves the object point $w$ with slope $\omega$ is a combination of the two [fundamental rays](#fundamental-rays),
 
 :::{math}
 :label: eq_paraxial_off_axis
@@ -44,7 +56,7 @@ Every power of $w$ brings a factor $g$ or $g'$ into the integrand, and every pow
 With the $h$ in front of $F_3$, the integrand of spherical aberration is a product of four axial rays, as in @eq_cs_definition.
 Coma has three axial rays and one field ray, astigmatism and field curvature two of each, and distortion one axial ray and three field rays.
 The full integrals are long, especially for magnetic lenses, and Hawkes and Kasper's *Principles of Electron Optics* lists them all.
-We won't need them, because, as W05 showed for spherical aberration, tracing and fitting gives the same numbers.
+We do not need them, because, as [W05](#cs-check) showed for spherical aberration, tracing and fitting gives the same numbers.
 
 The slides write the polynomial with the position $u_a = \omega\, h(z_a)$ of the ray in the aperture plane $z_a$, in place of its slope, and the object position $u_0 = w$.
 Comparing the terms, $C_1 = C_{30}/h_a^3$, $C_2 = \bar c_\mathrm{coma}/h_a^2$, $C_3 = 2c_\mathrm{coma}/h_a^2$, $C_4 = c_\mathrm{curv}/h_a$, $C_5 = c_\mathrm{ast}/h_a$, and $C_6 = c_\mathrm{dist}$, with $h_a = h(z_a)$.
@@ -129,7 +141,7 @@ The full width of each aberration pattern, from @eq_pattern_sizes, at the image 
 For distortion, the line shows the displacement of the spot.
 :::
 
-Within about 30 µm of the axis, spherical aberration dominates, and the image is as sharp as it is on the axis, until coma and field curvature catch up at 33 and 35 µm.
+Within about 30 µm of the axis, spherical aberration dominates, and the image is as sharp as it is on the axis, while coma and field curvature become as large as spherical aberration at 33 and 35 µm.
 Further out, field curvature dominates the blur, followed by astigmatism, while distortion moves the spots more than they blur beyond about 200 µm.
 
 These numbers hold for bundles centered on the direction of the axis, as `Rays.from_object_points` makes them.
@@ -142,7 +154,7 @@ Each aberration can be dealt with in its own way.
 - **Field curvature** is a defocus that depends on position, so a scanning instrument can refocus the objective as it scans (dynamic focus). @ex_w11_fit shows how much this gains.
 - **Astigmatism** can likewise be corrected by changing the stigmator with the scan position (dynamic stigmation).
 - **Distortion** does not blur, so a scanning instrument can calibrate it out of its scan. In a TEM, it limits how accurately distances can be measured across the image.
-- **Coma** cannot be focused away, and it depends on the direction in which each bundle crosses the lens, which is one reason why the pivot point of a scanning double deflector (W10) is chosen with care.
+- **Coma** cannot be focused away, and it depends on the direction in which each bundle crosses the lens, which is one reason why the pivot point of a scanning [double deflector](#double-deflection) is chosen with care.
 
 In a multi-beam SEM, the beams pass the objective side by side, at fixed distances from its axis, so the outer beams set how many beams the objective can take and how far apart they can be.
 

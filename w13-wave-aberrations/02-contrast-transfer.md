@@ -1,6 +1,7 @@
 ---
 title: Phase Contrast and the Contrast Transfer Function
 short_title: Contrast Transfer
+label: w13-contrast-transfer
 numbering:
   enumerator: W13.%s
   equation:
@@ -9,10 +10,21 @@ numbering:
     start: 4
 ---
 
-On the [previous page](./01-wave-aberrations.md), a probe-forming lens focused a wave to a point.
+On the [previous page](#w13-wave-aberrations), a probe-forming lens focused a wave to a point.
 In a TEM, the objective lens images a specimen lit by a plane wave instead, and its aberrations decide which details of the specimen show up in the image, and with which sign.
-This page follows the slides from the weak phase object to the contrast transfer function (CTF), and then asks what limits it.
+This page derives the contrast transfer function (CTF) of a weak phase object and the envelopes that limit it.
 The [imaging basics appendix](#background-ctf) has the short version, in the notation of Jacob and Arjen's book.
+
+:::{admonition} Learning objectives
+:class: tip
+
+By the end of this page, you should be able to:
+
+1. Derive the contrast transfer function of a weak phase object.
+2. Calculate the Scherzer defocus and the point resolution of an objective lens from its spherical aberration.
+3. Calculate the temporal and spatial envelopes of the CTF from the energy spread and the illumination angles.
+4. Interpret Thon rings in terms of the defocus, the astigmatism, and the spherical aberration of the objective.
+:::
 
 (weak-phase-object)=
 ## A Weak Phase Object
@@ -55,7 +67,7 @@ A thin amorphous film, such as the carbon that supports most specimens, has a ph
 The power spectrum of its image, the **diffractogram**, is then $|\phi(\mathbf{k})|^2$ times $\sin^2\chi$, which gives bright rings where the transfer is strong, separated by dark rings at the zeros of $\sin\chi$.
 These are the Thon rings of @fig_w13_thon, which we simulated by imaging random films through @eq_image_wave and averaging their diffractograms.
 Their radii give the defocus and $C_{30}$, and astigmatism makes them elliptical.
-Microscopists read them every day to focus and stigmate, and in W14 we use them to measure aberrations.
+Microscopists use them to focus and stigmate, and in [W14](#coma-free-alignment) we use them to measure aberrations.
 
 :::{figure} #fig-w13-thon
 :label: fig_w13_thon
@@ -79,7 +91,7 @@ Here $d_\mathrm{zero}$ is the period of the first zero of $\sin\chi$, the finest
 It is usually quoted as the point resolution, often with the prefactor 0.66.
 In the units of @eq_chi_reduced, Scherzer focus is $D = -\sqrt{1.5}$, where $\chi$ dips to $-3\pi/4$ before it turns up again.
 
-Let's apply this to a real lens, a Glaser field with a half-width of 1.8 mm and a peak of 2.1 T, with the specimen 1.8 mm in front of its center, which is a fair model of an uncorrected 300 kV objective.
+Let's apply this to a real lens, a Glaser field with a half-width of 1.8 mm and a peak of 2.1 T, with the specimen 1.8 mm in front of its center, which is close to the objective of an uncorrected 300 kV microscope.
 We trace it with em-ray-tracer, with rays at three energies, and fit `AberrationBasis.axial(5, chromatic=1)`.
 Referred to the specimen, it has $C_{30}$ = 1.92 mm and $C_c$ = 1.88 mm.
 Its Scherzer focus is an underfocus of 75 nm, and the first zero of $\sin\chi$ is at 0.222 nm, as @eq_scherzer predicts.
@@ -94,7 +106,7 @@ In the quasi-coherent approximation, both effects appear as envelopes that multi
 
 **Energy spread.**
 Through chromatic aberration, an electron with the relative energy deviation $\delta$ sees a different defocus.
-In W12 we fitted this directly, and the specimen-side defocus changes by $\kappa C_c\,\delta$, which is `C10_d1` divided by $|M|$, with $\kappa = \gamma/(1 + e\Phi_0/2mc^2)$ from W05, 1.23 at 300 kV.
+In [W12](#fitting-chromatic) we fitted this directly, and the specimen-side defocus changes by $\kappa C_c\,\delta$, which is `C10_d1` divided by $|M|$, with $\kappa = \gamma/(1 + e\Phi_0/2mc^2)$ from [W05](#chromatic-aberration), 1.23 at 300 kV.
 An energy spread with standard deviation $\sigma_E$ at the beam energy $E$ therefore spreads the focus by
 
 :::{math}
@@ -113,7 +125,7 @@ It falls to $e^{-2}$ at $k = \sqrt{2/\pi\lambda\sigma_f}$, which is usually call
 For a Schottky source with an energy spread of 0.7 eV (FWHM), our objective has $\sigma_f$ = 2.28 nm and an information limit of 0.084 nm, well beyond its point resolution.
 
 **Illumination angles.**
-A source of finite size lights the specimen from a small cone of directions, with standard deviation $\sigma_\theta$ (W02).
+A source of finite size lights the specimen from a small cone of directions, with standard deviation $\sigma_\theta$ ([W02](#spatial-coherence)).
 Tilting the illumination by $\boldsymbol\theta$ moves the unscattered beam from $\mathbf{k} = 0$ to $\boldsymbol\theta/\lambda$, and changes the phase of the beam scattered to $\mathbf{k}$, relative to it, by about $\boldsymbol\theta\cdot\nabla_{\boldsymbol\alpha}\chi$.
 Averaging over a Gaussian cone of tilts gives the spatial envelope
 
@@ -124,7 +136,7 @@ E_s(\mathbf{k}) = \exp\left[-\tfrac12\sigma_\theta^2\left|\nabla_{\boldsymbol\al
 
 where the second form uses @eq_ray_from_wavefront and @eq_chi_from_w.
 Here $\Delta\mathbf{r} = \nabla_{\boldsymbol\alpha} W$ is how far the aberrations move the scattered beam in the image, and $\ell_c = \lambda/2\pi\sigma_\theta$ is the coherence length of @eq_visibility.
-This is the double slit of W02 again, with the scattered and unscattered beams interfering like two slits a distance $|\Delta\mathbf{r}|$ apart, which stop interfering once that distance exceeds the coherence length.
+This is the [double slit](#double-slit) again, with the scattered and unscattered beams interfering like two slits a distance $|\Delta\mathbf{r}|$ apart, which stop interfering once that distance exceeds the coherence length.
 With $\sigma_\theta$ = 0.1 mrad, $\ell_c$ = 3.1 nm, and at Scherzer focus the spatial envelope cuts the transfer off at 0.125 nm, before the energy spread does.
 
 :::{figure} #fig-w13-ctf
@@ -152,6 +164,6 @@ The widget shows the CTF and its envelopes along $k_x$, and the damped $\sin^2\c
 5. Set $C_{30}$ to a few micrometers, as after correction. Where is Scherzer focus now, and what limits the resolution?
 :::
 
-By the reciprocity of [W04](../w04-paraxial-optics/02-transfer-matrices.md), a bright-field STEM image recorded with a small detector on the axis has the same CTF, with the detector's acceptance angle taking the role of the illumination spread, and the probe-forming aperture that of the objective aperture.
+By [reciprocity](#reciprocity), a bright-field STEM image recorded with a small detector on the axis has the same CTF, with the detector's acceptance angle taking the role of the illumination spread, and the probe-forming aperture that of the objective aperture.
 
 > A perfect microscope shows no contrast from a weak phase object, but aberrations turn its phase into contrast through $\sin\chi$, Scherzer focus keeps that contrast one-signed out to $0.64\,C_{30}^{1/4}\lambda^{3/4}$, and the energy spread and the illumination angles damp it beyond.

@@ -1,12 +1,14 @@
 ---
 title: W07 Assignment
+label: w07-assignment
 numbering:
   enumerator: W07.%s
 ---
 
 :::{attention}
-Work in pairs and complete all four exercises.
-Hand in one executed notebook (or a PDF of it) per pair on Brightspace, with your derivations as Markdown cells or scanned pages.
+Work in groups of two or three and complete all four exercises.
+Hand in one report per group on Brightspace, as a PDF, with your answers, derivations, and figures, and attach the notebook that makes the figures.
+For each coding exercise, explain in the report what your code computes, which numerical parameters you chose and how you checked them, and what limits the accuracy of your result.
 Start from the [starter notebook](../notebooks/w07-assignment-starter.ipynb), which provides the wavelength, the relativistic potential, an FW50 function for traced rays, and the Glaser objective used below.
 :::
 
@@ -56,5 +58,5 @@ The objective has target-side coefficients $C_s = C_c$ = 5 mm, the final beam en
 1. Find the best half-angle and the probe size, first without and then with the gun lens, using @eq_gun_lens. Which contribution dominates, and what is the source-to-probe magnification?
 2. Derive @eq_gun_lens from the Helmholtz–Lagrange relation, @eq_helmholtz_lagrange.
 3. Replace the source by a cold field emitter with $d_v$ = 2 nm, $B_r = 10^9$ A m$^{-2}$ sr$^{-1}$ V$^{-1}$, and an FW50 energy spread of 0.3 eV, behind the same gun lens. How much smaller is the probe at 100 pA? Above which current does the gun lens add more than 10% to the probe size?
-4. Keep the Schottky source and change the final beam energy to 1 keV and to 30 keV, with the same lenses. Plot the probe size at 100 pA against the beam energy. In W08 we will add the Coulomb interactions in the column to this calculation.
+4. Keep the Schottky source and change the final beam energy to 1 keV and to 30 keV, with the same lenses. Plot the probe size at 100 pA against the beam energy. In [W08](#probe-ee) we will add the Coulomb interactions in the column to this calculation.
 ::::

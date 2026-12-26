@@ -1,20 +1,30 @@
 ---
 title: Non-Paraxial Ray Tracing
 short_title: Non-Paraxial Rays
+label: w05-non-paraxial-ray-equations
 numbering:
   enumerator: W05.%s
 ---
 
-The paraxial ray equation of W04 is linear in the distance from the axis and in the slope.
-That is what makes every ray from an object point meet again at one image plane, and it is also why the paraxial picture cannot tell us how sharp that image is.
-Real rays leave the object at finite angles and pass through the lens at finite distances from the axis, where the field is not exactly linear in $r$.
-On this page we drop the paraxial approximation, write the field off the axis to higher order, write the exact equations of motion, and trace rays through them.
-The difference between these rays and the paraxial ones is the aberration of the lens.
+The [paraxial ray equation](#w04-paraxial-ray-equation) is linear in the distance from the axis and in the slope, so every ray from an object point meets again at one image plane, and the paraxial picture cannot tell us how sharp that image is.
+Real rays leave the object at finite angles and pass through the lens at finite distances from the axis, where the field is not exactly linear in $r$, and the difference between these rays and the paraxial ones is the aberration of the lens.
+On this page we write the field off the axis to higher order, write the exact equations of motion, and trace rays through them.
+
+:::{admonition} Learning objectives
+:class: tip
+
+By the end of this page, you should be able to:
+
+1. Calculate the field of a round lens off the axis to a given expansion order.
+2. Explain the two sources of non-linearity in the exact ray equations, in the field and in the motion.
+3. Trace non-paraxial rays through a lens with em-ray-tracer at a chosen expansion order.
+4. Determine the spherical aberration of a lens from the growth of the ray deviation with the aperture angle.
+:::
 
 (cartesian-expansion)=
 ## The Field Off the Axis
 
-In W03 we expanded the potential of a round lens in powers of $r$ ([%s](#eq_near_axis_expansion)).
+We expanded the potential of a round lens in powers of $r$ in [W03](#analytical-expansion) ([%s](#eq_near_axis_expansion)).
 The ray equations are easiest to write in Cartesian coordinates, so let's rewrite that expansion for the field components.
 Let $F(z)$ be the axial profile of the lens: the axial field $B(z)$ for a magnetic lens, or the axial potential $\varphi(z)$ for an electrostatic one.
 Laplace's equation then fixes the field at every point near the axis,
@@ -44,7 +54,7 @@ We will call the highest power of $r$ that we keep in $F_x$ and $F_y$ the **expa
 (exact-ray-equations)=
 ## The Exact Ray Equations
 
-In W04 we approximated the velocity as $v_z (x', y', 1)$ and the speed as constant across the beam, and here we drop both approximations.
+In [W04](#paraxial-electrostatic) we approximated the velocity as $v_z (x', y', 1)$ and the speed as constant across the beam, and here we drop both approximations.
 The electron moves along the unit vector $(x', y', 1)/w$, with
 
 $$
@@ -75,7 +85,7 @@ It is non-linear in two separate ways:
 - **in the motion**, through the factors $w$ and $w^2$, the products of slopes with field components such as $x' E_z$ and $x' y' B_x$, and the dependence of $\hat\Phi$ on the position.
 
 The second kind is present even at expansion order 1.
-If we keep only the terms linear in $x$, $y$, $x'$ and $y'$, then $w = 1$, $\hat\Phi = \hat\varphi(z)$, and @eq_exact_ray reduces to the lab-frame paraxial equations of W04.
+If we keep only the terms linear in $x$, $y$, $x'$ and $y'$, then $w = 1$, $\hat\Phi = \hat\varphi(z)$, and @eq_exact_ray reduces to the lab-frame [paraxial equations](#w04-paraxial-ray-equation).
 
 :::{note} Checking the paraxial limit
 :class: dropdown
@@ -104,7 +114,7 @@ On these logarithmic axes the points fall on a line of slope 3.
 The dashed line is $C_{30}\,\alpha_o^3$, with $C_{30}$ fitted to the order-3 rays.
 :::
 
-We note three things in @fig_w05_cubic.
+In @fig_w05_cubic, we see the following.
 
 1. The miss distance grows as $\alpha_o^3$ over more than two decades, so doubling the angle makes the blur eight times larger.
    This is spherical aberration, and its coefficient sets the scale of the line.
@@ -115,7 +125,7 @@ We note three things in @fig_w05_cubic.
 > Third-order aberrations need the field to third order (expansion order 3) and the motion to third order, and keeping only one of the two gets the scaling right but the size wrong.
 
 For an electrostatic Schiske lens with $k = 0.9$, the order-1 rays come closer, at about 87% of the right coefficient, but the conclusion is the same.
-This matters in W06, because an order-3 trace needs the fourth derivative of the axial potential, which a field solver has to deliver accurately.
+This matters in [W06](#derivatives-matter), because an order-3 trace needs the fourth derivative of the axial potential, which a field solver has to deliver accurately.
 
 (non-paraxial-widget)=
 ## Rays in Three Dimensions
@@ -123,7 +133,7 @@ This matters in W06, because an order-3 trace needs the fourth derivative of the
 In the Larmor frame, paraxial rays through a magnetic lens stay in planes through the axis.
 In the lab frame, which is where @eq_exact_ray lives, they turn about the axis while they focus.
 The widget below traces @eq_exact_ray in your browser, for a Glaser and a Schiske lens.
-Its expansion orders are the same as em-ray-tracer's, and its *paraxial* option uses the linear equations of W04.
+Its expansion orders are the same as em-ray-tracer's, and its *paraxial* option uses the linear equations of [W04](#w04-paraxial-ray-equation).
 It leaves out the relativistic corrections ($\gamma = 1$, $\hat\Phi = \Phi$), which at its 1 kV and 5 V beams change nothing you could see.
 
 :::{anywidget} https://curiousbeams.github.io/em-widgets/observable-notebook.mjs
@@ -165,7 +175,7 @@ image = tracer.trace().planes["image"]
 miss = image.w.abs().mean()   # w = x + iy at the image plane
 ```
 
-The image plane at $z = 1.72a$ comes from the paraxial trace, as in W04.
+The image plane at $z = 1.72a$ comes from the paraxial trace, as in [W04](#cardinal-elements).
 
 :::{tip} Notebook
 The figures on this page and the next are made in [](../notebooks/w05-spherical-aberration.ipynb).

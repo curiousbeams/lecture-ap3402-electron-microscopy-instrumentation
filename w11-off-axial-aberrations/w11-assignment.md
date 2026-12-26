@@ -1,12 +1,14 @@
 ---
 title: W11 Assignment
+label: w11-assignment
 numbering:
   enumerator: W11.%s
 ---
 
 :::{attention}
-Work in pairs and complete all four exercises.
-Hand in one executed notebook (or a PDF of it) per pair on Brightspace, with your derivations as Markdown cells or scanned pages.
+Work in groups of two or three and complete all four exercises.
+Hand in one report per group on Brightspace, as a PDF, with your answers, derivations, and figures, and attach the notebook that makes the figures.
+For each coding exercise, explain in the report what your code computes, which numerical parameters you chose and how you checked them, and what limits the accuracy of your result.
 Start from the [starter notebook](../notebooks/w11-assignment-starter.ipynb).
 It provides the Glaser lens of @tbl_w11_glaser, an electrostatic Schiske lens, the bundle of rays for an off-axial fit, the fit itself, and the deviations of the five third-order aberrations.
 :::

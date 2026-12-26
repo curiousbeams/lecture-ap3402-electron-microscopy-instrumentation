@@ -1,6 +1,7 @@
 ---
 title: Measuring and Correcting Aberrations
 short_title: Measuring Aberrations
+label: w14-measuring-correcting
 numbering:
   enumerator: W14.%s
   equation:
@@ -9,9 +10,18 @@ numbering:
     start: 3
 ---
 
-An operator who corrects aberrations by eye from a Ronchigram is fitting an aberration function in their head.
-Corrector software does the same with numbers, and this page shows how, with the least-squares fit of W12.
-We then turn to the TEM, where the same idea, applied to the diffractograms of W13 under tilted illumination, aligns the beam to the coma-free axis.
+An operator who corrects aberrations from a Ronchigram fits an aberration function to it by eye, and corrector software does the same numerically, with the [least-squares fit](#least-squares-fit).
+This page shows how, and then turns to the TEM, where the same idea, applied to the [diffractograms](#thon-rings) under tilted illumination, aligns the beam to the coma-free axis.
+
+:::{admonition} Learning objectives
+:class: tip
+
+By the end of this page, you should be able to:
+
+1. Measure the aberration coefficients of a probe from shifted Ronchigrams by a linear fit of the Hessian.
+2. Assess the conditions under which a Ronchigram measurement is reliable.
+3. Determine the coma-free axis of a TEM objective from a Zemlin tableau.
+:::
 
 (ronchigram-measurement)=
 ## Measuring the Hessian
@@ -27,7 +37,7 @@ Moving the probe by $\delta\mathbf{s}$ moves every feature on the detector by
 
 Two Ronchigrams with the probe moved along $x$ and along $y$, compared with one at the origin, give two columns of $\mathsf{H}^{-1}$ in every patch, found by cross-correlating the patch with its moved copies.
 Inverting gives the Hessian, and the Hessian is linear in the aberration coefficients, as $W$ is.
-Fitting the measured Hessians of all patches with the basis of @eq_chi_abtem, up to third order, is the same linear least-squares problem as in W12, with second derivatives in the place of first ones.
+Fitting the measured Hessians of all patches with the basis of @eq_chi_abtem, up to third order, is the same linear least-squares problem as in [W12](#least-squares-fit), with second derivatives in the place of first ones.
 
 @fig_w14_measure shows the measurement for the corrected probe of the previous page, at an underfocus of 400 nm and with two-fold and three-fold astigmatism and axial coma added.
 The probe moves by 0.3 nm, and 529 patches of 32 × 32 pixels each give a Hessian.
@@ -51,7 +61,7 @@ Right: the measured entries of the Hessian of $W$ against the true ones, for all
 
 The measurement works only under the following conditions.
 - **No caustic inside the aperture.** Near a caustic, $\mathsf{H}$ is nearly singular and @eq_ronchigram_shift breaks down, so the measurement is done at a large underfocus, where the radial ring lies outside the aperture, and at an underfocus of 150 nm the same fit fails.
-- **A coarse film.** The shadow picture holds only for details larger than the blur that diffraction gives the probe, about $d_0$ of W13. In our simulations the fit is reliable for films whose details are about $2d_0$ across, and biased for finer ones.
+- **A coarse film.** The shadow picture holds only for details larger than the blur that diffraction gives the probe, about $d_0$ of [W13](#diffraction-meets-aberration). In our simulations the fit is reliable for films whose details are about $2d_0$ across, and biased for finer ones.
 - **Shifts of a few pixels.** The probe step must move each patch by more than a fraction of a pixel, but by much less than the patch.
 
 The measured coefficients then go to the corrector, which subtracts them, and the measurement is repeated.
@@ -62,7 +72,7 @@ In the assignment, the stigmated two-fold astigmatism falls from 8 nm to 0.1 nm 
 ## Coma-Free Alignment in a TEM
 
 A TEM objective images with parallel illumination, and its residual axial coma depends on the direction of that illumination.
-In W12 we saw that tilting a lens adds axial coma, and tilting the beam does the same.
+In [W12](#parasitic-aberrations) we saw that tilting a lens adds axial coma, and tilting the beam does the same.
 Tilting the illumination by a small complex angle $\tau$ moves the point about which the specimen sees the aberration function, from $\omega = 0$ to $\omega = \tau$.
 Expanding $W(\omega + \tau)$ in $\omega$ gives new coefficients, among them
 
@@ -81,16 +91,14 @@ A **Zemlin tableau** {cite:p}`10.1016/S0304-3991(78)80006-0` uses this by record
 Any axial coma makes the tableau lopsided, and the operator tilts the beam until it is symmetric.
 By the last line of @eq_tilt_induced, that happens at $\tau = -C_{21}/3C_{30}$, the **coma-free axis**.
 
-@fig_w14_tableau shows tableaus for the 300 kV objective of W13, at an underfocus of 300 nm and with the illumination tilted by 5 mrad.
+@fig_w14_tableau shows tableaus for the 300 kV objective of [W13](#scherzer-focus), at an underfocus of 300 nm and with the illumination tilted by 5 mrad.
 On the coma-free axis, every tilt raises $C_{10}$ by 96 nm, taking that much off the underfocus, and adds 48 nm of astigmatism, so the tableau is symmetric.
 With 10 µm of axial coma, a tilt toward the coma raises $C_{10}$ by 163 nm and the opposite tilt by only 29 nm, and the coma-free axis is 1.7 mrad away.
 
 :::{figure} #fig-w14-tableau
 :label: fig_w14_tableau
-Zemlin tableaus for the 300 kV objective of W13 at an underfocus of 300 nm: the diffractogram without tilt (center) and with the illumination tilted by 5 mrad in eight directions (around it, in the direction of the tilt).
+Zemlin tableaus for the 300 kV objective of [W13](#scherzer-focus) at an underfocus of 300 nm: the diffractogram without tilt (center) and with the illumination tilted by 5 mrad in eight directions (around it, in the direction of the tilt).
 Left: with 10 µm of axial coma along $x$. Right: on the coma-free axis.
 :::
-
-The measurements of this page connect the earlier weeks, since a lens designed in W03 to W06 and made imperfect by a misalignment (W12) can now have its aberrations measured from Ronchigrams or diffractograms, corrected with the multipoles of W09 and W10, and its probe or its transfer function predicted by the wave optics of W13.
 
 > A Ronchigram measures the Hessian of the wavefront error, patch by patch, and the aberration coefficients follow by a linear fit. In a TEM, tilting the beam shifts the expansion point of $W$, and a tableau of diffractograms is symmetric only on the coma-free axis.

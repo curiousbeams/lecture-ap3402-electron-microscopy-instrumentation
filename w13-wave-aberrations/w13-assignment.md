@@ -1,14 +1,16 @@
 ---
 title: W13 Assignment
+label: w13-assignment
 numbering:
   enumerator: W13.%s
 ---
 
 :::{attention}
-Work in pairs and complete all four exercises.
-Hand in one executed notebook (or a PDF of it) per pair on Brightspace, with your derivations as Markdown cells or scanned pages.
+Work in groups of two or three and complete all four exercises.
+Hand in one report per group on Brightspace, as a PDF, with your answers, derivations, and figures, and attach the notebook that makes the figures.
+For each coding exercise, explain in the report what your code computes, which numerical parameters you chose and how you checked them, and what limits the accuracy of your result.
 Start from the [starter notebook](../notebooks/w13-assignment-starter.ipynb).
-It provides the aberration function in abTEM's notation, round probes by a Hankel transform, probes of any symmetry and images of weak phase objects by Fourier transforms, and the 300 kV Glaser objective of the [CTF page](./02-contrast-transfer.md).
+It provides the aberration function in abTEM's notation, round probes by a Hankel transform, probes of any symmetry and images of weak phase objects by Fourier transforms, and the 300 kV Glaser objective of the [CTF page](#w13-contrast-transfer).
 :::
 
 ## Derivations
@@ -17,7 +19,7 @@ It provides the aberration function in abTEM's notation, round probes by a Hanke
 :label: ex_w13_wavefront
 
 1. Show that the path from a point at a distance $r$ from the axis of a thin lens to its focus is longer than the axial path by about $r^2/2f$. What phase must an ideal lens add to a plane wave?
-2. For spherical aberration alone, write the wavefront error $W(\alpha)$ from @eq_chi_abtem and @eq_chi_from_w, and show that @eq_ray_from_wavefront gives the ray deviation $C_{30}\alpha^3$ of W05. Check that $W$ is the four-index term $c_{2200}|\omega|^4$ of W12 with the conversion of @tbl_w12_crosswalk.
+2. For spherical aberration alone, write the wavefront error $W(\alpha)$ from @eq_chi_abtem and @eq_chi_from_w, and show that @eq_ray_from_wavefront gives the ray deviation $C_{30}\alpha^3$ of [W05](#aberration-perturbation). Check that $W$ is the four-index term $c_{2200}|\omega|^4$ of [W12](#four-index-notation) with the conversion of @tbl_w12_crosswalk.
 3. Derive @eq_chi_reduced. Why are $\alpha_0$ and $d_0$ the only angle and length that can be formed from $C_{30}$ and $\lambda$?
 4. Rayleigh's rule asks that $\chi$ vary by no more than $\pi/2$ across the aperture. For an aperture $x$ in the units of @eq_chi_reduced, find the defocus $D$ that makes the peak-to-valley variation of $\chi$ smallest, and the largest aperture that meets the rule. Compare both with the best probe of @fig_w13_probe.
 ::::
@@ -28,7 +30,7 @@ It provides the aberration function in abTEM's notation, round probes by a Hanke
 :label: ex_w13_probe
 
 1. By reciprocity, the objective of the starter, used to form a STEM probe at 300 kV, has the same $C_{30}$ at the probe as on the specimen side. Use `best_focus` to find its best aperture, defocus, and FW50 in mrad, nm, and pm, and compare them with @fig_w13_probe and with the rule of @eq_barth_kruit.
-2. After correction (W10), $C_{30}$ = 0 and the probe is limited by $C_{50}$. Find the angle and length that can be formed from $C_{50}$ and $\lambda$, and estimate the best probe for $C_{50}$ = 5 mm at 300 kV with the Rayleigh rule of @ex_w13_wavefront. Check your estimate with `best_focus`.
+2. After correction ([W10](#w10-aberration-correctors)), $C_{30}$ = 0 and the probe is limited by $C_{50}$. Find the angle and length that can be formed from $C_{50}$ and $\lambda$, and estimate the best probe for $C_{50}$ = 5 mm at 300 kV with the Rayleigh rule of @ex_w13_wavefront. Check your estimate with `best_focus`.
 3. Use `probe_2d` and `fw50_2d` to add two-fold astigmatism to the best probe of part 1. Plot its FW50 and its peak intensity against $C_{12}$ up to 20 nm. How much astigmatism makes the FW50 10 % larger, and how much lowers the peak by 20 %? Compare with the astigmatism for which $\chi_{C_{12}}$ alone varies by $\pi/2$ across the aperture.
 ::::
 

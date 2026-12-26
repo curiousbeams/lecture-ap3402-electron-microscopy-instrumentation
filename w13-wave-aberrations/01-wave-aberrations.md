@@ -1,14 +1,25 @@
 ---
 title: Aberrations of the Wave
 short_title: Wave Aberrations
+label: w13-wave-aberrations
 numbering:
   enumerator: W13.%s
 ---
 
-So far we have traced rays and added diffraction by hand, as in W07, where the probe got a diffraction disc of $0.54\lambda/\alpha$ next to its aberration blur and a rule to combine the two.
-For the smallest probes, diffraction and aberrations are equally large, and the rule is a guess at how a wave behaves.
-This week we treat the electron as a wave from the start.
-This page shows what aberrations do to a focused probe, and the [next page](./02-contrast-transfer.md) what they do to the image of a thin specimen.
+So far we have traced rays and added diffraction by hand, as in [W07](#probe-contributions), where the probe got a diffraction disc of $0.54\lambda/\alpha$ next to its aberration blur and a rule to combine the two.
+For the smallest probes, diffraction and aberrations are equally large, and the rule only approximates how a wave behaves.
+This page treats the electron as a wave and shows what aberrations do to a focused probe, and the [next page](#w13-contrast-transfer) what they do to the image of a thin specimen.
+
+:::{admonition} Learning objectives
+:class: tip
+
+By the end of this page, you should be able to:
+
+1. Calculate the phase error of a lens from its aberration coefficients.
+2. Compute the probe of a lens from its aperture and phase error by a Fourier transform.
+3. Determine the aperture and defocus that give the smallest probe limited by spherical aberration.
+4. Assess when the ray picture describes an aberrated probe.
+:::
 
 (lens-phase)=
 ## The Lens as a Phase Plate
@@ -25,8 +36,8 @@ The ray through the angle $\boldsymbol\alpha$ misses the focus by
 \Delta\mathbf{r} = \nabla_{\boldsymbol\alpha} W, \qquad \Delta w = 2\frac{\partial W}{\partial\bar\omega}.
 :::
 
-This is the relation of @eq_aberration_function in W12, so the aberration function we fitted to rays is the wavefront error.
-In W12 we called it $\chi$ and measured it in meters.
+This is the relation of @eq_aberration_function, so the aberration function we fitted to rays is the wavefront error.
+In [W12](#aberration-function) we called it $\chi$ and measured it in meters.
 From now on we follow the convention of wave optics, and keep $\chi$ for the phase that the wavefront error puts on the wave,
 
 :::{math}
@@ -35,7 +46,7 @@ From now on we follow the convention of wave optics, and keep $\chi$ for the pha
 :::
 
 A part of the wave that leaves the lens at the angle $\alpha$ carries the spatial frequency $k = \alpha/\lambda$.
-In the polar notation of W12, and in abTEM's convention {cite:p}`10.12688/openreseurope.13015.2`, the phase is then
+In the polar notation of [W12](#notation-crosswalk), and in abTEM's convention {cite:p}`10.12688/openreseurope.13015.2`, the phase is then
 
 :::{math}
 :label: eq_chi_abtem
@@ -105,17 +116,17 @@ For a round probe, the Fourier transform of @eq_probe_wave becomes a one-dimensi
 :::{figure} #fig-w13-probe
 :label: fig_w13_probe
 Left: the FW50 of a probe limited by spherical aberration, at the defocus that minimizes it, against the aperture, in the units of @eq_chi_reduced.
-The wave calculation (green) is compared with the diffraction and ray contributions of W07 and with their combination by @eq_barth_kruit.
+The wave calculation (green) is compared with the diffraction and ray contributions of [W07](#probe-contributions) and with their combination by @eq_barth_kruit.
 Right: the intensity at the best focus for three apertures, normalized to the peak of the best probe.
 :::
 
-Three features of the wave calculation are worth noting.
+@fig_w13_probe shows three results of the wave calculation.
 - **The smallest probe.** The smallest FW50 is $0.447\, d_0$, at $\alpha = 1.35\,\alpha_0$ and $C_{10} = -0.88\sqrt{C_{30}\lambda}$, an underfocus.
   The rule of @eq_barth_kruit gives $0.472\, d_0$ at $1.23\,\alpha_0$, so it gets the best probe right to 6 %.
-  For the 30 kV SEM of W07, with $C_s$ = 5 mm, that is a probe of 0.51 nm at 8.2 mrad, against 0.54 nm at 7.5 mrad from the rule.
+  For the 30 kV SEM of [W07](#probe-contributions), with $C_s$ = 5 mm, that is a probe of 0.51 nm at 8.2 mrad, against 0.54 nm at 7.5 mrad from the rule.
 - **A quarter of a wavelength.** At the best probe, $\chi$ varies by $0.43\pi$ across the aperture, so the wavefront error varies by about $\lambda/4.6$.
   This is Rayleigh's quarter-wave rule, by which a wavefront that is flat to a quarter of a wavelength focuses almost as well as a perfect one.
-- **A jump in the FW50.** Just above the best aperture, the wave beats the rule by up to 21 %, because its sharp central peak stays narrow.
+- **A jump in the FW50.** Just above the best aperture, the wave gives an FW50 up to 21 % smaller than the rule, because its sharp central peak stays narrow.
   At $1.6\,\alpha_0$ the peak no longer holds half of the current, and the FW50 jumps out to the ring around it (right panel), 29 % above the rule.
   Beyond that, rings cross the 50 % line one after another, and the curve rises in steps toward the ray limit $0.18\, C_{30}\alpha^3$.
 
@@ -131,7 +142,7 @@ For a small aperture the rays all land within about a tenth of $d_0$, while the 
 Near the best aperture they come close but miss the sharp core, with 0.58 against $0.45\, d_0$.
 At three times $\alpha_0$, $\chi$ varies by several waves across the aperture, and rays and wave agree to within 3 %.
 Where the phase changes quickly, each small patch of the aperture behaves like a plane wave going one way, which is a ray.
-In W14 we use this to read aberrations from the Ronchigram, the shadow image that a strongly aberrated probe casts.
+In [W14](#w14-ronchigrams) we use this to read aberrations from the Ronchigram, the shadow image that a strongly aberrated probe casts.
 
 :::{figure} #fig-w13-rays-waves
 :label: fig_w13_rays_waves

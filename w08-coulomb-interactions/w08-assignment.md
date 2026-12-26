@@ -1,14 +1,16 @@
 ---
 title: W08 Assignment
+label: w08-assignment
 numbering:
   enumerator: W08.%s
 ---
 
 :::{attention}
-Work in pairs and complete all four exercises.
-Hand in one executed notebook (or a PDF of it) per pair on Brightspace, with your derivations as Markdown cells or scanned pages.
+Work in groups of two or three and complete all four exercises.
+Hand in one report per group on Brightspace, as a PDF, with your answers, derivations, and figures, and attach the notebook that makes the figures.
+For each coding exercise, explain in the report what your code computes, which numerical parameters you chose and how you checked them, and what limits the accuracy of your result.
 Start from the [starter notebook](../notebooks/w08-assignment-starter.ipynb).
-It imports the [Coulomb Monte Carlo](../appendices/coulomb-mc-source.md), shows one simulated run, and provides the probe-size model of W07.
+It imports the [Coulomb Monte Carlo](#appendix-coulomb-mc), shows one simulated run, and provides the [probe-size model](#barth-kruit).
 :::
 
 ## Derivations

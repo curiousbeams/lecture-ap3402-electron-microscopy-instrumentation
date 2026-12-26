@@ -1,19 +1,30 @@
 ---
 title: The Aberration Function and Its Notations
 short_title: Aberration Notation
+label: w12-aberration-notation
 numbering:
   enumerator: W12.%s
 ---
 
-In W11 we fitted the five third-order aberrations that a round lens allows.
+In [W11](#fitting-field-aberrations) we fitted the five third-order aberrations that a round lens allows.
 A misaligned lens, a multipole corrector, or a deflector breaks the round symmetry, and many more terms appear.
-This week we learn to name all of them, in one notation that covers every term, and to fit them so that we can trust the numbers.
-This page introduces the aberration function and the four-index notation, and the [next page](./02-fitting-in-practice.md) turns to the fit itself.
+This page introduces the aberration function and a four-index notation that covers every term, and the [next page](#w12-fitting-in-practice) treats the fit itself.
+
+:::{admonition} Learning objectives
+:class: tip
+
+By the end of this page, you should be able to:
+
+1. Derive the ray deviation of a term from the aberration function.
+2. Determine the order, the symmetry, and the field dependence of an aberration from its four indices.
+3. Identify the terms that a round lens allows.
+4. Convert aberration coefficients between the four-index and the polar notation.
+:::
 
 (aberration-function)=
 ## One Function for All Aberrations
 
-In W11, the two coma terms were tied together, since the second carried the conjugate of the first coefficient in @eq_seidel_deviation.
+In [W11](#five-aberrations), the two coma terms were tied together, since the second carried the conjugate of the first coefficient in @eq_seidel_deviation.
 The reason is that all the ray deviations of a lens derive from one scalar function of the slope $\omega$ and the object point $w$ of a ray, the **aberration function** $\chi(\omega, w)$:
 
 :::{math}
@@ -22,7 +33,7 @@ The reason is that all the ray deviations of a lens derive from one scalar funct
 :::
 
 The deviation at the image is the gradient of $\chi$ with respect to the slope, like a force that is the gradient of a potential.
-In wave optics, $\chi$ is the phase error of the wave, which W13 builds on.
+In wave optics, $\chi$ is the phase error of the wave, which [W13](#lens-phase) builds on.
 Here it is enough that rays are the normals of the wavefronts, so the field of deviations must be a gradient.
 A free polynomial in $\omega$, $\bar\omega$, $w$, and $\bar w$ would have more coefficients than a gradient can, and fitting $\chi$ instead builds in the ties between them.
 
@@ -49,7 +60,7 @@ The ray-tracing code GPT names its aberrations by these four indices, and em-ray
 (reading-a-term)=
 ### Reading a Term
 
-The four indices tell us what a term does without any algebra.
+The four indices of a term give its order and its symmetry in the aperture and across the field.
 
 - **Order.** The deviation has order $n = j + k + l + m - 1$ in the slope and the object point together.
 - **Symmetry in the aperture.** The pattern of a cone of rays repeats $|j - k|$ times around it: once for coma, twice for astigmatism, three times for three-fold astigmatism.
@@ -64,13 +75,13 @@ A term and its partner with the indices swapped in pairs, $k\,j\,m\,l$, describe
 :label: fig_w12_terms
 The patterns of ten terms of the aberration function, labeled by their indices $j\,k\,l\,m$, for a real coefficient.
 Each object point of a 5×5 grid sends two cones of rays (blue, orange), drawn as small circles around the point, which the term deforms.
-The top row has the axial aberrations, the same everywhere, and the bottom row has the off-axial ones of W11 and one term that a round lens does not allow.
+The top row has the axial aberrations, the same everywhere, and the bottom row has the [off-axial ones](#five-aberrations) and one term that a round lens does not allow.
 :::
 
 (notation-crosswalk)=
 ## One Aberration, Several Names
 
-We now have three notations in use: the names of W11, the four indices, and the polar $C_{nm}$ of W05 (and of wave-optics codes such as abTEM).
+We now have three notations in use: the names of [W11](#notation-off-axial), the four indices, and the polar $C_{nm}$ of [W05](#cs-check) (and of wave-optics codes such as abTEM).
 They differ by constant factors, because each puts a different number in front of the monomial.
 For the axial terms, with $n = j + k - 1$ and $m = |k - j|$,
 
@@ -117,7 +128,7 @@ The widget draws the pattern of any one term.
 :::{tip} Things to try
 1. Start from coma, $1\,2\,1\,0$, and set $l$ to 0. What is left, and how does it differ across the field?
 2. Set $j\,k = 0\,2$ and try $l\,m = 2\,0$, $1\,1$, and $0\,2$. Which of them does a round lens allow, and which way do the line foci point in each?
-3. Find every third-order term that a round lens allows, and compare the list with W11.
+3. Find every third-order term that a round lens allows, and compare the list with [W11](#five-aberrations).
 4. Choose a real monomial, such as $1\,1\,1\,1$, and switch the coefficient to imaginary. Why does nothing happen?
 5. Compare $0\,2\,0\,0$ with $2\,0\,0\,0$. Why does em-ray-tracer keep only one of them?
 :::

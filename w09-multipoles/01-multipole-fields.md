@@ -1,6 +1,7 @@
 ---
 title: Multipole Fields
 short_title: Multipole Fields
+label: w09-multipole-fields
 numbering:
   enumerator: W09.%s
 ---
@@ -8,7 +9,18 @@ numbering:
 The round lenses of the previous weeks focus a beam, but they cannot steer it.
 To move a beam across a sample, to bring it back onto the axis after a misaligned lens, or to undo the astigmatism of a lens that is not quite round, we need forces that point in a chosen direction.
 Fields that do this have no rotational symmetry, and they come from electrodes or pole pieces arranged around the beam, called multipoles.
-This page works out their fields and how to make them from real electrodes, and the [next page](./02-quadrupole-optics.md) treats the most important one, the quadrupole, as a lens.
+This page works out their fields and how to make them from real electrodes, and the [next page](#w09-quadrupole-optics) treats the quadrupole as a lens.
+
+:::{admonition} Learning objectives
+:class: tip
+
+By the end of this page, you should be able to:
+
+1. Derive the potential and the field of a multipole of order $n$ from Laplace's equation.
+2. Describe the effect of a thin dipole, quadrupole, hexapole, and octupole on a round beam.
+3. Calculate the harmonics that a set of electrodes produces from a Fourier analysis of the potential on the wall.
+4. Design a set of electrodes that produces a given multipole without its lowest unwanted harmonics.
+:::
 
 (why-multipoles)=
 ## What Multipoles Are For
@@ -101,8 +113,8 @@ What they do produce is a potential $V(\varphi)$ on the wall, and since @eq_mult
 \psi_n = \frac{1}{\pi}\int_0^{2\pi}V(\varphi)\sin n\varphi\,d\varphi.
 :::
 
-Any electrode set makes the multipole we want plus others we do not.
-The unwanted ones have higher orders, so they grow faster with $r$ and matter most for wide beams.
+Any set of electrodes makes other multipoles besides the intended one.
+These unwanted multipoles have higher orders, so they grow faster with $r$ and matter most for wide beams.
 
 @fig_w09_deflector_harmonics compares three designs of a deflector.
 - **Two plates**, each covering half the circle at $\pm U$, give a dipole with a hexapole of a third of its strength at the wall.

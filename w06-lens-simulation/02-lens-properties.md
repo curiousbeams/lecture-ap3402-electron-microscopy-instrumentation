@@ -1,6 +1,7 @@
 ---
 title: From Field to Focal Properties
 short_title: Lens Properties
+label: w06-lens-properties
 numbering:
   enumerator: W06.%s
   equation:
@@ -9,8 +10,19 @@ numbering:
     start: 4
 ---
 
-With a computed field in hand, steps 3 and 4 of the [simulation workflow](#simulation-workflow) are what we did in W04 and W05.
-On this page we take the fields of the course solvers into em-ray-tracer, define the coefficients that describe a lens on its own, and use them to compare two ways of running an einzel lens and to test two rules of thumb for magnetic lenses.
+With a computed field in hand, steps 3 and 4 of the [simulation workflow](#simulation-workflow) are what we did in [W04](#w04-paraxial-ray-equation) and [W05](#w05-spherical-aberration).
+On this page we take the fields of the course solvers into em-ray-tracer, define the coefficients that describe a lens on its own, compare two ways of running an einzel lens, and test two rules of thumb for magnetic lenses.
+
+:::{admonition} Learning objectives
+:class: tip
+
+By the end of this page, you should be able to:
+
+1. Compute the asymptotic focal length and aberration coefficients of a lens from its computed field with em-ray-tracer.
+2. Convert asymptotic aberration coefficients to image-side coefficients at a finite magnification.
+3. Compare the accelerating and decelerating modes of an einzel lens in terms of their aberrations and voltages.
+4. Assess the reader's rules of thumb for weak magnetic lenses against traced coefficients.
+:::
 
 (computed-fields-in-ert)=
 ## A Computed Field in em-ray-tracer
@@ -40,7 +52,7 @@ For panels much shorter than their distance from the axis this changes nothing, 
 (asymptotic-properties)=
 ## Asymptotic Properties
 
-The image-side coefficients of W05 depend on where the object is.
+The [image-side coefficients](#object-image-side) depend on where the object is.
 To describe a lens on its own, we use a parallel beam instead, as if the object were infinitely far upstream.
 A ray entering parallel to the axis at height $h$ leaves the lens and crosses the axis.
 For rays close to the axis, the crossing point is the **focal plane** $z_F$, and the exit slope is $-h/f$, which defines the image-side **focal length** $f$.
@@ -64,14 +76,14 @@ which defines the **asymptotic chromatic aberration coefficient** $C_{c,\infty}$
 A ray at angle $\alpha$ then misses the focal plane by $C_{c,\infty}\,\alpha\,\Delta\hat\Phi_0/\hat\Phi_0$, the same form as @eq_cc_magnetic.
 
 We measure $C_{s,\infty}$ the way the reader's appendix describes, by tracing rays at increasing heights and fitting @eq_cs_asymptotic.
-@fig_w06_cs_fit shows this for the einzel lens of W03 with the middle plate at −8 kV and a 10 kV beam.
+@fig_w06_cs_fit shows this for the einzel lens of [W03](#fem-fields) with the middle plate at −8 kV and a 10 kV beam.
 The miss distance grows as $\alpha^3$, and plotting $\Delta r/\alpha^3$ against $\alpha^2$ gives a straight line whose intercept is $C_{s,\infty}$ = 640 mm and whose slope is the fifth-order coefficient.
 The lens has $f$ = 13.2 mm and $C_{c,\infty}$ = 42.7 mm.
 A spherical aberration coefficient fifty times the focal length is typical of a weak electrostatic lens.
 
 :::{figure} #fig-w06-cs-fit
 :label: fig_w06_cs_fit
-Left: distance from the axis, at the paraxial focal plane, of rays that entered the W03 einzel lens parallel to the axis, against $\alpha = h/f$.
+Left: distance from the axis, at the paraxial focal plane, of rays that entered the einzel lens of [W03](#fem-fields) parallel to the axis, against $\alpha = h/f$.
 Right: the same data as $\Delta r/\alpha^3$ against $\alpha^2$. The intercept is $C_{s,\infty}$ and the slope is $C_5$.
 :::
 
@@ -110,12 +122,12 @@ Numerical error of the size in the table is well below that, and imperfect machi
 ## Decelerating or Accelerating?
 
 An einzel lens can be run with its middle electrode below the beam potential (decelerating) or above it (accelerating).
-Both focus, as we found in W03, but they are not equally good.
-@fig_w06_einzel_modes shows the asymptotic coefficients of the W03 lens in both modes, for a 10 kV beam.
+Both focus, as we showed in [W04](#paraxial-always-positive), but they are not equally good.
+@fig_w06_einzel_modes shows the asymptotic coefficients of the einzel lens of [W03](#fem-fields) in both modes, for a 10 kV beam.
 
 :::{figure} #fig-w06-einzel-modes
 :label: fig_w06_einzel_modes
-Asymptotic spherical aberration (left) and chromatic aberration relative to the focal length (right) of the W03 einzel lens, against focal length, with the middle plate below the beam potential (decelerating) or above it (accelerating).
+Asymptotic spherical aberration (left) and chromatic aberration relative to the focal length (right) of the einzel lens of [W03](#fem-fields), against focal length, with the middle plate below the beam potential (decelerating) or above it (accelerating).
 :::
 
 At the same focal length, the accelerating lens has several times less spherical aberration and between a third and a fifth of the chromatic aberration.

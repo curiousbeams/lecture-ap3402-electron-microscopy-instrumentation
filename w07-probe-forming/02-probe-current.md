@@ -1,6 +1,7 @@
 ---
 title: How Much Current Fits in a Probe
 short_title: Probe Current
+label: w07-probe-current
 numbering:
   enumerator: W07.%s
   equation:
@@ -9,9 +10,19 @@ numbering:
     start: 3
 ---
 
-The current matters as much as the size, because the signal in an SEM image, the dose in a lithography exposure, and the counts in a STEM detector all scale with it.
-On the [previous page](./01-probe-size.md) we fixed the current and found the best angle.
-Here we turn the question around and ask how the smallest probe grows as we ask for more current, and what the source, the voltage, and the lenses do to that relation.
+The signal in an SEM image, the dose in a lithography exposure, and the counts in a STEM detector all scale with the probe current.
+On the [previous page](#w07-probe-size) we fixed the current and found the best angle, and here we ask how the smallest probe grows with the current, and how the source, the voltage, and the lenses change that relation.
+
+:::{admonition} Learning objectives
+:class: tip
+
+By the end of this page, you should be able to:
+
+1. Calculate the size of the smallest probe of a column against its current, the $I$–$d$ curve.
+2. Identify the contributions that limit the probe at small and at large currents.
+3. Calculate the characteristic current $I_\Lambda$ of a source from its reduced brightness.
+4. Assess when the aberrations of the gun lens increase the size of the probe.
+:::
 
 (id-curves)=
 ## Current Against Probe Size
@@ -30,12 +41,12 @@ Each curve has two parts.
 - **At large currents**, the source image dominates, and the current grows roughly as the square of the probe size, with the brightness setting how much.
 
 At 1 kV the wavelength is longer and $\Delta U/U$ is thirty times larger than at 30 kV, so the smallest probe is twelve times larger, and limited by chromatic aberration.
-The cold field emitter gives a smaller probe at 1 kV, 6.1 nm, because of its smaller energy spread rather than its higher brightness, which pays off at larger currents.
+The cold field emitter gives a smaller probe at 1 kV, 6.1 nm, because of its smaller energy spread, while its higher brightness matters only at larger currents.
 
 (current-i-lambda)=
 ## A Characteristic Current
 
-Between the two parts of the curve, there is a natural reference point, the current at which the source image is as large as the diffraction disc, $d_I = d_A$.
+A reference point between the two parts of the curve is the current at which the source image is as large as the diffraction disc, $d_I = d_A$.
 Setting @eq_source_image equal to @eq_diffraction_fw50, with $\lambda = h/\sqrt{2me\hat\Phi}$, the angle and the voltage drop out, and
 
 :::{math}
@@ -48,7 +59,7 @@ K_\Lambda = \left(\frac{0.54\,\pi}{2}\right)^2 \frac{h^2}{2me} = 1.08\times 10^{
 For a Schottky source with $B_r = 10^8$ A m$^{-2}$ sr$^{-1}$ V$^{-1}$, $I_\Lambda$ = 108 pA, at any beam energy and for any lens.
 The energy and the lens only decide how large the probe that carries this current is, here 0.96 nm at 30 kV and 10.4 nm at 1 kV, the dots in @fig_w07_id_curves.
 
-$I_\Lambda$ is close to the coherent current of W02, @eq_coherent_current, which is $3.8\times 10^{-19} B_r$.
+$I_\Lambda$ is close to the [coherent current](#coherent-current), @eq_coherent_current, which is $3.8\times 10^{-19} B_r$.
 It is 2.8 times larger, because a probe whose source image is as large as its diffraction disc is nearly, but not fully, coherent.
 A STEM that needs a coherent probe, for example for ptychography, is limited to a current of this order however good its lenses are.
 
@@ -58,7 +69,7 @@ A STEM that needs a coherent probe, for example for ptychography, is limited to 
 ## The Gun Lens
 
 So far only the objective's aberrations entered, since the other lenses form their blur where the beam is still large, and it is demagnified onto the target with the source.
-The first lens after the source, the gun lens, is the exception worth checking.
+The first lens after the source, the gun lens, can be an exception.
 It works at the extraction voltage $V_g$, often a few kilovolts, where its aberrations are large.
 
 Refer the gun lens's coefficients to the source side, as $C_{s,g}$ and $C_{c,g}$.
@@ -73,7 +84,7 @@ d_{C,g} = 0.6\, C_{c,g}\, M^2 \left(\frac{\hat\Phi}{\hat\Phi_g}\right)^{1/2} \fr
 :::
 
 to the objective's contributions, before they enter @eq_barth_kruit.
-With the usual strong demagnification, $M^4$ makes the gun lens irrelevant.
+With the usual strong demagnification, $M^4$ makes the contribution of the gun lens negligible.
 A source with a small virtual source size, such as a cold field emitter with $d_v$ of 2 nm, needs much less demagnification for the same probe, and then the gun lens matters.
 
 @fig_w07_gun_lens shows this for a 5 kV SEM.
@@ -91,7 +102,7 @@ Probe current against probe size for a 5 kV SEM with an objective of $C_s = C_c$
 @eq_barth_kruit assumes a perfectly focused, stigmated, and aligned probe on the axis.
 Several effects make real probes larger:
 
-- **Coulomb interactions** between the electrons in the beam, which grow with the current and are the subject of W08;
-- **astigmatism** and other parasitic aberrations of imperfect lenses, which stigmators correct (W10);
-- **off-axis aberrations**, which grow toward the edge of the scanned field (W11);
-- **higher-order aberrations**, which take over once spherical or chromatic aberration is corrected (W10 and W13).
+- **Coulomb interactions** between the electrons in the beam, which grow with the current and are the subject of [](#w08-coulomb-interactions);
+- **astigmatism** and other parasitic aberrations of imperfect lenses, which stigmators correct ([W10](#astigmatism-stigmators));
+- **off-axis aberrations**, which grow toward the edge of the scanned field ([W11](#w11-off-axial-aberrations));
+- **higher-order aberrations**, which take over once spherical or chromatic aberration is corrected ([W10](#w10-aberration-correctors) and [W13](#w13-wave-aberrations)).

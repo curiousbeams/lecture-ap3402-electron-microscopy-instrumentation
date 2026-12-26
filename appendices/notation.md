@@ -1,5 +1,6 @@
 ---
 title: Notation
+label: appendix-notation
 numbering:
   enumerator: A.%s
 ---
@@ -27,7 +28,7 @@ This appendix lists the symbols used on this site, what they correspond to elsew
 | $k^2$ | Glaser strength, $\eta^2 B_0^2 a^2 / 4\hat\Phi_0$ | | set through `B0` in `RoundFieldLens.glaser` |
 | $k$ | Schiske strength, @eq_schiske | | `k` in `RoundFieldLens.schiske` |
 | $C_{s,o}$, $C_{s,i}$ | spherical aberration referred to the object or image side | $C_3$, $C_s$ | `C30` $= \lvert M \rvert\, C_{s,o}$, see @eq_c30_convention |
-| $C_{c,o}$, $C_{c,i}$ | chromatic aberration referred to the object or image side | $C_c$ | `C10_d1` $= -\kappa\,\lvert M \rvert\, C_{c,o}$ with `chromatic=1` (W12) |
+| $C_{c,o}$, $C_{c,i}$ | chromatic aberration referred to the object or image side | $C_c$ | `C10_d1` $= -\kappa\,\lvert M \rvert\, C_{c,o}$ with `chromatic=1` ([W12](#fitting-chromatic)) |
 | $\Delta E / E$ | relative energy deviation | $\Delta U / U$ | state column `delta`: a ray sees the potential $\varphi + \delta V$ |
 
 em-ray-tracer works in SI units throughout, in meters, volts, and tesla, with the ray state $(x, x', y, y', \delta)$.
@@ -35,7 +36,7 @@ em-ray-tracer works in SI units throughout, in meters, volts, and tesla, with th
 (notation-axial-aberrations)=
 ## Axial Aberrations
 
-From W12 on, we write the axial aberrations in the polar $C_{nm}$ notation used by em-ray-tracer and by wave-optics codes such as abTEM.
+From [W12](#notation-crosswalk) on, we write the axial aberrations in the polar $C_{nm}$ notation used by em-ray-tracer and by wave-optics codes such as abTEM.
 Here $n$ is the order of the ray deviation in the angle and $m$ is the number of times the aberration repeats around the axis.
 For an object-side slope $\boldsymbol{\alpha} = \alpha(\cos\phi, \sin\phi)$, the aberration function is
 
@@ -61,7 +62,7 @@ abTEM's `defocus` is $\Delta f = -C_{10}$, so a positive defocus is an underfocu
 (notation-off-axial-aberrations)=
 ## Off-Axial Aberrations
 
-In W11, the third-order deviation at the image of a round lens, for a ray with object-side slope $\omega = x' + iy'$ from the object point $w = x + iy$, is written as
+In [](#w11-off-axial-aberrations), the third-order deviation at the image of a round lens, for a ray with object-side slope $\omega = x' + iy'$ from the object point $w = x + iy$, is written as
 
 $$
 \Delta w = C_{30}|\omega|^2\omega + 2c_\mathrm{coma}|\omega|^2 w + \bar c_\mathrm{coma}\,\omega^2\bar w + c_\mathrm{ast}\,\bar\omega w^2 + c_\mathrm{curv}|w|^2\omega + c_\mathrm{dist}|w|^2 w .
@@ -84,7 +85,7 @@ With `rotation="larmor"`, the coefficients refer to the Larmor frame of the lens
 (notation-four-index)=
 ## The Four-Index Notation
 
-W12 writes every term of the aberration function as $\mathrm{Re}[c_{jklm}\,\omega^j\bar\omega^k w^l\bar w^m]$, the notation of the GPT code, which em-ray-tracer's `AberrationBasis.full` names `o{j}{k}w{l}{m}`.
+[W12](#four-index-notation) writes every term of the aberration function as $\mathrm{Re}[c_{jklm}\,\omega^j\bar\omega^k w^l\bar w^m]$, the notation of the GPT code, which em-ray-tracer's `AberrationBasis.full` names `o{j}{k}w{l}{m}`.
 The order is $j + k + l + m - 1$, the pattern repeats $|j - k|$ times around a cone of rays, and a round lens allows only terms with $(j - k) + (l - m) = 0$.
 For axial terms, $C_{nm} e^{im\phi_{nm}} = (n + 1)\, c_{jk00}$ with $n = j + k - 1$ and $m = |k - j|$, and @tbl_w12_crosswalk converts the others.
 Chromatic terms, the same terms times $\delta^c$, are named with the suffix `_d{c}` in em-ray-tracer.
@@ -92,7 +93,7 @@ Chromatic terms, the same terms times $\delta^c$, are named with the suffix `_d{
 (notation-wave-aberrations)=
 ## Wave Aberrations
 
-From W13 on, the aberration function of W12, a length, is the wavefront error $W$, and $\chi = 2\pi W/\lambda$ is the phase it puts on the wave.
+From [W13](#w13-wave-aberrations) on, the [aberration function](#aberration-function), a length, is the wavefront error $W$, and $\chi = 2\pi W/\lambda$ is the phase it puts on the wave.
 With the spatial frequency $k = \alpha/\lambda$, this is abTEM's
 
 $$
@@ -101,7 +102,7 @@ $$
 
 | Symbol | Meaning | Elsewhere |
 |---|---|---|
-| $W$ | wavefront error, a length | $\chi$ in W12 |
+| $W$ | wavefront error, a length | $\chi$ in [W12](#aberration-function) |
 | $\chi$ | phase of the wavefront error | $-\gamma$ in Jacob and Arjen's book |
 | $\sin\chi$ | contrast transfer function of a weak phase object | $-\sin\gamma$ in the book |
 | $\sigma_f$ | standard deviation of the focus, $\kappa C_c\,\sigma_E/E$ | abTEM's `focal_spread` is $\sqrt2\,\sigma_f$ |

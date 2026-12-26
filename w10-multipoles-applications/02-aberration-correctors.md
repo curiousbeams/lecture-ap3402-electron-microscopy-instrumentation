@@ -1,6 +1,7 @@
 ---
 title: Correcting Spherical Aberration
 short_title: Aberration Correctors
+label: w10-aberration-correctors
 numbering:
   enumerator: W10.%s
   equation:
@@ -9,10 +10,21 @@ numbering:
     start: 3
 ---
 
-In W05 we met [Scherzer's theorem](#scherzer-theorem), by which a lens that is rotationally symmetric, static, free of space charge, and forms a real image always has positive spherical and chromatic aberration.
-In W07 we saw the consequence, a probe limited by $C_s$ and $C_c$ rather than by the wavelength.
+By [Scherzer's theorem](#scherzer-theorem), a lens that is rotationally symmetric, static, free of space charge, and forms a real image always has positive spherical and chromatic aberration.
+In [W07](#optimum-angle) we saw the consequence, a probe limited by $C_s$ and $C_c$ rather than by the wavelength.
 A corrector gets around the theorem by giving up rotational symmetry, combining multipoles so that their aberrations cancel those of the round lenses.
-This page shows how the two kinds of spherical-aberration correctors in use today work, and checks one of them with em-ray-tracer.
+This page explains how the two kinds of spherical-aberration correctors in use today work, and checks one of them with em-ray-tracer.
+
+:::{admonition} Learning objectives
+:class: tip
+
+By the end of this page, you should be able to:
+
+1. Explain how a combination of multipoles produces a round third-order term that can cancel spherical aberration.
+2. Derive the round third-order aberration of a thick hexapole.
+3. Calculate the hexapole strength that cancels the spherical aberration of the objective in a Rose corrector.
+4. Assess the residual aberrations of a corrected column with em-ray-tracer.
+:::
 
 (round-from-multipoles)=
 ## Round Effects from Non-Round Elements
@@ -27,13 +39,12 @@ A single multipole cannot do this, because its field has $n$-fold symmetry, but 
 An octupole's field grows as $r^3$, like spherical aberration, but with four-fold symmetry, pushing rays outward along two directions and inward along the two at 45° to them.
 Scherzer proposed in 1947 to use quadrupoles to make the beam astigmatic, so that it passes one octupole as a line along $x$, and another as a line along $y$.
 Each octupole then acts on the rays in one direction only, where its push can be made to oppose the round lens, and a third octupole at a round crossover takes care of what is left.
-Making this work took fifty years, because every element has to be aligned and stable to a small fraction of its strength.
-At the end of the 1990s, a quadrupole–octupole corrector improved the resolution of a dedicated STEM for the first time [@Krivanek_1999].
+Every element has to be aligned and stable to a small fraction of its strength, and a quadrupole–octupole corrector first improved the resolution of a dedicated STEM at the end of the 1990s [@Krivanek_1999].
 
 (thick-hexapole)=
 ## The Thick Hexapole
 
-A hexapole is simpler, since to first order in its strength it only adds three-fold astigmatism, $A_2$, the triangle of W09, but to second order it also gives a round term.
+A hexapole is simpler, since to first order in its strength it only adds three-fold astigmatism, $A_2$, the triangle of [W09](#four-multipoles), but to second order it also gives a round term.
 
 Take a hexapole of length $L$ and integrated strength $K$, in which a ray obeys $w'' = -(K/L)\,\bar w^2$, as for em-ray-tracer's thin `Multipole(3, K)` spread over $L$.
 A ray that enters parallel to the axis at $w_0$ leaves, to first order, with the slope $-K\bar w_0^2$, which is $A_2$.
@@ -93,8 +104,8 @@ In a corrected microscope, it is the fifth-order aberrations, and the stability 
 (chromatic-correction)=
 ## Chromatic Aberration
 
-Neither corrector changes $C_c$, and correcting it needs elements whose focusing depends on the electron energy in the opposite way to a round lens, such as combinations of electrostatic and magnetic quadrupoles, whose energy dependences differ like those of the deflectors on the [previous page](./01-deflectors-stigmators.md), or electron mirrors.
+Neither corrector changes $C_c$, and correcting it needs elements whose focusing depends on the electron energy in the opposite way to a round lens, such as combinations of electrostatic and magnetic quadrupoles, whose energy dependences differ like those of the deflectors on the [previous page](#w10-deflectors-stigmators), or electron mirrors.
 Such correctors exist, but they are rarer and more complicated than spherical-aberration correctors.
-In W13 we see what limiting the energy spread instead does to the contrast transfer of a TEM.
+In [W13](#partial-coherence) we see what limiting the energy spread instead does to the contrast transfer of a TEM.
 
 > Combinations of multipoles can correct what round lenses cannot, and a pair of thick hexapoles, separated by a $-1$ transfer, leaves only a round, negative spherical aberration that cancels the objective's.

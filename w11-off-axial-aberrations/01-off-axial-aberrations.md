@@ -1,6 +1,7 @@
 ---
 title: Off-Axial Aberrations
 short_title: Off-Axial Aberrations
+label: w11-off-axial-aberrations
 numbering:
   enumerator: W11.%s
 ---
@@ -8,7 +9,18 @@ numbering:
 So far, every aberration we met was axial, blurring the image of a point on the axis in the same way for every point near it.
 A TEM images a whole field of view, an SEM scans its probe away from the axis, and a multi-beam SEM sends dozens of beams through its objective side by side.
 Points away from the axis are imaged with further aberrations, which grow with their distance from the axis.
-This page shows where these off-axial aberrations come from and what they look like, and the [next page](./02-fitting-field-aberrations.md) computes them for a real lens with em-ray-tracer.
+This page shows where these off-axial aberrations come from and what they look like, and the [next page](#w11-fitting-field-aberrations) computes them for a real lens with em-ray-tracer.
+
+:::{admonition} Learning objectives
+:class: tip
+
+By the end of this page, you should be able to:
+
+1. Derive the four off-axial third-order aberrations by expanding spherical aberration around an off-axis chief ray.
+2. Identify the five third-order aberrations of a round lens from their spot patterns.
+3. Explain how a magnetic lens produces anisotropic aberrations.
+4. Convert off-axial aberration coefficients between the notation of the course and that of the slides.
+:::
 
 (shifted-spherical)=
 ## Spherical Aberration Seen from Off the Axis
@@ -68,15 +80,15 @@ In a magnetic lens, the electrons spiral around the axis, and the image is rotat
 The coefficients of coma, astigmatism, and distortion then become complex, with real parts that are the isotropic aberrations above and imaginary parts that are anisotropic ones, turned by 90°.
 Anisotropic coma tilts the comet sideways, anisotropic astigmatism turns the line foci, and anisotropic distortion twists the image of a square grid into a spiral.
 This is why @eq_seidel_deviation writes the second coma term with the complex conjugate $\bar c_\mathrm{coma}$, because anisotropic coma enters it with the opposite sign.
-The two coma terms are tied together because all the terms derive from a single aberration function, which we meet in W12 and W13.
+The two coma terms are tied together because all the terms derive from a single aberration function, which we meet in [W12](#aberration-function) and [W13](#lens-phase).
 Spherical aberration and field curvature have no anisotropic part, and electrostatic lenses, which do not rotate the image, have only real coefficients.
 
 (notation-off-axial)=
 ## Notation
 
-The perturbation theory on the [next page](./02-fitting-field-aberrations.md) writes the same terms with the position $u_a$ of a ray in the aperture and its position $u_0$ in the object, as $C_1|u_a|^2u_a + C_2u_a^2\bar u_0 + C_3|u_a|^2u_0 + C_4|u_0|^2u_a + C_5u_0^2\bar u_a + C_6|u_0|^2u_0$.
+The perturbation theory on the [next page](#w11-fitting-field-aberrations) writes the same terms with the position $u_a$ of a ray in the aperture and its position $u_0$ in the object, as $C_1|u_a|^2u_a + C_2u_a^2\bar u_0 + C_3|u_a|^2u_0 + C_4|u_0|^2u_a + C_5u_0^2\bar u_a + C_6|u_0|^2u_0$.
 $C_1$ is spherical aberration, $C_2$ and $C_3$ are coma, tied by $C_3 = 2\bar C_2$, $C_4$ is field curvature, $C_5$ astigmatism, and $C_6$ distortion.
-The [notation appendix](#notation) lists these names next to those of the other conventions we use, and W12 adds the notation of the GPT code.
+The [notation appendix](#notation) lists these names next to those of the other conventions we use, and [W12](#four-index-notation) adds the notation of the GPT code.
 
 (aberration-spots-widget)=
 ## Try It
@@ -95,7 +107,7 @@ The widget draws the spots of a grid of object points for any mix of the five ab
 2. Set astigmatism to 0.5 and inspect the point at the edge of the field on the $x$ axis. Find the two defocus settings at which its spot becomes a line. Which way does each line point?
 3. Set field curvature to 0.5 and the defocus to $-0.25$. Which object points are now in focus?
 4. Compare positive and negative distortion, then switch to anisotropic distortion. What happens to the grid?
-5. Switch the notation and check that the sliders now carry the names of the [next page](./02-fitting-field-aberrations.md).
+5. Switch the notation and check that the sliders now carry the names of the [next page](#w11-fitting-field-aberrations).
 :::
 
 :::{tip} Notebook

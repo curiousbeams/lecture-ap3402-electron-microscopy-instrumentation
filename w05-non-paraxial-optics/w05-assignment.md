@@ -1,13 +1,15 @@
 ---
 title: W05 Assignment
+label: w05-assignment
 numbering:
   enumerator: W05.%s
 ---
 
 :::{attention}
-Work in pairs and complete all four exercises.
-Hand in one executed notebook (or a PDF of it) per pair on Brightspace, with your derivations as Markdown cells or scanned pages.
-Start from the [starter notebook](../notebooks/w05-assignment-starter.ipynb), which provides the paraxial tracing helper used on the W05 pages.
+Work in groups of two or three and complete all four exercises.
+Hand in one report per group on Brightspace, as a PDF, with your answers, derivations, and figures, and attach the notebook that makes the figures.
+For each coding exercise, explain in the report what your code computes, which numerical parameters you chose and how you checked them, and what limits the accuracy of your result.
+Start from the [starter notebook](../notebooks/w05-assignment-starter.ipynb), which provides the paraxial tracing helper used on the [W05 pages](#w05-non-paraxial-ray-equations).
 :::
 
 ## Derivations
@@ -15,7 +17,7 @@ Start from the [starter notebook](../notebooks/w05-assignment-starter.ipynb), wh
 ::::{exercise} From the exact to the paraxial ray equation
 :label: ex_w05_exact_equations
 
-1. Use the Cartesian expansion @eq_cartesian_expansion at order 1 to write $E_x$, $E_z$, $B_x$, $B_y$ and $B_z$ near the axis of a round lens, and show that keeping only the terms linear in $x$, $y$, $x'$ and $y'$ in @eq_exact_ray gives the lab-frame paraxial equations of W04.
+1. Use the Cartesian expansion @eq_cartesian_expansion at order 1 to write $E_x$, $E_z$, $B_x$, $B_y$ and $B_z$ near the axis of a round lens, and show that keeping only the terms linear in $x$, $y$, $x'$ and $y'$ in @eq_exact_ray gives the lab-frame [paraxial equations](#w04-paraxial-ray-equation).
 2. For a purely magnetic lens at expansion order 1, expand $w$ to second order in the slopes and write down all third-order terms of the $x$ equation. These terms produce the order-1 points of @fig_w05_cubic.
 3. Argue from symmetry that a round lens has no second-order aberrations. (Hint: what happens to @eq_exact_ray when you replace $(x, y)$ by $(-x, -y)$?)
 4. @eq_exact_ray uses $z$ as the independent variable. Which electron trajectories can it not describe? Name an electron-optical element in which such trajectories occur.

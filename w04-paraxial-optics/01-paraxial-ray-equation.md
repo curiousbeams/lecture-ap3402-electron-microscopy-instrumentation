@@ -1,12 +1,25 @@
 ---
 title: The Paraxial Ray Equation
 short_title: Paraxial Ray Equation
+label: w04-paraxial-ray-equation
 numbering:
   enumerator: W04.%s
 ---
 
-In W03 we saw that the field near the axis of a round lens follows from its axial potential $\varphi(z)$ or axial field $B(z)$, and this page turns that into an equation of motion.
-We keep only terms linear in the distance from the axis $r$ and in the slope $r' = dr/dz$, the paraxial approximation, and drop the higher orders, which are the aberrations of W05.
+In [W03](#analytical-expansion) we saw that the field near the axis of a round lens follows from its axial potential $\varphi(z)$ or axial field $B(z)$, and this page turns that into an equation of motion.
+We keep only terms linear in the distance from the axis $r$ and in the slope $r' = dr/dz$, the paraxial approximation, and drop the higher orders, which are the aberrations of [W05](#w05-non-paraxial-ray-equations).
+
+:::{admonition} Learning objectives
+:class: tip
+
+By the end of this page, you should be able to:
+
+1. Derive the paraxial ray equation of a round electrostatic or magnetic lens.
+2. Show with the Picht equation that every round electrostatic lens between two field-free regions converges.
+3. Determine the image plane and the magnification of a lens from its two fundamental rays.
+4. Derive the Helmholtz–Lagrange relation from the paraxial ray equation.
+5. Distinguish the real and the asymptotic cardinal elements of a lens.
+:::
 
 (paraxial-electrostatic)=
 ## Electrostatic Focusing
@@ -37,7 +50,7 @@ r'' + \frac{\varphi'}{2\varphi}\, r' + \frac{\varphi''}{4\varphi}\, r = 0.
 (paraxial-always-positive)=
 ### Electrostatic Lenses Always Converge
 
-In W03 we claimed that an einzel lens converges whether its middle electrode is more positive or more negative than the outer ones, and we can now prove it.
+In [W03](#electrostatic-lenses) we claimed that an einzel lens converges whether its middle electrode is more positive or more negative than the outer ones, and we can now prove it.
 Substitute $r = R\, \varphi^{-1/4}$ in @eq_paraxial_electrostatic.
 After a few lines of algebra, the terms in $R'$ cancel and we are left with the Picht equation,
 
@@ -151,7 +164,7 @@ M\, M_\alpha = \sqrt{\frac{\hat\varphi(z_o)}{\hat\varphi(z_i)}}.
 :::
 
 This is the Helmholtz–Lagrange relation, which at constant energy gives $M M_\alpha = 1$, so an image that is demagnified 100 times is formed by rays whose angles are 100 times larger.
-It underlies the conservation of brightness of W02 and the probe-forming optics of W07.
+It underlies the conservation of [brightness](#brightness) and the [probe-forming optics](#w07-probe-size) of later weeks.
 
 :::{figure} #fig-w04-wronskian
 :label: fig_w04_wronskian

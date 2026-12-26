@@ -1,14 +1,25 @@
 ---
 title: Coulomb Interactions in a Beam
 short_title: Coulomb Interactions
+label: w08-coulomb-interactions
 numbering:
   enumerator: W08.%s
 ---
 
 Unlike photons, which pass through each other, the electrons in a beam repel one another.
-So far we have traced each electron as if it were alone in the column, and last week we found that the current in a probe of a given size is limited by the brightness of the source.
-This week we look at what happens when we push more current through a column anyway.
-This page sorts the forces between the electrons into two effects, works out how they scale, and simulates them, and the [next page](./02-coulomb-in-the-probe.md) adds them to the probe size of W07.
+So far we have traced each electron as if it were alone in the column, and in [W07](#id-curves) we found that the current in a probe of a given size is limited by the brightness of the source.
+This page sorts the forces between the electrons into two effects, works out how they scale, and simulates them, and the [next page](#w08-coulomb-in-the-probe) adds them to the [probe size](#w07-probe-size).
+
+:::{admonition} Learning objectives
+:class: tip
+
+By the end of this page, you should be able to:
+
+1. Distinguish space charge from stochastic Coulomb interactions by their effect on the beam.
+2. Explain how the trajectory displacement scales with the current, the beam energy, and the size of the beam in the Holtsmark and pencil-beam regimes.
+3. Estimate the trajectory displacement of a field-free beam segment with the analytic formulas.
+4. Compare the analytic estimates with a Monte Carlo simulation of the same segment.
+:::
 
 (electron-spacing)=
 ## Electron Spacing in a Beam
@@ -22,7 +33,7 @@ In a beam of current $I$, $I/e$ electrons pass every second, so at speed $v$ the
 | 200 keV | 4.25 m | 42.5 mm | 0.43 mm |
 
 At the currents used for high-resolution imaging, there is rarely more than one electron in the column at a time, and a 10 pA beam in a 200 kV TEM has one electron every 4 m.
-At nanoamperes, and at low beam energies, the electrons are close enough to push each other around.
+At nanoamperes, and at low beam energies, the electrons are close enough to deflect each other.
 They are closest where the beam is narrowest, in the crossovers and near the source.
 
 (two-effects)=
@@ -109,9 +120,9 @@ which follows the smaller one.
 ## Simulating the Interactions
 
 The estimates above rest on several approximations: weak collisions, uniform beams, and slices that add up independently.
-The direct way to check them is to let the electrons push each other in a simulation.
+They can be checked with a simulation that computes the forces between all the electrons.
 em-ray-tracer cannot do this, because it traces each electron through the fields on its own, stepping along $z$, while interactions need all the electrons at the same moment.
-The course module [`coulomb_mc`](../appendices/coulomb-mc-source.md) is a short Monte Carlo simulation of one field-free segment.
+The course module [`coulomb_mc`](#appendix-coulomb-mc) is a short Monte Carlo simulation of one field-free segment.
 - Electrons enter at random times, at the rate $I/e$. Each one is aimed at a random point of the crossover, with a slope that fills the cone of half-angle $\alpha$ uniformly.
 - All electrons inside the segment push each other by Coulomb's law, and we step all of them forward in time together.
 - When they have left, each electron is traced back along its final direction to the crossover plane, and compared with where it was aimed.
@@ -122,7 +133,7 @@ The number of electrons in the segment at any moment is $IL/(ev)$, a few thousan
 On the left, the displacement of each electron grows linearly with its slope, on top of a random scatter.
 The linear part is the space-charge lens, which moves the crossover by 1.6 µm along the axis and which refocusing removes, and the scatter is the trajectory displacement.
 On the right, its distribution after refocusing has a narrow core and a long tail, with an FW50 of 18 nm but an RMS diameter of 132 nm, set by the few electrons that passed very close to a neighbor.
-As with the aberrated probes of W07, the FW50 is the measure that describes where most of the current goes.
+As with the aberrated probes of [W07](#fw50), the FW50 is the measure that describes where most of the current goes.
 
 :::{figure} #fig-w08-mc-run
 :label: fig_w08_mc_run

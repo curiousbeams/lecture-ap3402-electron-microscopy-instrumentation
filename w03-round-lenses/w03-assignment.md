@@ -1,12 +1,14 @@
 ---
 title: W03 Assignment
+label: w03-assignment
 numbering:
   enumerator: W03.%s
 ---
 
 :::{attention}
-Work in pairs and complete all four exercises.
-Hand in one executed notebook (or a PDF of it) per pair on Brightspace, with your derivations as Markdown cells or scanned pages.
+Work in groups of two or three and complete all four exercises.
+Hand in one report per group on Brightspace, as a PDF, with your answers, derivations, and figures, and attach the notebook that makes the figures.
+For each coding exercise, explain in the report what your code computes, which numerical parameters you chose and how you checked them, and what limits the accuracy of your result.
 Start from the [starter notebook](../notebooks/w03-assignment-starter.ipynb), which sets up the imports and the lens of Exercise [](#ex_w03_breakdown).
 :::
 
@@ -37,7 +39,7 @@ The plates have a uniform transverse field $E$ between them and none outside.
 ::::{exercise} Where does the expansion break down?
 :label: ex_w03_breakdown
 
-The starter notebook builds the einzel lens of [](#fem-fields) with `lens_solvers.RingBEM`.
+The starter notebook builds the [einzel lens](#fem-fields) of the lecture notes with `lens_solvers.RingBEM`.
 
 1. Plot the directly computed potential $\Phi(r, z)$ and the expansion truncated after $r^2$, $r^4$, and $r^6$, along $z$, at $r$ = 0.25, 0.5, 0.75, and 0.9 of the bore radius.
 2. At what radius does each truncation reach an error of 1% of the middle-electrode voltage?

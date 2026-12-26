@@ -1,6 +1,7 @@
 ---
 title: Coulomb Interactions and the Probe
 short_title: Interactions and the Probe
+label: w08-coulomb-in-the-probe
 numbering:
   enumerator: W08.%s
   equation:
@@ -9,8 +10,18 @@ numbering:
     start: 3
 ---
 
-On the [previous page](./01-coulomb-interactions.md) we found how much a stream of electrons blurs itself in one segment of a column.
-Here we add that blur to the probe-size model of W07, see when it matters, and collect the rules that designers follow to keep it small.
+On the [previous page](#w08-coulomb-interactions) we found how much a stream of electrons blurs itself in one segment of a column.
+Here we add that blur to the [probe-size model](#barth-kruit), find the current at which it matters, and list the rules that designers follow to keep it small.
+
+:::{admonition} Learning objectives
+:class: tip
+
+By the end of this page, you should be able to:
+
+1. Calculate the size of a probe including the trajectory displacement in the column.
+2. Determine the current above which Coulomb interactions limit the probe of a low-voltage SEM.
+3. Explain the design rules that reduce Coulomb interactions in columns that carry a high current.
+:::
 
 (probe-ee)=
 ## Adding the Interactions to the Probe Size
@@ -32,7 +43,7 @@ Any crossover further down the column adds to it.
 (low-voltage-sem)=
 ## A Low-Voltage SEM
 
-Let's take the 1 keV SEM of W07: a Schottky source with $B_r = 10^8$ A m$^{-2}$ sr$^{-1}$ V$^{-1}$, a virtual source of $d_v$ = 30 nm, and $\Delta U$ = 0.5 eV, and an objective with $C_s = C_c$ = 5 mm.
+Let's take the 1 keV SEM of [W07](#id-curves): a Schottky source with $B_r = 10^8$ A m$^{-2}$ sr$^{-1}$ V$^{-1}$, a virtual source of $d_v$ = 30 nm, and $\Delta U$ = 0.5 eV, and an objective with $C_s = C_c$ = 5 mm.
 We model the column as two field-free segments.
 
 - **From the source to the objective**, 250 mm at the column potential $V_c$. Its crossover is the source itself, at the entrance ($S_c = 0$), and its displacement is magnified onto the probe with the source, by $M = d_I/d_v$.
@@ -84,4 +95,4 @@ Each beam carries only a small current, so its own interactions are small, and s
 The total current, and so the imaging speed, grows with the number of beams.
 Where the beams share a crossover, though, electrons from different beams meet, and the interactions there have to be checked.
 
-> Coulomb interactions grow with the current, the length of the column, and the inverse of the beam energy. Columns that need current keep the beam fast, short, and wide, or split it into many beams.
+> Coulomb interactions grow with the current, the length of the column, and the inverse of the beam energy, so columns that need current use a high beam energy, a short column, and a wide beam, or split the current over many beams.

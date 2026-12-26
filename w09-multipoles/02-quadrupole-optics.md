@@ -1,6 +1,7 @@
 ---
 title: The Quadrupole Lens
 short_title: Quadrupole Optics
+label: w09-quadrupole-optics
 numbering:
   enumerator: W09.%s
   equation:
@@ -9,8 +10,19 @@ numbering:
     start: 4
 ---
 
-On the [previous page](./01-multipole-fields.md) we saw that a quadrupole has a field that grows linearly with the distance from the axis, like a lens, but focuses in one plane while it defocuses in the other.
+On the [previous page](#w09-multipole-fields) we saw that a quadrupole has a field that grows linearly with the distance from the axis, like a lens, but focuses in one plane while it defocuses in the other.
 Here we work out its first-order optics, check it with em-ray-tracer, and see how two quadrupoles together can focus in both planes.
+
+:::{admonition} Learning objectives
+:class: tip
+
+By the end of this page, you should be able to:
+
+1. Derive the transfer matrices of a quadrupole in the sharp-cut-off model.
+2. Calculate the focal lengths of a quadrupole in its focusing and defocusing planes.
+3. Compare the sharp-cut-off model with a quadrupole traced in em-ray-tracer.
+4. Explain why a quadrupole doublet focuses in both planes.
+:::
 
 (quadrupole-ray-equations)=
 ## The Ray Equations
@@ -32,8 +44,8 @@ The strength parameter $\beta$ depends on the kind of quadrupole:
 :::
 
 with $\phi_2$ the quadrupole strength at the bore wall in volts, $\Phi_2$ its magnetic counterpart in ampere-turns, $a$ the bore radius, and $\eta = \sqrt{e/2m}$.
-Unlike a round lens, whose power grows with the square of its field (W03), a quadrupole's power grows linearly with its field.
-At high beam energies, where round lenses run out of strength, quadrupoles therefore focus much more strongly for the same field, which is why particle accelerators use them.
+Unlike a round lens, whose power grows with the square of its field ([W03](#magnetic-focusing)), a quadrupole's power grows linearly with its field.
+At high beam energies, where round lenses become weak, quadrupoles therefore focus much more strongly for the same field, which is why particle accelerators use them.
 
 (scoff-model)=
 ## The Sharp-Cut-Off Model
@@ -49,7 +61,7 @@ M_x = \begin{pmatrix}\cos\beta L & \dfrac{\sin\beta L}{\beta}\\[4pt] -\beta\sin\
 M_y = \begin{pmatrix}\cosh\beta L & \dfrac{\sinh\beta L}{\beta}\\[4pt] \beta\sinh\beta L & \cosh\beta L\end{pmatrix}.
 :::
 
-As in W04, the focal length is $-1/C$, from the lower-left element:
+As in [W04](#transfer-matrix), the focal length is $-1/C$, from the lower-left element:
 
 :::{math}
 :label: eq_quad_focal_lengths

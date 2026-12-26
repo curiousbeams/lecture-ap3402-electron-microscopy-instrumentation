@@ -1,13 +1,23 @@
 ---
 title: Axial Fields & the Laplace Expansion
 short_title: Laplace Expansion
+label: w03-laplace-expansion
 numbering:
   enumerator: W03.%s
 ---
 
-A round lens has a field value at every point of the space between its electrodes or pole pieces, but near the optic axis all of them follow from a single function of $z$, the potential (or field) on the axis itself.
-This page shows why, and how far from the axis we can trust it.
-Everything we do in the coming weeks, from paraxial focusing to spherical aberration, starts from this expansion.
+A round lens has a field value at every point of the space between its electrodes or pole pieces, but near the optic axis all of them follow from a single function of $z$, the potential (or field) on the axis.
+This page derives this expansion and tests how far from the axis it holds, and the following weeks use it for [paraxial focusing](#w04-paraxial-ray-equation) and [spherical aberration](#w05-spherical-aberration).
+
+:::{admonition} Learning objectives
+:class: tip
+
+By the end of this page, you should be able to:
+
+1. Derive the near-axis expansion of the potential of a round lens from Laplace's equation.
+2. Calculate the radial and axial fields near the axis of an electrostatic or magnetic lens from its axial potential or field.
+3. Assess how far from the axis a truncated expansion agrees with a numerically computed potential.
+:::
 
 (laplace-cylindrical)=
 ## Laplace's Equation with Rotational Symmetry
@@ -82,6 +92,7 @@ E_z(r, z) = -\varphi'(z) + \frac{r^2}{4}\, \varphi'''(z) - \cdots
 
 Close to the axis the radial field grows linearly with $r$, which is what a lens needs, and we will see in [](#round-lenses) that it is the $r^2$ term of @eq_near_axis_expansion that focuses, while the $r^4$ term is the origin of spherical aberration.
 
+(magnetic-expansion)=
 ### Magnetic Lenses
 
 The same argument holds for magnetic lenses, since in their current-free bore $\nabla \times \mathbf{B} = 0$ and $\nabla \cdot \mathbf{B} = 0$, so $\mathbf{B} = -\mu_0 \nabla \psi$ with a magnetic scalar potential $\psi$ that again satisfies Laplace's equation.
@@ -99,7 +110,7 @@ The radial field $B_r$ appears wherever the axial field changes, at the entrance
 ## How Far from the Axis Can We Trust It?
 
 Let's check @eq_near_axis_expansion numerically on a real electrode geometry, an einzel lens of three plates with a round bore, with the middle plate at a different voltage from the two grounded outer plates.
-We compute its potential with the ring-charge solver in `lens_solvers.py`, which we will build ourselves in W06.
+We compute its potential with the ring-charge solver in `lens_solvers.py`, which we will build ourselves in [](#boundary-elements).
 For now we only need two things from it: the potential $\Phi(r, z)$ at any point, and the exact derivatives $\varphi^{(n)}(z)$ on the axis.
 
 ```{code} python
@@ -156,7 +167,7 @@ It shows the equipotentials, the axial potential and its second derivative, and 
 
 :::{tip} Things to try
 1. Move the dashed line from near the axis to near the bore with the distance slider. Where along $z$ does the expansion fail first, and how quickly does each extra term stop helping?
-2. Switch between the decelerating and accelerating einzel lens. The axial potential and its second derivative both change sign, yet both lenses focus, as we will show in W04. For a beam of a few kilovolts, which of the two would you expect to be stronger, and why?
+2. Switch between the decelerating and accelerating einzel lens. The axial potential and its second derivative both change sign, yet both lenses focus, as we will show in [](#paraxial-always-positive). For a beam of a few kilovolts, which of the two would you expect to be stronger, and why?
 3. Start from the immersion lens, where the beam leaves at a different potential than it enters. Find where $\varphi''(z)$ changes sign, and compare the field at the entrance and at the exit.
 4. Set all three plates to the same voltage. The potential between the plates is then nearly uniform, and the field is concentrated where the beam enters and leaves the stack. Where would such an arrangement focus the beam?
 :::

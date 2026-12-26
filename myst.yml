@@ -45,25 +45,28 @@ project:
     - tests/**
     - notebooks/__pycache__/**
   authors:
-    - id: george
-      name: Georgios Varnavides
-      email: g.varnavides@tudelft.nl
-      orcid: 0000-0001-8338-3323
+    - id: ali
+      name: Ali Mohammadi-Gheidari
+      email: a.m.gheidari@tudelft.nl
+      orcid: 0000-0002-8121-7038
+      corresponding: true
       affiliations:
         - id: imphys
           department: Imaging Physics, Applied Sciences
           institution: Delft University of Technology
           address: Gebouw 22, Lorentzweg 1, 2628 CJ, Delft, NL
           ror: 02e2c7k09
-    - id: ali
-      name: Ali Mohammadi-Gheidari
-      email: a.m.gheidari@tudelft.nl
-      orcid: 0000-0002-8121-7038
-      affiliations: [imphys]
     - id: jacob
       name: Jacob Hoogenboom
       email: j.p.hoogenboom@tudelft.nl
       orcid: 0000-0003-4539-8772
+      corresponding: true
+      affiliations: [imphys]
+    - id: george
+      name: Georgios Varnavides
+      email: g.varnavides@tudelft.nl
+      orcid: 0000-0001-8338-3323
+      corresponding: true
       affiliations: [imphys]
   abbreviations:
     TEM: transmission electron microscopy

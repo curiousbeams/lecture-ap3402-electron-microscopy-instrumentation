@@ -1,6 +1,7 @@
 ---
 title: Spherical and Chromatic Aberration
 short_title: Spherical Aberration
+label: w05-spherical-aberration
 numbering:
   enumerator: W05.%s
   equation:
@@ -9,10 +10,20 @@ numbering:
     start: 2
 ---
 
-On the previous page we saw that a round lens images a point to a disk whose radius grows as the cube of the angle, and tracing rays tells us how big that disk is for one lens at one setting.
-It would be more useful to have the coefficient as a formula, computed from the paraxial rays we already know, so that we can see which parts of the field contribute and how the coefficient scales.
-This page derives that formula, checks it against traced rays, and does the same for the chromatic aberration caused by the energy spread of the beam.
-Both coefficients feed directly into the probe size in W07.
+On the previous page we saw that a round lens images a point to a disk whose radius grows as the cube of the angle, and tracing rays gives the size of that disk for one lens at one setting.
+A formula for the coefficient, computed from the paraxial rays, shows which parts of the field contribute and how the coefficient scales.
+This page derives that formula, checks it against traced rays, and does the same for the chromatic aberration caused by the energy spread of the beam, and [W07](#probe-contributions) uses both coefficients to calculate the size of a probe.
+
+:::{admonition} Learning objectives
+:class: tip
+
+By the end of this page, you should be able to:
+
+1. Derive the aberration integral for the spherical aberration of a round lens by perturbation of the paraxial ray.
+2. Calculate the spherical and chromatic aberration coefficients of a round lens from its axial field and its axial ray.
+3. Convert aberration coefficients between the object side and the image side of a lens.
+4. Explain which assumption of Scherzer's theorem each kind of aberration corrector breaks.
+:::
 
 (aberration-perturbation)=
 ## Aberrations as a Perturbation
@@ -85,6 +96,7 @@ The integrands are not unique, since integrating by parts moves contributions fr
 In the form of @eq_cs_magnetic, the term $h'^4/2$ does not involve the field, so the drift spaces contribute too, and the integral must include them.
 The field terms weigh $h^4$ and $h^2 h'^2$, so they are largest where the axial ray is far from the axis, and the aberration of a lens is dominated by the region where the beam is widest.
 
+(object-image-side)=
 ### Object and Image Side
 
 A demagnifying lens, such as a probe-forming lens, takes small angles at the object and makes large angles at the image.
@@ -114,13 +126,13 @@ The orange bar marks the narrowest cross-section of the beam.
 :::
 
 When we form a probe, we move the specimen to this narrowest plane by adjusting the defocus.
-We return to this choice in W07, and for waves in W13.
+We return to this choice in [W07](#probe-contributions), and for waves in [W13](#diffraction-meets-aberration).
 
 (cs-check)=
 ## Integral Against Ray Tracing
 
 em-ray-tracer can measure the coefficient directly with `fit_aberrations`, which fits the positions of non-paraxial rays at a plane to a polynomial in their launch slopes.
-Its coefficient `C30` is the term in $\alpha^3$, in the $C_{nm}$ notation we will use from W12 on (see the [notation appendix](#notation)).
+Its coefficient `C30` is the term in $\alpha^3$, in the $C_{nm}$ notation we will use from [W12](#notation-crosswalk) on (see the [notation appendix](#notation)).
 Before the fit, it removes the image rotation and inversion, so an uncorrected round lens has a positive `C30`.
 It refers the coefficient to the object-side slope and measures the deviation at the image, so
 
@@ -153,7 +165,7 @@ The same holds for the chromatic aberration coefficient below.
 > **Scherzer's theorem.** A lens that is rotationally symmetric, static, free of space charge, and forms a real image always has positive spherical and chromatic aberration.
 
 Every way of correcting these aberrations breaks one of the assumptions.
-The correctors in modern microscopes give up rotational symmetry, combining multipole lenses, which we meet in W09 and W10.
+The correctors in modern microscopes give up rotational symmetry, combining multipole lenses, which we meet in [W09](#w09-multipole-fields) and [W10](#w10-aberration-correctors).
 Time-dependent fields, and charged foils or space charge in the beam, break the second and third assumptions.
 Electron mirrors get around the theorem differently, because the electrons turn around, which our derivation, written for electrons moving forward along $z$, does not allow.
 
@@ -190,7 +202,7 @@ Referred to the image-side angle, $C_{c,i} = M^2 C_{c,o}$.
 > Chromatic aberration grows linearly with the angle and with the relative energy spread, and spherical aberration with the cube of the angle, so at small angles chromatic aberration dominates, which is why it limits low-voltage microscopes, where $\Delta E/E$ is large.
 
 Here the notebook traces one ray through the same lens at two beam voltages, $V(1 \pm \delta)$, and compares the separation at the image with @eq_cc_magnetic and @eq_cc_electrostatic, which agree with it to within $5 \times 10^{-5}$.
-In W12 we fit chromatic aberration directly, from rays with an energy spread.
+In [W12](#fitting-chromatic) we fit chromatic aberration directly, from rays with an energy spread.
 For the Glaser lens near $k^2 = 2$, $C_{c,i} \approx 0.66a$, comparable to $C_{s,i}$, as for real objective lenses.
 
 ## Fitting with em-ray-tracer
@@ -209,7 +221,7 @@ C30 = float(coefficients["C30"])        # = |M| Cs,o
 Cs_image = abs(M) ** 3 * C30            # or coefficients.rescaled(slope_scale=1 / abs(M))["C30"]
 ```
 
-The integrals in @eq_cs_magnetic and @eq_cs_electrostatic need only the paraxial axial ray $h$, which we get from `ODESolver.paraxial` as in W04, and the axial field derivatives from `lens.axial_derivative(n, z)`.
+The integrals in @eq_cs_magnetic and @eq_cs_electrostatic need only the paraxial axial ray $h$, which we get from `ODESolver.paraxial` as in [W04](#fundamental-rays), and the axial field derivatives from `lens.axial_derivative(n, z)`.
 
 :::{tip} Notebook
 The figures on this page are made in [](../notebooks/w05-spherical-aberration.ipynb).

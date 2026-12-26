@@ -1,5 +1,6 @@
 ---
 title: Imaging Basics
+label: appendix-background
 numbering:
   enumerator: B.%s
 ---
@@ -26,7 +27,7 @@ $$
 
 The lateral magnification is the ratio of image height to object height, and the angular magnification is the ratio of the angles of a ray at the image and at the object.
 For a thin lens with the same medium on both sides, they are each other's inverse, so an image that is demagnified ten times is formed by rays whose angles are ten times larger.
-In W04 we will see that this is a special case of the Helmholtz–Lagrange relation ([%s](#eq_helmholtz_lagrange)), which also holds for thick lenses and for lenses that change the electron energy.
+This is a special case of the Helmholtz–Lagrange relation ([%s](#eq_helmholtz_lagrange)), which also holds for thick lenses and for lenses that change the electron energy.
 
 :::{note} Notation
 The book writes $u$ and $v$ for the object and image distances and takes the magnification $M_T = v/u$ as positive.
@@ -36,7 +37,7 @@ The course, like the CPO reader, writes $v$ and $b$, and its magnification $M = 
 Read more in the book: [Lensmaker's formula, thin lens approximation](https://interactivetextbooks.tudelft.nl/basic-principles-of-biological-electron-microscopy/content/2_essential-background.html#lensmakers-formula-thin-lens-approximation).
 
 (background-aberrations)=
-## Aberrations at a Glance
+## Lens Aberrations
 
 A perfect lens deflects each ray in proportion to its distance from the axis, so that all rays from a point meet again in one image point.
 Real electron lenses deflect rays far from the axis too strongly, which is **spherical aberration**, and deflect slower electrons more strongly than faster ones, which is **chromatic aberration**.
@@ -50,8 +51,8 @@ where $C_s$ and $C_c$ are the spherical and chromatic aberration coefficients of
 The angles in electron microscopes are small, about 10 mrad, so we can always set $\sin\alpha \approx \alpha$.
 
 The book also gives how the coefficients change when the lens works at a finite magnification $M_T$ instead of with a parallel beam, $C_s(M_T) = (1 + M_T)^4 C_s(\infty)$ and $C_c(M_T) = (1 + M_T)^2 C_c(\infty)$.
-This is a different statement from the relation $C_{s,i} = M^4 C_{s,o}$ of W05, which compares the coefficients referred to the two sides of the same lens at the same setting.
-In W05 we derive both coefficients from the field of the lens.
+This is a different statement from the relation $C_{s,i} = M^4 C_{s,o}$ of [W05](#object-image-side), which compares the coefficients referred to the two sides of the same lens at the same setting.
+We derive both coefficients from the field of the lens in [](#w05-spherical-aberration).
 
 Read more in the book: [Aberrations](https://interactivetextbooks.tudelft.nl/basic-principles-of-biological-electron-microscopy/content/2_essential-background.html#aberrations).
 
@@ -72,7 +73,7 @@ Which of the two applies in practice depends on how small a dip between two peak
 For visible light, $d$ is a few hundred nanometers.
 
 Electrons have a de Broglie wavelength of a few picometers at the voltages used in microscopes ([%s](#eq_wavelength)), so diffraction alone would allow a resolution far below an atomic spacing.
-In practice, electron microscopes are limited by lens aberrations long before they reach the diffraction limit, which is why correcting them took so much effort (W01).
+In practice, electron microscopes are limited by lens aberrations long before they reach the diffraction limit, which is why correcting them took so much effort ([W01](#history)).
 
 Read more in the book: [Diffraction and diffraction limit](https://interactivetextbooks.tudelft.nl/basic-principles-of-biological-electron-microscopy/content/2_essential-background.html#diffraction-and-diffraction-limit), [The diffraction limit](https://interactivetextbooks.tudelft.nl/basic-principles-of-biological-electron-microscopy/content/3_basics-of-electron-microscopy.html#the-diffraction-limit), and [Quantum mechanics and the wave character of electrons](https://interactivetextbooks.tudelft.nl/basic-principles-of-biological-electron-microscopy/content/3_basics-of-electron-microscopy.html#quantum-mechanics-and-the-wave-character-of-electrons).
 
@@ -91,7 +92,7 @@ $$
 $$
 
 The magnetic part is perpendicular to the velocity, so it changes the direction of an electron but never its speed.
-Both kinds of fields are used in electron microscopes: electric fields to extract and accelerate the electrons, and electric or magnetic fields to focus and deflect them (W03).
+Both kinds of fields are used in electron microscopes: electric fields to extract and accelerate the electrons, and electric or magnetic fields to focus and deflect them ([W03](#w03-round-lenses)).
 
 Read more in the book: [Electricity and magnetism](https://interactivetextbooks.tudelft.nl/basic-principles-of-biological-electron-microscopy/content/2_essential-background.html#electricity-and-magnetism).
 
@@ -120,9 +121,9 @@ They also separate the column into sections that can be pumped to different vacu
 A few practical points recur throughout the course.
 
 - **Dwell time and pixel size.** The beam sweeps continuously, and the time over which the detector integrates the signal for one pixel is the dwell time. The pixel size is not the resolution, and by the Nyquist criterion the pixel should be at most half the smallest feature to be resolved, and pixels much smaller than half the probe add measurement time but no information.
-- **Current and probe size.** More current shortens the dwell time, but it makes the probe larger, both through the source contribution (W02, W07) and through Coulomb interactions between the electrons, which spread the beam sideways and increase its energy spread (W08).
+- **Current and probe size.** More current shortens the dwell time, but it makes the probe larger, both through the source contribution ([W02](#brightness), [W07](#probe-contributions)) and through Coulomb interactions between the electrons, which spread the beam sideways and increase its energy spread ([W08](#w08-coulomb-interactions)).
 - **Depth of field.** The small angles of an electron probe give a large depth of field, which is why SEM images of rough objects look sharp from front to back.
-- **Astigmatism.** A lens whose field is not perfectly round focuses more strongly in one direction than in the perpendicular one. Through focus, the probe is first a line in one direction and then in the other. Stigmators, quadrupole fields that add an astigmatism of their own, correct it (W10).
+- **Astigmatism.** A lens whose field is not perfectly round focuses more strongly in one direction than in the perpendicular one. Through focus, the probe is first a line in one direction and then in the other. Stigmators, quadrupole fields that add an astigmatism of their own, correct it ([W10](#astigmatism-stigmators)).
 
 Read more in the book: [Scanning electron microscopy](https://interactivetextbooks.tudelft.nl/basic-principles-of-biological-electron-microscopy/content/4_scanning-electron-microscopy.html).
 
@@ -157,7 +158,7 @@ The TEM column has three parts.
 
 Rays that leave the specimen in the same direction meet in one point of the **back focal plane** of the objective, whatever their position in the specimen.
 This plane therefore holds the diffraction pattern, the Fourier transform of the wave leaving the specimen, while the image plane holds the image.
-The intermediate lens selects which of the two is projected onto the detector (imaging or diffraction mode), as you can try in the widget of W04.
+The intermediate lens selects which of the two is projected onto the detector (imaging or diffraction mode), as you can try in the [electron-column widget](#column-widget).
 An objective aperture in the back focal plane removes electrons scattered beyond $\theta_\text{max}$ and so limits the resolution to about $\lambda/\theta_\text{max}$, while increasing the contrast.
 
 Modern detectors record electrons directly in a silicon sensor.
@@ -180,7 +181,7 @@ Its magnitude is the amplitude spectrum, its argument the phase spectrum, and it
 Sharp features need high spatial frequencies, and smooth ones only low frequencies.
 In two dimensions, the frequency becomes a vector $\mathbf{k}$, whose length is the inverse of the period of a stripe pattern and whose direction is perpendicular to the stripes.
 
-Four properties carry most of the weight in this course:
+Four properties are used throughout this course:
 
 - **Shift.** Shifting a signal changes only the phases of its transform, not its amplitudes.
 - **Scaling.** A narrow feature has a wide transform, and vice versa.
@@ -224,7 +225,7 @@ Three consequences matter for us:
 - **Astigmatism.** If the defocus depends on direction, the Thon rings become ellipses. Stigmators correct it.
 
 :::{note} Notation
-From W13 on, we write the aberrations in the $C_{nm}$ notation of the [notation appendix](#notation-axial-aberrations), with defocus $C_{10} = -\Delta f$ and $C_{30} = C_s$.
+From [W13](#w13-wave-aberrations) on, we write the aberrations in the $C_{nm}$ notation of the [notation appendix](#notation-axial-aberrations), with defocus $C_{10} = -\Delta f$ and $C_{30} = C_s$.
 The phase of the aberration function is then $\chi(k) = \pi\lambda C_{10} k^2 + \tfrac{\pi}{2} C_{30} \lambda^3 k^4 + \dots$, which is $-\gamma(k)$ in the book's notation.
 :::
 

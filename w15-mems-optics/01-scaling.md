@@ -1,6 +1,7 @@
 ---
 title: Scaling Electron Optics Down
 short_title: Scaling
+label: w15-scaling
 numbering:
   enumerator: W15.%s
 ---
@@ -8,8 +9,17 @@ numbering:
 The lenses in this course so far have electrodes and pole pieces millimeters to centimeters in size, machined on a lathe.
 Microfabrication offers another route, in which silicon wafers are patterned by lithography, etched through, and stacked with spacers between them, so that a lens becomes a stack of chips with holes a few hundred micrometers across {cite:p}`10.48550/arXiv.2606.09423`.
 Whole columns built this way, **microcolumns**, have been proposed for lithography and inspection, often in arrays {cite:p}`10.1116/1.588666`, and the same technology could bring a monochromator to an ordinary SEM {cite:p}`10.48550/arXiv.2606.09423`.
-This week asks what changes when electron optics is made this small.
-This page looks at which properties shrink with the lens and which do not, and the [next page](./02-tolerances.md) at how precisely a small lens has to be built.
+This page looks at which properties shrink with the lens and which do not, and the [next page](#w15-tolerances) at how precisely a small lens has to be built.
+
+:::{admonition} Learning objectives
+:class: tip
+
+By the end of this page, you should be able to:
+
+1. Show that scaling an electrostatic lens at fixed voltages scales its focal length and aberrations by the same factor.
+2. Determine the bore radius that gives the smallest probe of a microcolumn when breakdown limits the field between the electrodes.
+3. Explain why magnetic lenses cannot be miniaturized in the same way as electrostatic lenses.
+:::
 
 (scale-invariance)=
 ## Scaling an Electrostatic Lens
@@ -25,12 +35,12 @@ r_s(z) = s\, r(z/s)
 :::
 
 is a ray of the new one, the old ray scaled by $s$ in both directions.
-The same holds for the exact ray equation of W05, and with it for the aberrations of every order.
+The same holds for the [exact ray equation](#exact-ray-equations), and with it for the aberrations of every order.
 So the focal length, the working distance, and the coefficients $C_s$ and $C_c$ are all proportional to $s$, angles and magnifications do not change, and the fields, $E = -\nabla\varphi$, grow as $1/s$.
 Because the ray equations contain the potential only through such ratios, multiplying every voltage, the beam's included, by the same factor also leaves the rays unchanged, up to relativistic corrections, so the optics of an electrostatic lens depends only on the ratios of its voltages.
 
 Let's check this numerically with the three-electrode einzel lens of @fig_w15_lens, which has the proportions of MEMS wafers, with a bore of radius $R$ = 200 µm and electrodes and spacers 300 µm thick, as in the monochromator of {cite:t}`10.48550/arXiv.2606.09423`.
-We solve it with the boundary-element solver of W06 and trace it with em-ray-tracer.
+We solve it with the [boundary-element solver](#boundary-elements) and trace it with em-ray-tracer.
 In its accelerating mode, with the middle electrode 1.94 kV above the outer ones, it focuses a 1 kV parallel beam 800 µm beyond its exit face.
 
 :::{figure} #fig-w15-lens
@@ -49,14 +59,14 @@ Solving and tracing the same lens at three sizes, with the same voltages, gives:
 | 20 µm | 161 µm | 80 µm | 2.22 mm | 170 µm | 65 kV/mm |
 
 In units of $R$, the three lenses agree to six digits: $f = 8.04R$, $C_s = 111R$, and $C_c = 8.5R$.
-In the decelerating mode, the middle electrode at 670 V below the beam gives the same working distance with $C_s = 275R$ and $C_c = 25R$, the difference between the modes that we found in W06.
+In the decelerating mode, the middle electrode at 670 V below the beam gives the same working distance with $C_s = 275R$ and $C_c = 25R$, the difference between the modes that we found in [W06](#einzel-modes).
 
 > Shrinking an electrostatic lens at fixed voltages shrinks all of its aberrations with it, and raises its fields in the same proportion.
 
 (breakdown-limit)=
 ## The Breakdown Limit
 
-The last column of the table limits how small a lens can be at a given voltage, because the field between electrodes in vacuum must stay below about $10^7$ V/m, our rule of thumb from W06, and {cite:t}`10.48550/arXiv.2606.09423` design for $8 \times 10^6$ V/m.
+The last column of the table limits how small a lens can be at a given voltage, because the field between electrodes in vacuum must stay below about $10^7$ V/m, our rule of thumb from [W06](#einzel-modes), and {cite:t}`10.48550/arXiv.2606.09423` design for $8 \times 10^6$ V/m.
 The 2 mm lens is far from this limit, the 200 µm lens close to it, and the 20 µm lens far beyond it.
 For a lens with gap $g$ and a voltage difference $V_m$ across it, the largest voltage is $V_m = E_\mathrm{max}\, g$.
 Since $V_m$ is tied to the beam voltage $V$ by the ratio the lens needs, a lens smaller than
@@ -69,16 +79,16 @@ R_c = \frac{V_m}{1.5\,E_\mathrm{max}}
 (for our gap $g = 1.5R$) can only be used with a beam voltage proportional to its size.
 For the accelerating lens at 1 kV, $V_m$ = 1.94 kV and $R_c$ = 130 µm.
 
-To see what this does to the probe of a microcolumn, let's put the scaled lens into the probe model of W07, with 10 pA from a Schottky source ($B_r = 10^8$ A m$^{-2}$ sr$^{-1}$ V$^{-1}$, $\Delta U$ = 0.5 eV FW50), $C_s$ and $C_c$ from the table scaled to each bore, and the best half-angle at each size, as in @fig_w15_microcolumn.
+To see what this does to the probe of a microcolumn, let's put the scaled lens into the [probe model](#barth-kruit), with 10 pA from a Schottky source ($B_r = 10^8$ A m$^{-2}$ sr$^{-1}$ V$^{-1}$, $\Delta U$ = 0.5 eV FW50), $C_s$ and $C_c$ from the table scaled to each bore, and the best half-angle at each size, as in @fig_w15_microcolumn.
 
 :::{figure} #fig-w15-microcolumn
 :label: fig_w15_microcolumn
 Left: the smallest probe of a microcolumn whose objective is the lens of @fig_w15_lens scaled to bore radius $R$, for 10 pA from a Schottky source at 1 kV (dashed) and with the field between the electrodes kept below $10^7$ V/m (solid).
-Right: the four contributions of W07 at the best half-angle, with the field limit.
+Right: the four [contributions](#probe-contributions) at the best half-angle, with the field limit.
 Left of the dotted line, the beam voltage falls in proportion to $R$.
 :::
 
-At 1 kV and above $R_c$, the probe is a balance of diffraction and chromatic aberration, as for any low-voltage column in W07.
+At 1 kV and above $R_c$, the probe is a balance of diffraction and chromatic aberration, as for any low-voltage column in [W07](#id-curves).
 The chromatic contribution is proportional to $C_c\alpha$ and diffraction to $1/\alpha$, so the best probe goes as $\sqrt{C_c} \propto \sqrt{R}$, and a lens ten times smaller gives a probe about three times smaller, 15.7 nm at $R$ = 2 mm and 5.0 nm at 200 µm.
 Below $R_c$ the voltage must fall with $R$, so $\Delta U/V$ grows as $1/R$, which cancels the gain in $C_c$, and diffraction grows as the wavelength does, as $1/\sqrt{V}$.
 The probe grows again, to 6.4 nm at $R$ = 20 µm, where the beam voltage is only 154 V.

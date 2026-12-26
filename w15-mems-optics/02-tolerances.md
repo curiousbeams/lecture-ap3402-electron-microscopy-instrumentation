@@ -1,6 +1,7 @@
 ---
 title: Tolerances of MEMS Components
 short_title: Tolerances
+label: w15-tolerances
 numbering:
   enumerator: W15.%s
   equation:
@@ -9,16 +10,26 @@ numbering:
     start: 3
 ---
 
-The [previous page](./01-scaling.md) found that a small electrostatic lens has small aberrations, but it also has small parts, and its optics depends on how precisely they are made and placed relative to their size.
+The [previous page](#w15-scaling) found that a small electrostatic lens has small aberrations, but it also has small parts, and its optics depends on how precisely they are made and placed relative to their size.
 In MEMS fabrication, the shape of each electrode is defined by lithography, much more precisely than the micrometer scale of the lens, and its thickness is that of the wafer, which comes in a few standard values, such as 300 µm and 525 µm.
 Assembly is less precise, because the wafers are made separately and stacked, so each electrode is only as well aligned to the next as the stacking allows.
 {cite:t}`10.48550/arXiv.2606.09423` made it a design requirement that their monochromator could be assembled by passive alignment, with mating features rather than adjustment {cite:p}`10.1109/JMEMS.2003.820289`, accurate to 10 µm.
 This page asks how large such errors may be for the lens of the previous page, and borrows their method for adding up tolerances.
 
+:::{admonition} Learning objectives
+:class: tip
+
+By the end of this page, you should be able to:
+
+1. Calculate the image shift and the axial coma caused by a sideways shift of one electrode in a lens stack.
+2. Calculate the worst-case and the random tolerances of a design from its sensitivities.
+3. Assess how the mechanical and voltage tolerances of an electrostatic lens scale with its size.
+:::
+
 (moving-one-electrode)=
 ## Moving One Electrode
 
-In W12, em-ray-tracer shifted or tilted a whole lens, but in a stack each electrode can be off on its own, which moves only part of the field.
+In [W12](#parasitic-aberrations), em-ray-tracer shifted or tilted a whole lens, but in a stack each electrode can be off on its own, which moves only part of the field.
 For a small sideways shift $\Delta x$ of one electrode, the change of the potential is, to first order, a dipole field, so near the axis
 
 :::{math}
@@ -27,7 +38,7 @@ For a small sideways shift $\Delta x$ of one electrode, the change of the potent
 :::
 
 where $a_1(z)$ is the dipole strength per unit shift.
-We compute it with an extension of the boundary-element solver of W06.
+We compute it with an extension of the [boundary-element solver](#boundary-elements).
 The moved electrode carries its own surface charge along, and a second set of charges, varying around the axis as $\cos\theta$, restores the voltages of all electrodes.
 Moving every electrode at once shifts the whole lens, $\varphi(x - \Delta x, y, z)$, and then
 
@@ -38,7 +49,7 @@ a_1(z) = \tfrac12\,\varphi''(z),
 
 a check that the solver passes exactly.
 It also reproduces the exact first-order field of a sphere moved inside another to a few parts in $10^4$.
-em-ray-tracer takes the round and dipole parts together as a `MultipoleFieldLens`, and fits its aberrations as in W12.
+em-ray-tracer takes the round and dipole parts together as a `MultipoleFieldLens`, and fits its aberrations as in [W12](#least-squares-fit).
 
 @fig_w15_shifts shows the dipole strengths for the lens of @fig_w15_lens, with each of its three electrodes moved by 1 µm.
 The entrance and exit electrodes act near their own bores, and the middle one, which carries the voltage, acts over its whole width.
@@ -49,7 +60,7 @@ Dipole strength $a_1(z)$ on the axis of the lens of @fig_w15_lens, at 1 kV, when
 The shaded bands are the electrodes.
 :::
 
-To see what each shift does, we image a distant source into the focal plane, with the cone at the best half-angle of the previous page, 6.8 mrad, and fit the axial basis of W12.
+To see what each shift does, we image a distant source into the focal plane, with the cone at the best half-angle of the previous page, 6.8 mrad, and fit the axial basis of [W12](#parasitic-aberrations).
 Per micrometer of shift, the image moves and axial coma appears:
 
 | moved | image moves (µm per µm) | $C_{21}$ (µm per µm) | coma blur $\lvert C_{21}\rvert\alpha^2$ (nm per µm) |
@@ -63,7 +74,7 @@ Per micrometer of shift, the image moves and axial coma appears:
 The three electrodes add up to em-ray-tracer's own shift of the whole lens to 0.05%.
 The response is linear, and moving the middle electrode by 3 µm gives three times the coma.
 All three electrodes give coma of the same sign, so moving the whole lens is the worst case for coma, while the image displacements partly cancel.
-The image displacement can be corrected with a deflector, and the coma by tilting the beam onto the coma-free axis of W14, if the column has the deflectors to do it.
+The image displacement can be corrected with a deflector, and the coma by tilting the beam onto the [coma-free axis](#coma-free-alignment), if the column has the deflectors to do it.
 
 These numbers are ratios of lengths, so by [](#eq_scaled_ray) they are the same at every size, and moving an electrode of the 200 µm lens by 1 µm does what moving one of the 2 mm lens by 10 µm does, so small lenses need proportionally better alignment.
 
@@ -124,5 +135,5 @@ Their design also respects the other constraints of MEMS fabrication: electrode 
 > In a MEMS design, assembly limits the precision, and a design that corrects the errors it can and is insensitive to the rest relaxes micrometer tolerances to tens of micrometers.
 
 :::{tip} Notebook
-The figures and numbers on this page are made in [](../notebooks/w15-mems-optics.ipynb), and the dipole field of a moved electrode by `RingBEM.shift_dipole` in the [course solvers](../appendices/lens-solvers-source.md).
+The figures and numbers on this page are made in [](../notebooks/w15-mems-optics.ipynb), and the dipole field of a moved electrode by `RingBEM.shift_dipole` in the [course solvers](#appendix-lens-solvers).
 :::

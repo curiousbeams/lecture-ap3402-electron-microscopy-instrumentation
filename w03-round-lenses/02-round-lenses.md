@@ -1,6 +1,7 @@
 ---
 title: Electrostatic & Magnetic Round Lenses
 short_title: Round Lenses
+label: w03-round-lenses
 numbering:
   enumerator: W03.%s
   equation:
@@ -8,6 +9,20 @@ numbering:
   figure:
     start: 3
 ---
+
+The [previous page](#w03-laplace-expansion) gave the field near the axis of a round lens.
+This page shows how electrostatic and magnetic lenses use that field to focus a beam, and compares the two kinds.
+
+:::{admonition} Learning objectives
+:class: tip
+
+By the end of this page, you should be able to:
+
+1. Explain why round electrodes focus a beam while deflector plates cannot.
+2. Explain how a magnetic lens focuses through the rotation of the electrons in its field.
+3. Calculate the focal length and the image rotation of a magnetic lens with Busch's thin-lens formula.
+4. Compare electrostatic and magnetic lenses in terms of their strength, aberrations, and miniaturization.
+:::
 
 (round-lenses)=
 ## What a Lens Has to Do
@@ -28,8 +43,8 @@ All rays entering parallel to the axis then cross it at the same distance $f$ be
 :::
 
 where $M$ is the lateral magnification.
-For an electron, the only tool we have is the Lorentz force, $\mathbf{F} = -e\left(\mathbf{E} + \mathbf{v}\times\mathbf{B}\right)$.
-The question for this week is how to shape $\mathbf{E}$ or $\mathbf{B}$ so that the force is directed toward the axis and grows linearly with $r$, for rays at every azimuth.
+An electron is deflected only by the Lorentz force, $\mathbf{F} = -e\left(\mathbf{E} + \mathbf{v}\times\mathbf{B}\right)$.
+A lens therefore needs an $\mathbf{E}$ or $\mathbf{B}$ for which the force is directed toward the axis and grows linearly with $r$, for rays at every azimuth.
 
 (electrostatic-lenses)=
 ## Electrostatic Lenses
@@ -50,13 +65,14 @@ Adding more plates around the axis does not help much either, because we need a 
 ### Round Electrodes Focus Automatically
 
 In [](#analytical-expansion) we found that near the axis of any round electrode arrangement, the radial field is $E_r = \tfrac{r}{2}\varphi''(z)$.
-It is automatically linear in $r$ and the same at every azimuth, which is exactly the property we asked for.
+It is linear in $r$ and the same at every azimuth, as a lens requires.
 
 However, $E_r$ is only non-zero where $\varphi''(z) \neq 0$, so the axial potential must change along the axis.
 By Gauss's law, a field that converges radially somewhere must be accompanied by a change of $E_z$.
 
 > A round electrostatic lens always accelerates or decelerates the beam on its way through, and conversely every acceleration or deceleration acts as a lens.
 
+(classic-geometries)=
 ### Three Classic Geometries
 
 **Single-aperture lens.**
@@ -73,12 +89,12 @@ Every extraction electrode of an electron gun is such a lens.
 
 **Immersion lens.**
 Two coaxial tubes or apertures at different potentials, so that the beam leaves with a different energy than it entered with.
-The two-tube lens is one of the few geometries with an exact solution, and we will use it in W06 to test our field solvers.
+The two-tube lens is one of the few geometries with an exact solution, and we will use it in [W06](#w06-field-solvers) to test our field solvers.
 
 **Einzel (unipotential) lens.**
 Three electrodes, with the two outer ones at the same potential and the middle one at a different potential, as in @fig_w03_einzel, so the beam leaves with the energy it entered with.
 The middle electrode can be more negative (decelerating mode) or more positive (accelerating mode) than the outer ones, and in both cases the lens converges.
-We will prove in W04, after deriving the paraxial ray equation, that an electrostatic lens between two field-free regions is always a positive lens.
+We will prove in [W04](#paraxial-always-positive), after deriving the paraxial ray equation, that an electrostatic lens between two field-free regions is always a positive lens.
 
 A convenient analytical model of the einzel lens is Schiske's potential,
 
@@ -91,7 +107,7 @@ with $\Phi_0$ the potential outside the lens, $a$ the half-width of the field, a
 
 ### How Good Are Electrostatic Lenses?
 
-Lenses are judged by their aberrations, chiefly the spherical aberration coefficient $C_s$ and the chromatic aberration coefficient $C_c$, which we will define properly in W05.
+Lenses are judged by their aberrations, chiefly the spherical aberration coefficient $C_s$ and the chromatic aberration coefficient $C_c$, which we will define properly in [](#w05-spherical-aberration).
 For an einzel lens with a focal length of a few times the electrode spacing $d$, the reader tabulates the following for three electrode shapes adjusted to the same $f/d = 2.5$:
 
 | electrode shape | $\varphi_2/\varphi_1$ | $C_s/d$ | $C_c/d$ |
@@ -132,6 +148,7 @@ B(z) = \frac{B_0}{1 + z^2/a^2},
 with $B_0$ the peak field and $a$ the half-width at half maximum.
 Iron saturates at about 2 T, which limits $B_0$.
 
+(magnetic-focusing)=
 ### How a Magnetic Lens Focuses
 
 An electron that enters the lens parallel to the axis at height $r_0$ first crosses the fringe field, where $B_r = -\tfrac{r}{2}B'(z)$ by @eq_near_axis_magnetic.
@@ -139,7 +156,7 @@ The force $-e\,\mathbf{v}\times\mathbf{B}$ from $v_z$ and $B_r$ is azimuthal, so
 Once it rotates, the force from its azimuthal velocity and $B_z$ points toward the axis.
 The radial force is therefore second order in the field, which is why a magnetic lens focuses whatever the sign of $B$.
 
-We derive the paraxial ray equation properly in W04, and in a frame rotating with the electron it reads
+We derive the paraxial ray equation properly in [W04](#paraxial-magnetic), and in a frame rotating with the electron it reads
 
 :::{math}
 :label: eq_paraxial_magnetic_preview
@@ -188,7 +205,7 @@ The traced rotation sits slightly below $\pi k$ because em-ray-tracer cuts the f
 :::
 
 For weak lenses ($k^2 \lesssim 0.1$) all three agree, but for stronger lenses Busch's formula underestimates the focal length, because the ray height changes inside the field and the thin-lens assumption fails.
-Beyond $k^2 \approx 1$, the focal length grows again, which W04 explains by distinguishing the focal length seen from outside the lens from the one inside it.
+Beyond $k^2 \approx 1$, the focal length grows again, which [W04](#cardinal-elements) explains by distinguishing the focal length seen from outside the lens from the one inside it.
 
 ### Why Microscopes Use Magnetic Lenses
 
@@ -197,7 +214,7 @@ Beyond $k^2 \approx 1$, the focal length grows again, which W04 explains by dist
 - **No high voltage near the beam.** The excitation is a current outside the vacuum, and the beam energy does not change.
 
 Magnetic lenses do not scale down well, because shrinking a lens by a factor $s$ at a fixed peak field needs $NI \propto s$, so the current density in the coil grows as $1/s$ and the coil overheats.
-Electrostatic lenses scale the other way, which is why they return in miniaturized and multi-beam columns (W15).
+Electrostatic lenses scale the other way, which is why they return in miniaturized and multi-beam columns ([W15](#w15-scaling)).
 
 (lens-widget)=
 ## Interactive Paraxial Rays

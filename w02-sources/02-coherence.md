@@ -1,5 +1,6 @@
 ---
 title: Coherence
+label: w02-coherence
 numbering:
   enumerator: W02.%s
   equation:
@@ -8,14 +9,24 @@ numbering:
     start: 2
 ---
 
-Electrons are waves, and a TEM forms its images by interference between the unscattered wave and the waves scattered by the specimen.
-Interference is only visible if the waves have a fixed phase relation, which we call coherence.
-This page asks how coherent an electron beam is and what sets it, which turns out to be the brightness of the source again.
+A TEM forms its images by interference between the unscattered wave and the waves scattered by the specimen, and interference is only visible if the waves have a fixed phase relation, which we call coherence.
+This page relates the coherence of an electron beam to the size of its source and to its brightness.
+
+:::{admonition} Learning objectives
+:class: tip
+
+By the end of this page, you should be able to:
+
+1. Calculate the visibility of double-slit fringes from the angular spread of the illumination.
+2. Determine the transverse coherence length and the reduced brightness of a beam from a measured double-slit pattern.
+3. Calculate the coherent current of a source from its reduced brightness.
+4. Explain how an electron biprism produces interference fringes.
+:::
 
 (double-slit)=
 ## Young's Experiment with Electrons
 
-The cleanest way to see the wave nature of electrons is a double slit.
+A double slit shows the wave nature of electrons directly.
 Jönsson first did the experiment in 1961, with micrometer-sized slits in a dedicated apparatus {cite:p}`10.1007/BF01342460`.
 In 2008, Frabboni, Gazzadi, and Pozzi repeated it in a TEM at 200 kV, with two slits 83 nm wide and 420 nm apart, milled with a focused ion beam in a gold film {cite:p}`10.1063/1.2962987`.
 
@@ -85,7 +96,7 @@ I_c = B\, \pi\ell_c^2\, \pi\sigma^2 = \frac{B\lambda^2}{4} = \frac{h^2}{8me}\, B
 where we used $B = B_r \hat\Phi$ and $\lambda^2 = h^2/(2me\hat\Phi)$, so the accelerating voltage drops out.
 With $h^2/8me = 3.8 \times 10^{-19}$ V m$^2$, a Schottky source with $B_r = 10^8$ A m$^{-2}$ sr$^{-1}$ V$^{-1}$ can deliver about 40 pA of coherent current, and a cold field emitter ten times more.
 The prefactor depends on how exactly we define the coherent area, but in every definition the coherent current is fixed by the reduced brightness.
-The same bound limits the current in a diffraction-limited probe, which we will meet in W07.
+The same bound limits the current in a diffraction-limited probe, which we will meet in [](#current-i-lambda).
 
 (temporal-coherence)=
 ### Temporal Coherence
@@ -113,7 +124,7 @@ Seen from below, the two halves of the beam come from two virtual sources, a dis
 They act like the two slits of Young's experiment and produce fringes in the overlap region, with a spacing $\lambda (a + b) / 2a\alpha$ at a detector a distance $b$ below the wire.
 Raising the wire voltage widens the overlap region and narrows the fringes, so the number of fringes grows as $\alpha^2$.
 Tonomura and coworkers used a biprism to show that the fringes build up one electron at a time {cite:p}`10.1119/1.16104`.
-Today, the biprism is the central element of off-axis electron holography, which measures the phase of the electron wave directly.
+Off-axis electron holography uses a biprism in the same way to measure the phase of the electron wave.
 
 (interference-widget)=
 ## Try It

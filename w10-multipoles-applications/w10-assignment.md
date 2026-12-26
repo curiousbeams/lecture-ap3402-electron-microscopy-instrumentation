@@ -1,12 +1,14 @@
 ---
 title: W10 Assignment
+label: w10-assignment
 numbering:
   enumerator: W10.%s
 ---
 
 :::{attention}
-Work in pairs and complete all four exercises.
-Hand in one executed notebook (or a PDF of it) per pair on Brightspace, with your derivations as Markdown cells or scanned pages.
+Work in groups of two or three and complete all four exercises.
+Hand in one report per group on Brightspace, as a PDF, with your answers, derivations, and figures, and attach the notebook that makes the figures.
+For each coding exercise, explain in the report what your code computes, which numerical parameters you chose and how you checked them, and what limits the accuracy of your result.
 Start from the [starter notebook](../notebooks/w10-assignment-starter.ipynb).
 It provides the objective with an out-of-round defect of @fig_w10_stigmator, a hexapole field, the thin-lens corrector column of @fig_w10_hexapole, and an aberration fit at the probe.
 :::
@@ -25,7 +27,7 @@ It provides the objective with an out-of-round defect of @fig_w10_stigmator, a h
 ::::{exercise} Scherzer's theorem and the thick hexapole
 :label: ex_w10_hexapole_theory
 
-1. For each of the correctors and ideas on the [corrector page](./02-aberration-correctors.md) and in W05 (quadrupole–octupole, hexapole, electron mirror, time-dependent fields, a charged foil on the axis), name the assumption of Scherzer's theorem that it breaks.
+1. For each of the correctors and ideas on the [corrector page](#w10-aberration-correctors) and in [W05](#scherzer-theorem) (quadrupole–octupole, hexapole, electron mirror, time-dependent fields, a charged foil on the axis), name the assumption of Scherzer's theorem that it breaks.
 2. Derive @eq_thick_hexapole by solving $w'' = -(K/L)\bar w^2$ for a ray that enters parallel to the axis, to second order in $K$.
 3. Show that the three-fold terms of two identical hexapoles cancel, and their round terms add, when the first is imaged onto the second with magnification $-1$. Leave out the terms in which the displacement of the ray inside the first hexapole acts in the second.
 4. A 200 kV STEM objective has $C_s$ = 1.2 mm and focal length 2 mm. Assuming the corrector's transfer optics make $h$ equal to the focal length, what integrated strength $K^*$ do 40 mm hexapoles need? What is the three-fold astigmatism of one of them at that strength, which the other has to cancel?
@@ -39,7 +41,7 @@ It provides the objective with an out-of-round defect of @fig_w10_stigmator, a h
 1. Reproduce @fig_w10_stigmator with the starter notebook.
 2. Replace the stigmator by two thin quadrupoles at the same height, with orientations fixed at 0° and 45° and only their powers learnable, as in a real eight-pole stigmator. Stigmate for defects turned by 0°, 30°, 60°, and 90°, and plot the two powers against the defect's orientation. Explain the curves.
 3. Put the stigmator at $-30a$, $-20a$, and $-5a$, and compare the power it needs. Relate the powers to the heights of the rays at the stigmator.
-4. After stigmation, the image moves. Use the thin-lens result for a quadrupole doublet from W09 to estimate the shift, and compare with the change in the fitted $C_{10}$.
+4. After stigmation, the image moves. Use the thin-lens result for a [quadrupole doublet](#quadrupole-doublet) to estimate the shift, and compare with the change in the fitted $C_{10}$.
 ::::
 
 ::::{exercise} A hexapole corrector

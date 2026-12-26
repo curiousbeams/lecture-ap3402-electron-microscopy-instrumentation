@@ -1,14 +1,25 @@
 ---
 title: Ronchigrams and Caustics
 short_title: Ronchigrams
+label: w14-ronchigrams
 numbering:
   enumerator: W14.%s
 ---
 
-In W13 we computed what a known aberration function does to a probe and to an image.
-At the microscope the question is the reverse, because the aberrations are unknown and we have to measure them before a corrector or a stigmator can remove them.
-The most direct view of the aberration function is the **Ronchigram**, the pattern that a focused probe makes in the diffraction plane after a thin specimen, and it is also where the two pictures of this course, rays and waves, meet.
-This page explains what a Ronchigram shows, and the [next page](./02-measuring-correcting.md) uses it, with the diffractograms of W13, to measure and correct aberrations.
+In [W13](#w13-wave-aberrations) we computed what a known aberration function does to a probe and to an image.
+At the microscope the aberrations are unknown, and they have to be measured before a corrector or a stigmator can remove them.
+The most direct view of the aberration function is the **Ronchigram**, the pattern that a focused probe makes in the diffraction plane after a thin specimen, which can be described with rays as well as with waves.
+This page explains what a Ronchigram shows, and the [next page](#w14-measuring-correcting) uses it, with the [diffractograms](#thon-rings), to measure and correct aberrations.
+
+:::{admonition} Learning objectives
+:class: tip
+
+By the end of this page, you should be able to:
+
+1. Explain the Ronchigram as a shadow image magnified by the inverse of the Hessian of the wavefront error.
+2. Calculate the radii of the rings of infinite magnification for defocus and spherical aberration.
+3. Identify the aberrations of a probe from the shape of the caustics in its Ronchigram.
+:::
 
 (shadow-image)=
 ## A Shadow of the Specimen
@@ -63,7 +74,7 @@ The orange lines are the caustics, $\det\mathsf{H} = 0$.
 :::
 
 The flat region in the center of an underfocused Ronchigram, where the magnification is large and nearly uniform, is the part of the aperture over which $W$ hardly changes.
-Operators use its size to choose the probe-forming aperture, because by W13 the best probe lets $W$ vary by about a quarter of a wavelength across it.
+Operators use its size to choose the probe-forming aperture, because the [best probe](#diffraction-meets-aberration) lets $W$ vary by about a quarter of a wavelength across it.
 
 (ronchigram-signatures)=
 ## Signatures of the Other Aberrations
@@ -71,7 +82,7 @@ Operators use its size to choose the probe-forming aperture, because by W13 the 
 Each aberration distorts the shadow with the symmetry of its index $m$, as @fig_w14_signatures shows at an underfocus of 100 nm.
 Two-fold astigmatism makes the magnification depend on direction, so the radial caustic becomes an ellipse.
 Axial coma, which grows linearly across the aperture in $\mathsf{H}$, shifts the pattern to one side, and three-fold astigmatism turns the caustic into a rounded triangle.
-These shapes let an operator recognize an aberration at a glance, and correct it with the stigmators and the corrector.
+An operator recognizes each aberration from these shapes and corrects it with the stigmators and the corrector.
 
 :::{figure} #fig-w14-signatures
 :label: fig_w14_signatures

@@ -1,14 +1,16 @@
 ---
 title: W12 Assignment
+label: w12-assignment
 numbering:
   enumerator: W12.%s
 ---
 
 :::{attention}
-Work in pairs and complete all four exercises.
-Hand in one executed notebook (or a PDF of it) per pair on Brightspace, with your derivations as Markdown cells or scanned pages.
+Work in groups of two or three and complete all four exercises.
+Hand in one report per group on Brightspace, as a PDF, with your answers, derivations, and figures, and attach the notebook that makes the figures.
+For each coding exercise, explain in the report what your code computes, which numerical parameters you chose and how you checked them, and what limits the accuracy of your result.
 Start from the [starter notebook](../notebooks/w12-assignment-starter.ipynb).
-It provides the Glaser and Schiske lenses of W11, three bundles of object points, rays with an energy spread, and a fit that reports each coefficient with its uncertainty.
+It provides the Glaser and Schiske lenses of [W11](#w11-fitting-field-aberrations), three bundles of object points, rays with an energy spread, and a fit that reports each coefficient with its uncertainty.
 :::
 
 ## Derivations
@@ -27,8 +29,8 @@ It provides the Glaser and Schiske lenses of W11, three bundles of object points
 ::::{exercise} Fitting with the right rays
 :label: ex_w12_bundle
 
-1. Fit `AberrationBasis.full(3)` to the Glaser lens with W11's bundle (`rings`) and read the error. Which terms can the bundle not separate? Show why, from the positions of its object points.
-2. Fit the `sunflower` bundle about its mean and about the axis. List the terms that appear only about the mean, and estimate the size of the spurious axial coma from W11's coma coefficient and the distance of the centroid from the axis. Compare with the fit.
+1. Fit `AberrationBasis.full(3)` to the Glaser lens with the bundle of [W11](#fitting-field-aberrations) (`rings`) and read the error. Which terms can the bundle not separate? Show why, from the positions of its object points.
+2. Fit the `sunflower` bundle about its mean and about the axis. List the terms that appear only about the mean, and estimate the size of the spurious axial coma from the coma coefficient of [W11](#fitting-field-aberrations) and the distance of the centroid from the axis. Compare with the fit.
 3. Reproduce @fig_w12_leakage and add a seventh-order basis. Up to which aperture does the third-order fit give $C_{30}$ to 0.1 %? And the fifth-order fit?
 4. Fit the `grid` bundle about the axis. Which terms that a round lens forbids look significant, and what do they have in common? Explain with the symmetry of the grid.
 ::::
@@ -38,7 +40,7 @@ It provides the Glaser and Schiske lenses of W11, three bundles of object points
 
 1. Reproduce both panels of @fig_w12_parasitic. Derive $|C_{21}| = 3|c_\mathrm{coma}|\,s$, $|C_{12}| = |c_\mathrm{ast}|\,s^2$, and the defocus $c_\mathrm{curv}s^2$ of a shifted lens from @eq_seidel_deviation.
 2. A tilt $t$ about a pivot at a distance $p$ from the object is the tilt about the lens center plus a shift $t(z_c - p)$. Find the pivot that makes the axial coma smallest, and compare it with the aperture position of @ex_w11_stop_shift. Explain why they agree.
-3. A slightly elliptical bore acts like a weak quadrupole inside the lens. Put a `Quadrupole` of power 0.5 m$^{-1}$ at the lens center, and fit. Which terms appear, and how large are they on the image side? Correct them with a stigmator 20 mm above the lens, as in W10.
+3. A slightly elliptical bore acts like a weak quadrupole inside the lens. Put a `Quadrupole` of power 0.5 m$^{-1}$ at the lens center, and fit. Which terms appear, and how large are they on the image side? Correct them with a stigmator 20 mm above the lens, as in [W10](#stigmating-with-ert).
 ::::
 
 ::::{exercise} Chromatic aberration by fitting

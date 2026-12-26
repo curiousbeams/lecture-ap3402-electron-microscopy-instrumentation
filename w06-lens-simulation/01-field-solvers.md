@@ -1,13 +1,25 @@
 ---
 title: Computing Lens Fields
 short_title: Field Solvers
+label: w06-field-solvers
 numbering:
   enumerator: W06.%s
 ---
 
 Up to now our lenses have been either analytic models, such as the Glaser and Schiske fields, or fields computed by the solvers in `lens_solvers.py`, which we used without looking inside.
-Real lenses are designed the other way around, in a loop in which we propose a geometry of electrodes or pole pieces, compute its field, trace rays through it, and change the geometry until the lens does what we want.
-On this page we build the field solvers and test how accurate they are, and on the [next page](./02-lens-properties.md) we turn computed fields into focal lengths and aberration coefficients.
+Real lenses are designed the other way around, in a loop in which we propose a geometry of electrodes or pole pieces, compute its field, trace rays through it, and change the geometry until the lens meets its specifications.
+On this page we build the field solvers and test their accuracy, and on the [next page](#w06-lens-properties) we turn computed fields into focal lengths and aberration coefficients.
+
+:::{admonition} Learning objectives
+:class: tip
+
+By the end of this page, you should be able to:
+
+1. Compute the potential of a round electrode geometry with the finite-difference and the boundary-element method.
+2. Assess the accuracy of a computed axial potential and its derivatives against an exact solution.
+3. Explain why noise in a sampled axial potential is amplified in the aberration coefficients.
+4. Calculate the axial field of a magnetic lens with ideal iron pole pieces.
+:::
 
 (simulation-workflow)=
 ## The Simulation Workflow
@@ -16,8 +28,8 @@ A lens simulation has four steps.
 
 1. **Geometry.** The shapes of the electrodes or pole pieces, and their voltages or excitations.
 2. **Field.** The potential in the space around them, or at least on the axis, together with enough of its derivatives.
-3. **Paraxial rays.** The two fundamental rays, and from them the focal length, the image position, and the magnification (W04).
-4. **Aberrations.** Either from integrals over the paraxial rays (W05) or by tracing non-paraxial rays and fitting.
+3. **Paraxial rays.** The two fundamental rays, and from them the focal length, the image position, and the magnification ([W04](#fundamental-rays)).
+4. **Aberrations.** Either from integrals over the paraxial rays ([W05](#cs-integrals)) or by tracing non-paraxial rays and fitting.
 
 We have done steps 3 and 4, and this page is about step 2, where most of the numerical error comes from.
 
@@ -33,7 +45,7 @@ There are three common ways to solve this problem numerically.
 
 For round lenses, all three are used in the two dimensions $(r, z)$.
 A three-dimensional calculation with the same computer resources is far less accurate, and electron optics needs fields accurate enough to place electrons in the image to within a fraction of a nanometer after centimeters of travel.
-We implement the first and the last, both short enough to read in full in the [solver source](../appendices/lens-solvers-source.md).
+We implement the first and the last, both short enough to read in full in the [solver source](#appendix-lens-solvers).
 
 (finite-differences)=
 ## Finite Differences
@@ -77,7 +89,7 @@ phi = grid.solve()                                    # potential at every node
 axial = grid.axial_potential()                        # phi(r = 0, z) at grid.z
 ```
 
-The two-tube lens of W03 is one of the few geometries with an exact solution, so it is our test case.
+The [two-tube lens](#classic-geometries) is one of the few geometries with an exact solution, so it is our test case.
 The left panel of @fig_w06_convergence shows that the error of the axial potential falls as $h^2$, as a central-difference scheme should.
 Halving the grid spacing makes the answer four times more accurate and the system four times larger.
 
@@ -107,7 +119,7 @@ Requiring the potential at the midpoint of every panel to equal its electrode's 
 The diagonal entries need care, because $K(m)$ diverges logarithmically when the point approaches the ring, as it does on the panel itself.
 The solver integrates that logarithm analytically and the rest by Gaussian quadrature.
 
-The method pays off on the axis, where $m = 0$ and $K = \pi/2$, so the axial potential is a sum of simple terms over the rings $(a_k, z_k)$ of every panel,
+On the axis, $m = 0$ and $K = \pi/2$, so the axial potential is a sum of simple terms over the rings $(a_k, z_k)$ of every panel,
 
 :::{math}
 :label: eq_bem_axial
@@ -147,17 +159,17 @@ The finite-difference grid, in contrast, needs a closed box with a boundary cond
 ## Accuracy of the Derivatives
 
 The paraxial equation of an electrostatic lens needs $\varphi$, $\varphi'$, and $\varphi''$.
-The aberration integrals of W05 need $\varphi''''$, and so does non-paraxial tracing at expansion order 3.
+The [aberration integrals](#cs-integrals) need $\varphi''''$, and so does non-paraxial tracing at expansion order 3.
 Any error in the axial potential is amplified by every derivative we take of it.
 
-@fig_w06_derivatives shows $\varphi''''$ of the W03 einzel lens computed four ways, of which the boundary-element solution gives it in closed form.
+@fig_w06_derivatives shows $\varphi''''$ of the einzel lens of [W03](#fem-fields) computed four ways, of which the boundary-element solution gives it in closed form.
 Differencing the finite-difference solution four times gives almost the same curve, because the direct solve leaves an error that varies smoothly along the axis, and smooth errors survive differentiation.
 Random errors in the samples behave differently, and rounding the samples to 0.01 V, about the precision of a field exported with six significant digits, adds noise that each derivative amplifies by a factor of order $1/h$, so that four derivatives turn a 0.01 V error into an error in $\varphi''''$ almost half the size of $\varphi''''$ itself.
 Iterative solvers stopped at a tolerance, and irregular finite-element meshes, produce the same kind of noise.
 
 :::{figure} #fig-w06-derivatives
 :label: fig_w06_derivatives
-Fourth derivative of the axial potential of the W03 einzel lens (middle plate at −8 kV).
+Fourth derivative of the axial potential of the einzel lens of [W03](#fem-fields) (middle plate at −8 kV).
 The finite-difference grid has $h$ = 0.05 mm.
 The B-spline is the fit that em-ray-tracer makes to any sampled field.
 :::
