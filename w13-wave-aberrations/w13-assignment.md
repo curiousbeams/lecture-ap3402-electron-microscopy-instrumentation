@@ -6,11 +6,13 @@ numbering:
 ---
 
 :::{attention}
-Work in groups of two or three and complete all four exercises.
-Hand in one report per group on Brightspace, as a PDF, with your answers, derivations, and figures, and attach the notebook that makes the figures.
+The groups of two or three are randomly assigned on Brightspace.
+Complete all four exercises and hand in one PDF report per group with your answers, derivations, and figures, and attach the code that produces the figures.
+
 For each coding exercise, explain in the report what your code computes, which numerical parameters you chose and how you checked them, and what limits the accuracy of your result.
 Start from the [starter notebook](../notebooks/w13-assignment-starter.ipynb).
 It provides the aberration function in abTEM's notation, round probes by a Hankel transform, probes of any symmetry and images of weak phase objects by Fourier transforms, and the 300 kV Glaser objective of the [CTF page](#w13-contrast-transfer).
+
 :::
 
 ## Derivations

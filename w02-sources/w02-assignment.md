@@ -6,10 +6,12 @@ numbering:
 ---
 
 :::{attention}
-Work in groups of two or three and complete all four exercises.
-Hand in one report per group on Brightspace, as a PDF, with your answers, derivations, and figures, and attach the notebook that makes the figures.
+The groups of two or three are randomly assigned on Brightspace.
+Complete all four exercises and hand in one PDF report per group with your answers, derivations, and figures, and attach the code that produces the figures.
+
 For each coding exercise, explain in the report what your code computes, which numerical parameters you chose and how you checked them, and what limits the accuracy of your result.
 Start from the [starter notebook](../notebooks/w02-assignment-starter.ipynb), which loads the data for Exercise [](#ex_w02_double_slit).
+
 :::
 
 The double-slit exercise is adapted from a problem we wrote for PION, based on the experiment of Frabboni, Gazzadi, and Pozzi {cite:p}`10.1063/1.2962987`.

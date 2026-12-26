@@ -49,9 +49,11 @@ By the end of this course, you should be able to:
 - **LO8.** Justify, in a written report prepared in a group of two or three, the methods, approximations, and numerical parameters behind an electron-optical result.
 
 (schedule)=
-## Schedule
+## Schedule & Assignments
 
-Each week has lecture notes and an assignment, which you complete in groups of two or three and hand in on Brightspace as a written report before the next week's lecture.
+Each week has lecture notes and an assignment, which you complete in a group of two or three and hand in as a written report on Brightspace before the next week's lecture.
+The groups are assigned at random on Brightspace each week.
+Your two lowest assignment grades do not count toward your final grade.
 
 | Week | Topic |
 |---|---|
