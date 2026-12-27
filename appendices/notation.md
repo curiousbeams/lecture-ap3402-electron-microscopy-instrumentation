@@ -33,7 +33,7 @@ Electron optics has several notations in use, and the course reader, the slides,
 | $k$ | Schiske strength, @eq_schiske | | `k` in `RoundFieldLens.schiske` |
 | $C_{s,o}$, $C_{s,i}$ | spherical aberration referred to the object or image side | $C_3$, $C_s$ | `C30` $= \lvert M \rvert\, C_{s,o}$, see @eq_c30_convention |
 | $C_{c,o}$, $C_{c,i}$ | chromatic aberration referred to the object or image side | $C_c$ | `C10_d1` $= -\kappa\,\lvert M \rvert\, C_{c,o}$ with `chromatic=1` ([W12](#fitting-chromatic)) |
-| $\Delta E / E$ | relative energy deviation | $\Delta U / U$ | state column `delta`: a ray sees the potential $\varphi + \delta V$ |
+| $\Delta E / E$ | relative energy deviation | $\Delta U / U$ | state column `delta`: a ray is traced at the potential $\varphi + \delta V$ |
 
 Symbols used on this site, their names elsewhere, and their counterparts in `em-ray-tracer`.
 :::
@@ -109,7 +109,7 @@ With `rotation="larmor"`, the coefficients refer to the Larmor frame of the lens
 ## The Four-Index Notation
 
 [W12](#four-index-notation) writes every term of the aberration function as $\mathrm{Re}[c_{jklm}\,\omega^j\bar\omega^k w^l\bar w^m]$, the notation of the GPT code, which `em-ray-tracer`'s `AberrationBasis.full` names `o{j}{k}w{l}{m}`.
-The order is $j + k + l + m - 1$, the pattern repeats $|j - k|$ times around a cone of rays, and a round lens allows only terms with $(j - k) + (l - m) = 0$.
+The order is $j + k + l + m - 1$, the pattern repeats $|j - k|$ times around a cone of rays, and rotational symmetry allows only terms with $(j - k) + (l - m) = 0$.
 For axial terms, $C_{nm} e^{im\phi_{nm}} = (n + 1)\, c_{jk00}$ with $n = j + k - 1$ and $m = |k - j|$, and @table_aberration_names converts the others.
 Chromatic terms, the same terms times $\delta^c$, are named with the suffix `_d{c}` in `em-ray-tracer`.
 

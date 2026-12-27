@@ -27,12 +27,12 @@ By the end of this page, you should be able to:
 (least-squares-fit)=
 ## A Linear Least-Squares Problem
 
-Every term of @eq_four_index_deviation is linear in the real and imaginary parts of its coefficient, so the fit is a linear least-squares problem.
+Every term of @eq_four_index_deviation is linear in the real and imaginary parts of its coefficient, so the fit is a [linear least-squares](wiki:Linear_least_squares) problem.
 Each ray contributes two rows, the $x$ and $y$ of its deviation at the image, and each real parameter is a column, its deviation for every ray.
 `em-ray-tracer` solves this system by a QR factorization, which also gives two measures of quality:
 
 - the **residual**, the RMS of what the fitted terms do not explain;
-- the **uncertainty** of each coefficient, from the residual and the shape of the design matrix, which says how well the rays pin that coefficient down.
+- the **uncertainty** of each coefficient, from the residual and the shape of the design matrix, which measures how well the rays determine that coefficient.
 
 `fit.significant()` lists the terms that stand more than three uncertainties from zero:
 
@@ -42,13 +42,13 @@ fit = tracer.fit_aberrations(basis, plane="image", rotation="larmor", reference=
 fit.uncertainty["o12w10"], fit.significant()
 ```
 
-The uncertainty is the standard error of a least-squares fit, which assumes the residual is noise, but for traced rays the residual is what the basis leaves out, which is systematic, as we will see below.
+The uncertainty is the standard error of a least-squares fit, which assumes the residual is noise, but for traced rays the residual is what the basis leaves out, which is systematic.
 
 (choosing-the-bundle)=
 ## Choosing the Rays
 
 For the Glaser lens of [W11](#fitting-field-aberrations), `full(3)` has 29 terms and 55 real parameters, against eight for the round lens.
-Three things decide whether a fit to these terms can be trusted.
+Whether a fit to these terms can be trusted depends on three things.
 
 **Separating the terms.**
 The bundle of [W11](#fitting-field-aberrations), two rings of four object points, is too symmetric, because on it some of the cubic distortion-like terms take the same values at every point, and no fit can separate them.
@@ -56,9 +56,9 @@ The bundle of [W11](#fitting-field-aberrations), two rings of four object points
 
 **The expansion point.**
 By default, the fit measures slopes and positions from the mean of the input rays, which for the 25 points of the spiral lies about 1 µm from the axis.
-About that point, the round lens looks misaligned, with 15 significant terms, 8 of which a round lens forbids, such as two-fold astigmatism and axial coma.
+About that point, the round lens appears misaligned, with 15 significant terms, 8 of which rotational symmetry forbids, such as two-fold astigmatism and axial coma.
 They are real, but they describe the same lens seen from 1 µm off its axis.
-About the axis, with `reference=(0, 0)`, only the 7 terms the round lens allows remain, and every other term is within 1.4 uncertainties of zero.
+About the axis, with `reference=(0, 0)`, only the 7 terms that rotational symmetry allows remain, and every other term is within 1.4 uncertainties of zero.
 Through the factors of @table_aberration_names, those 7 agree with the `round_lens` fit of [W11](#fitting-field-aberrations).
 
 **Truncation.**
@@ -72,9 +72,9 @@ The error bars of the third-order fit stay about 20 times smaller than the bias,
 $C_{30}$ (left) and $C_{10}$ (right) of the Glaser lens fitted to an on-axis cone at the Gaussian image with bases of third (green, with error bars) and fifth order (orange), against the aperture semi-angle.
 :::
 
-A square grid of object points shows a milder form of the same bias, because its four-fold symmetry lets the left-out fifth order leak into terms that repeat four times around the field, and two terms that a round lens forbids reach six uncertainties.
+A square grid of object points shows a milder form of the same bias, because, through its four-fold symmetry, the left-out fifth order leaks into terms that repeat four times around the field, and two terms that rotational symmetry forbids reach six uncertainties.
 
-> The uncertainty of a fit says how well the rays determine a coefficient within the basis, not whether the basis is right. To check a fit, refit with the next order, a smaller aperture, or different rays, and see how far the numbers move.
+> The uncertainty of a fit measures how well the rays determine a coefficient within the basis, not whether the basis is right. To check a fit, refit with the next order, a smaller aperture, or different rays, and see how far the numbers move.
 
 (parasitic-aberrations)=
 ## Parasitic Aberrations of a Misaligned Lens
@@ -94,7 +94,7 @@ Tilting the lens about its center, at $z_c$ = 50 mm from the object, also puts t
 But it also turns every bundle toward the center of the lens, which is the aperture position of @ex_w11_stop_shift.
 There the isotropic coma nearly cancels against the spherical aberration, and the axial coma is $3|c_\mathrm{coma} - C_{30}/z_c|\,t z_c$, mostly the anisotropic coma that no aperture removes.
 The traced fits follow this to four digits, with 0.82 mm per mrad of tilt, twenty times less than a shift with the same offset.
-The direction in which the beam meets the lens therefore matters as much as the position, and [W14](#w14-measuring-correcting) measures the axial coma of a misaligned column from its images.
+The direction in which the beam meets the lens therefore matters as much as the position.
 
 > A misaligned lens shows axial aberrations that its off-axial coefficients predict, because in the frame of a shifted lens the beam comes from an object point off its axis.
 

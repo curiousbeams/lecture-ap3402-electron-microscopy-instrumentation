@@ -6,8 +6,8 @@ numbering:
   enumerator: W03.%s
 ---
 
-A round lens has a field value at every point of the space between its electrodes or pole pieces, but near the optic axis all of them follow from a single function of $z$, the potential (or field) on the axis.
-This page derives this expansion and tests how far from the axis it holds, and the following weeks use it for [paraxial focusing](#w04-paraxial-ray-equation) and [spherical aberration](#w05-spherical-aberration).
+For a round lens, the electromagnetic field values near the optic axis follow from a single function of $z$, the potential (or field) on the axis.
+This page derives the near-axis expansion and tests how far from the axis it holds, and both [paraxial focusing](#w04-paraxial-ray-equation) and [spherical aberration](#w05-spherical-aberration) follow from it.
 
 :::{admonition} Learning objectives
 :class: tip
@@ -28,7 +28,7 @@ $$
 \nabla \cdot \mathbf{E} = 0, \qquad \nabla \times \mathbf{E} = 0,
 $$
 
-and the field is the gradient of a potential that satisfies Laplace's equation,
+and the field is the gradient of a potential that satisfies [Laplace's equation](wiki:Laplace's_equation),
 
 $$
 \mathbf{E} = -\nabla \Phi, \qquad \nabla^2 \Phi = 0.
@@ -41,7 +41,7 @@ For a round lens nothing depends on the azimuth, $\partial \Phi / \partial \thet
 \frac{1}{r}\frac{\partial}{\partial r}\left(r \frac{\partial \Phi}{\partial r}\right) + \frac{\partial^2 \Phi}{\partial z^2} = 0.
 :::
 
-Throughout the course, $\Phi(r, z)$ is measured from the cathode, so that an electron that left the cathode at rest has kinetic energy $e\Phi$ wherever it is.
+Throughout the course, $\Phi(r, z)$ is measured from the cathode, so that an electron that left the cathode at rest has kinetic energy $e\Phi$.
 We write the potential on the axis as
 
 $$
@@ -58,13 +58,14 @@ $$
 \Phi(r, z) = \sum_{n=0}^{\infty} a_n(z)\, r^{2n}, \qquad a_0(z) = \varphi(z).
 $$
 
-Let's substitute this into @eq_laplace_cylindrical.
+We can now substitute this into @eq_laplace_cylindrical.
 The radial part acts on each power as $\frac{1}{r}\frac{\partial}{\partial r}\left(r \frac{\partial}{\partial r}\right) r^{2n} = (2n)^2\, r^{2n-2}$, so
 
 $$
-\sum_{n=1}^{\infty} (2n)^2\, a_n\, r^{2n-2} + \sum_{n=0}^{\infty} a_n''\, r^{2n} = 0.
+\sum_{n=1}^{\infty} (2n)^2\, a_n\, r^{2n-2} + \sum_{n=0}^{\infty} a_n''\, r^{2n} = 0,
 $$
 
+where primes denote derivatives with respect to $z$, and $\varphi^{(n)}$ is the $n$th derivative of $\varphi$.
 For this to hold at every $r$, the coefficient of each power must vanish separately.
 Collecting the terms in $r^{2n}$ gives the recursion
 
@@ -76,41 +77,54 @@ which, starting from $a_0 = \varphi$, we can unroll in one go: $a_n = (-1)^n \va
 
 :::{math}
 :label: eq_near_axis_expansion
-\Phi(r, z) = \sum_{n=0}^{\infty} \frac{(-1)^n}{(n!)^2} \left(\frac{r}{2}\right)^{2n} \varphi^{(2n)}(z)
-= \varphi(z) - \frac{r^2}{4}\, \varphi''(z) + \frac{r^4}{64}\, \varphi^{(4)}(z) - \frac{r^6}{2304}\, \varphi^{(6)}(z) + \cdots
+\begin{aligned}
+\Phi(r, z) &= \sum_{n=0}^{\infty} \frac{(-1)^n}{(n!)^2} \left(\frac{r}{2}\right)^{2n} \varphi^{(2n)}(z) \\
+&= \varphi(z) - \frac{r^2}{4}\, \varphi''(z) + \frac{r^4}{64}\, \varphi^{(4)}(z) - \frac{r^6}{2304}\, \varphi^{(6)}(z) + \cdots
+\end{aligned}
 :::
 
-> The whole potential near the axis is fixed by the axial potential $\varphi(z)$ and its even derivatives, so one function of one variable describes a round electrostatic lens.
+> The electrostatic potential of a round lens near the axis is fixed by the axial potential $\varphi(z)$ and its even derivatives.
 
 The field components follow by differentiation, $\mathbf{E} = -\nabla \Phi$:
 
 :::{math}
 :label: eq_near_axis_field
-E_r(r, z) = \frac{r}{2}\, \varphi''(z) - \frac{r^3}{16}\, \varphi^{(4)}(z) + \cdots, \qquad
-E_z(r, z) = -\varphi'(z) + \frac{r^2}{4}\, \varphi'''(z) - \cdots
+\begin{aligned}
+E_r(r, z) &= \frac{r}{2}\, \varphi''(z) - \frac{r^3}{16}\, \varphi^{(4)}(z) + \cdots, \\
+E_z(r, z) &= -\varphi'(z) + \frac{r^2}{4}\, \varphi'''(z) - \cdots
+\end{aligned}
 :::
 
-Close to the axis the radial field grows linearly with $r$, which is what a lens needs, and we will see in [](#round-lenses) that it is the $r^2$ term of @eq_near_axis_expansion that focuses, while the $r^4$ term is the origin of spherical aberration.
+Close to the axis the radial field grows linearly with $r$, the defining property of a lens.
+The $r^2$ term of @eq_near_axis_expansion is responsible for focusing, and the $r^4$ term for spherical aberration.
 
 (magnetic-expansion)=
 ### Magnetic Lenses
 
-The same argument holds for magnetic lenses, since in their current-free bore $\nabla \times \mathbf{B} = 0$ and $\nabla \cdot \mathbf{B} = 0$, so $\mathbf{B} = -\mu_0 \nabla \psi$ with a magnetic scalar potential $\psi$ that again satisfies Laplace's equation.
+The same argument holds for magnetic lenses, since in their current-free bore
+
+$$
+\nabla \times \mathbf{B} = 0, \qquad \nabla \cdot \mathbf{B} = 0,
+$$
+
+so $\mathbf{B} = -\mu_0 \nabla \psi$ with a magnetic scalar potential $\psi$ that again satisfies Laplace's equation.
 Writing the axial field as $B(z) \equiv B_z(0, z) = -\mu_0\, \psi'(z)$, @eq_near_axis_expansion applied to $\psi$ gives
 
 :::{math}
 :label: eq_near_axis_magnetic
-B_z(r, z) = B(z) - \frac{r^2}{4}\, B''(z) + \cdots, \qquad
-B_r(r, z) = -\frac{r}{2}\, B'(z) + \frac{r^3}{16}\, B'''(z) - \cdots
+\begin{aligned}
+B_z(r, z) &= B(z) - \frac{r^2}{4}\, B''(z) + \cdots, \\
+B_r(r, z) &= -\frac{r}{2}\, B'(z) + \frac{r^3}{16}\, B'''(z) - \cdots
+\end{aligned}
 :::
 
-The radial field $B_r$ appears wherever the axial field changes, at the entrance and exit of the lens, and this fringe field starts the electrons rotating about the axis, as we will see.
+The radial field $B_r$ appears wherever the axial field changes, at the entrance and exit of the lens, and this fringe field starts the electrons rotating about the axis ([](#magnetic-focusing)).
 
 (fem-fields)=
 ## Validity of the Expansion
 
-Let's check @eq_near_axis_expansion numerically on a real electrode geometry, an einzel lens of three plates with a round bore, with the middle plate at a different voltage from the two grounded outer plates.
-We compute its potential with the ring-charge solver in `lens_solvers.py`, which we will build ourselves in [](#boundary-elements).
+Let's check @eq_near_axis_expansion numerically on a simple electrode geometry, an [einzel lens](wiki:Einzel_lens) of three plates with a round bore, with the middle plate at a different voltage from the two grounded outer plates.
+We compute its potential with the ring-charge solver in `lens_solvers.py`, described in [](#boundary-elements).
 For now we only need two things from it: the potential $\Phi(r, z)$ at any point, and the exact derivatives $\varphi^{(n)}(z)$ on the axis.
 
 ```{code} python
@@ -138,7 +152,7 @@ Bottom: the axial potential $\varphi(z)$ and its second derivative $\varphi''(z)
 Inside the bore the equipotentials bulge toward the low-potential middle plate.
 The force on an electron is $-e\mathbf{E}$, so by @eq_near_axis_field its radial part is $-\tfrac{e r}{2}\varphi''(z)$.
 Around the middle electrode, where $\varphi''(z) > 0$, the force pushes electrons toward the axis, and near the outer plates, where $\varphi''(z) < 0$, it pushes them away.
-Whether such a lens focuses overall is not obvious from the field alone, and we will answer it in [](#electrostatic-lenses).
+Overall the lens focuses, as every electrostatic lens between two field-free regions does ([](#paraxial-always-positive)).
 
 Now we truncate the series @eq_near_axis_expansion after the term in $r^{2N}$ and compare it with the potential the solver computes directly:
 
@@ -147,7 +161,7 @@ Now we truncate the series @eq_near_axis_expansion after the term in $r^{2N}$ an
 Largest difference along $z$ between the truncated expansion and the directly computed potential, as a function of distance from the axis in units of the bore radius, for truncations up to $r^2$ through $r^{10}$.
 :::
 
-Near the axis, each extra term gains several orders of magnitude, and at a tenth of the bore radius the expansion to $r^{10}$ agrees with the direct calculation to round-off.
+Near the axis, each extra term gains several orders of magnitude, and at a tenth of the bore radius the expansion to $r^{10}$ agrees with the direct calculation to numerical precision.
 Closer to the electrodes the gains shrink, and near the bore radius adding terms barely helps.
 
 > A Taylor series converges only up to the nearest point where the function stops being analytic, which for a lens is the electrode surface, so the near-axis expansion describes the region well inside the bore, where the electrons are.
@@ -155,7 +169,7 @@ Closer to the electrodes the gains shrink, and near the bore radius adding terms
 (lens-fields-widget)=
 ## Interactive Lens Fields
 
-The widget below solves the same einzel lens in your browser, with a voltage of your choice on each plate.
+The widget below computes the potential of the einzel lens in the browser, with a slider for the voltage of each plate.
 It shows the equipotentials, the axial potential and its second derivative, and the error of the truncated expansion along a line at a distance $r$ from the axis.
 
 :::{anywidget} https://curiousbeams.github.io/em-widgets/observable-notebook.mjs
@@ -167,7 +181,7 @@ It shows the equipotentials, the axial potential and its second derivative, and 
 
 :::{tip} Things to try
 1. Move the dashed line from near the axis to near the bore with the distance slider. Where along $z$ does the expansion fail first, and how quickly does each extra term stop helping?
-2. Switch between the decelerating and accelerating einzel lens. The axial potential and its second derivative both change sign, yet both lenses focus, as we will show in [](#paraxial-always-positive). For a beam of a few kilovolts, which of the two would you expect to be stronger, and why?
+2. Switch between the decelerating and accelerating einzel lens. The axial potential and its second derivative both change sign, yet both lenses focus. For a beam of a few kilovolts, which of the two would you expect to be stronger, and why?
 3. Start from the immersion lens, where the beam leaves at a different potential than it enters. Find where $\varphi''(z)$ changes sign, and compare the field at the entrance and at the exit.
 4. Set all three plates to the same voltage. The potential between the plates is then nearly uniform, and the field is concentrated where the beam enters and leaves the stack. Where would such an arrangement focus the beam?
 :::

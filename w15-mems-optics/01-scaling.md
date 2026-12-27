@@ -98,7 +98,7 @@ At 1 kV and above $R_c$, the probe is a balance of diffraction and chromatic abe
 The chromatic contribution is proportional to $C_c\alpha$ and diffraction to $1/\alpha$, so the best probe goes as $\sqrt{C_c} \propto \sqrt{R}$, and a lens ten times smaller gives a probe about three times smaller, 15.7 nm at $R$ = 2 mm and 5.0 nm at 200 µm.
 Below $R_c$ the voltage must fall with $R$, so $\Delta U/V$ grows as $1/R$, which cancels the gain in $C_c$, and diffraction grows as the wavelength does, as $1/\sqrt{V}$.
 The probe grows again, to 6.4 nm at $R$ = 20 µm, where the beam voltage is only 154 V.
-The best microcolumn sits at the breakdown limit, here at $R \approx 130$ µm with a 4.1 nm probe, and its working distance is then only 0.5 mm.
+The best microcolumn sits at the [breakdown](wiki:Electrical_breakdown) limit, here at $R \approx 130$ µm with a 4.1 nm probe, and its working distance is then only 0.5 mm.
 
 :::{anywidget} https://curiousbeams.github.io/em-widgets/observable-notebook.mjs
 {

@@ -129,7 +129,7 @@ Right: intensity at the best focus for three apertures, relative to the peak of 
   At $1.6\,\alpha_0$ the peak no longer holds half of the current, and the FW50 jumps out to the ring around it (right panel), 29 % above the rule.
   Beyond that, rings cross the 50 % line one after another, and the curve rises in steps toward the ray limit $0.18\, C_{30}\alpha^3$.
 
-The FW50 is a single number for a probe that has a core and a halo, and near the optimum it can hide which of the two dominates.
+The FW50 is a single number for a probe that has a core and a halo, and near the optimum it does not show which of the two dominates.
 For imaging, the core makes the resolution and the halo adds a background, so a probe slightly above the best FW50 aperture can still give sharper images.
 
 (rays-and-waves)=
@@ -139,9 +139,9 @@ For imaging, the core makes the resolution and the halo adds a background, so a 
 @fig_w13_rays_waves compares the current inside a circle for the wave and for rays from the same $\chi$, at the same focus.
 For a small aperture the rays all land within about a tenth of $d_0$, while the wave is the Airy disc, so the ray picture does not describe the probe.
 Near the best aperture they come close but miss the sharp core, with 0.58 against $0.45\, d_0$.
-At three times $\alpha_0$, $\chi$ varies by several waves across the aperture, and rays and wave agree to within 3 %.
+At three times $\alpha_0$, $\chi$ varies by several waves across the aperture, and rays and wave agree to within 3%.
 Where the phase changes quickly, each small patch of the aperture behaves like a plane wave going one way, which is a ray.
-In [W14](#w14-ronchigrams) we use this to read aberrations from the Ronchigram, the shadow image that a strongly aberrated probe casts.
+The Ronchigram, the shadow image that a strongly aberrated probe casts, can therefore be read with rays ([](#w14-ronchigrams)).
 
 :::{figure} #fig-w13-rays-waves
 :label: fig_w13_rays_waves
@@ -159,7 +159,7 @@ chi = 2 * np.pi / lam * (C["C10"] * a**2 / 2 + C["C30"] * a**4 / 4 + C["C50"] * 
 
 For a lens that is not round, `to_polar()` also returns the angles $\phi_{nm}$ of every term in the basis.
 
-> The aberrations of a lens are a wavefront error $W$, whose gradient moves the rays and whose phase $2\pi W/\lambda$ shapes the probe, and the best probe lets $W$ vary by about a quarter of a wavelength across the aperture.
+> The aberrations of a lens are a wavefront error $W$, whose gradient moves the rays and whose phase $2\pi W/\lambda$ shapes the probe, and in the best probe $W$ varies by about a quarter of a wavelength across the aperture.
 
 :::{tip} Notebook
 The figures on this page and the next are made in [](../notebooks/w13-wave-aberrations.ipynb).

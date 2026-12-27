@@ -12,7 +12,7 @@ numbering:
 
 On the previous page we saw that a round lens images a point to a disk whose radius grows as the cube of the angle, and tracing rays gives the size of that disk for one lens at one setting.
 A formula for the coefficient, computed from the paraxial rays, shows which parts of the field contribute and how the coefficient scales.
-This page derives that formula, checks it against traced rays, and does the same for the chromatic aberration caused by the energy spread of the beam, and [W07](#probe-contributions) uses both coefficients to calculate the size of a probe.
+This page derives that formula, checks it against traced rays, and does the same for the [chromatic aberration](wiki:Chromatic_aberration) caused by the energy spread of the beam.
 
 :::{admonition} Learning objectives
 :class: tip
@@ -116,7 +116,7 @@ When we quote the $C_s$ of an objective lens, we refer it to the specimen side, 
 ### Through Focus
 
 A ray with image-side angle $\alpha_i$ crosses the axis a distance $C_{s,i}\,\alpha_i^2$ before the Gaussian image, so the outer rays focus first.
-Together, the rays form an envelope, called the caustic, and the beam is narrowest not at the Gaussian image but upstream of it.
+Together, the rays form an envelope, called the [caustic](wiki:Caustic_(optics)), and the beam is narrowest not at the Gaussian image but upstream of it.
 
 :::{figure} #fig-w05-caustic
 :label: fig_w05_caustic
@@ -126,13 +126,12 @@ The orange bar marks the narrowest cross-section of the beam.
 :::
 
 When we form a probe, we move the specimen to this narrowest plane by adjusting the defocus.
-We return to this choice in [W07](#probe-contributions), and for waves in [W13](#diffraction-meets-aberration).
 
 (cs-check)=
 ## Comparison with Ray Tracing
 
 `em-ray-tracer` can measure the coefficient directly with `fit_aberrations`, which fits the positions of non-paraxial rays at a plane to a polynomial in their launch slopes.
-Its coefficient `C30` is the term in $\alpha^3$, in the $C_{nm}$ notation we will use from [W12](#notation-crosswalk) on (see the [notation appendix](#notation)).
+Its coefficient `C30` is the term in $\alpha^3$, in the $C_{nm}$ notation of the [notation appendix](#notation).
 Before the fit, it removes the image rotation and inversion, so an uncorrected round lens has a positive `C30`.
 It refers the coefficient to the object-side slope and measures the deviation at the image, so
 
@@ -165,7 +164,7 @@ The same holds for the chromatic aberration coefficient below.
 > **Scherzer's theorem.** A lens that is rotationally symmetric, static, free of space charge, and forms a real image always has positive spherical and chromatic aberration.
 
 Every way of correcting these aberrations breaks one of the assumptions.
-The correctors in modern microscopes give up rotational symmetry, combining multipole lenses, which we meet in [W09](#w09-multipole-fields) and [W10](#w10-aberration-correctors).
+The correctors in modern microscopes give up rotational symmetry, combining multipole lenses ([W09](#w09-multipole-fields) and [W10](#w10-aberration-correctors)).
 Time-dependent fields, and charged foils or space charge in the beam, break the second and third assumptions.
 Electron mirrors get around the theorem differently, because the electrons turn around, which our derivation, written for electrons moving forward along $z$, does not allow.
 
@@ -202,7 +201,6 @@ Referred to the image-side angle, $C_{c,i} = M^2 C_{c,o}$.
 > Chromatic aberration grows linearly with the angle and with the relative energy spread, and spherical aberration with the cube of the angle, so at small angles chromatic aberration dominates, which is why it limits low-voltage microscopes, where $\Delta E/E$ is large.
 
 Here the notebook traces one ray through the same lens at two beam voltages, $V(1 \pm \delta)$, and compares the separation at the image with @eq_cc_magnetic and @eq_cc_electrostatic, which agree with it to within $5 \times 10^{-5}$.
-In [W12](#fitting-chromatic) we fit chromatic aberration directly, from rays with an energy spread.
 For the Glaser lens near $k^2 = 2$, $C_{c,i} \approx 0.66a$, comparable to $C_{s,i}$, as for real objective lenses.
 
 ## Fitting with `em-ray-tracer`

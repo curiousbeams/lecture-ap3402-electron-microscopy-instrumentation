@@ -6,7 +6,7 @@ numbering:
   enumerator: W12.%s
 ---
 
-In [W11](#fitting-field-aberrations) we fitted the five third-order aberrations that a round lens allows.
+In [W11](#fitting-field-aberrations) we fitted the five third-order aberrations that rotational symmetry allows.
 A misaligned lens, a multipole corrector, or a deflector breaks the round symmetry, and many more terms appear.
 This page introduces the aberration function and a four-index notation that covers every term, and the [next page](#w12-fitting-in-practice) treats the fit itself.
 
@@ -17,7 +17,7 @@ By the end of this page, you should be able to:
 
 1. Derive the ray deviation of a term from the aberration function.
 2. Determine the order, the symmetry, and the field dependence of an aberration from its four indices.
-3. Identify the terms that a round lens allows.
+3. Identify the terms that rotational symmetry allows.
 4. Convert aberration coefficients between the four-index and the polar notation.
 :::
 
@@ -33,7 +33,7 @@ The reason is that all the ray deviations of a lens derive from one scalar funct
 :::
 
 The deviation at the image is the gradient of $\chi$ with respect to the slope, like a force that is the gradient of a potential.
-In wave optics, $\chi$ is the phase error of the wave, which [W13](#lens-phase) builds on.
+In wave optics, $\chi$ is the phase error of the wave ([](#lens-phase)).
 Here it is enough that rays are the normals of the wavefronts, so the field of deviations must be a gradient.
 A free polynomial in $\omega$, $\bar\omega$, $w$, and $\bar w$ would have more coefficients than a gradient can, and fitting $\chi$ instead builds in the ties between them.
 
@@ -75,7 +75,7 @@ A term and its partner with the indices swapped in pairs, $k\,j\,m\,l$, describe
 :label: fig_w12_terms
 Patterns of ten terms of the aberration function, labeled $j\,k\,l\,m$, for real coefficients.
 Each point of a 5×5 grid sends two cones of rays (blue, orange), drawn as circles that the term deforms.
-The top row has the axial aberrations, and the bottom row the [off-axial ones](#five-aberrations) and one term a round lens does not allow.
+The top row has the axial aberrations, and the bottom row the [off-axial ones](#five-aberrations) and one term that rotational symmetry forbids.
 :::
 
 (notation-crosswalk)=
@@ -131,8 +131,8 @@ The widget draws the pattern of any one term.
 
 :::{tip} Things to try
 1. Start from coma, $1\,2\,1\,0$, and set $l$ to 0. What is left, and how does it differ across the field?
-2. Set $j\,k = 0\,2$ and try $l\,m = 2\,0$, $1\,1$, and $0\,2$. Which of them does a round lens allow, and which way do the line foci point in each?
-3. Find every third-order term that a round lens allows, and compare the list with [W11](#five-aberrations).
+2. Set $j\,k = 0\,2$ and try $l\,m = 2\,0$, $1\,1$, and $0\,2$. Which of them does rotational symmetry allow, and which way do the line foci point in each?
+3. Find every third-order term that rotational symmetry allows, and compare the list with [W11](#five-aberrations).
 4. Choose a real monomial, such as $1\,1\,1\,1$, and switch the coefficient to imaginary. Why does nothing happen?
 5. Compare $0\,2\,0\,0$ with $2\,0\,0\,0$. Why does `em-ray-tracer` keep only one of them?
 :::

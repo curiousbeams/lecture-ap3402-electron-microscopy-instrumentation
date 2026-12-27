@@ -39,9 +39,9 @@ We have done steps 3 and 4, and this page is about step 2, where most of the num
 In the space between the electrodes, the potential satisfies Laplace's equation, and the electrodes fix its value on their surfaces.
 There are three common ways to solve this problem numerically.
 
-- **Finite differences (FD).** Cover space with a regular grid and replace the derivatives in Laplace's equation by differences between neighboring nodes. Each node's potential becomes a weighted average of its neighbors'. The method is simple and fast, but a uniform grid cannot be fine where the geometry is small and coarse where nothing happens.
-- **Finite elements (FEM).** Divide space into small elements, typically triangles, that can be tiny between the pole pieces and large far away. The potential minimizes the field energy $\tfrac{1}{2}\int \varepsilon\, \nabla\Phi\cdot\nabla\Phi\, dV$. Because the energy contains the permittivity or permeability of the material, the method also handles iron of finite, field-dependent permeability, which makes it the standard tool for magnetic lenses.
-- **Boundary elements (BEM)**, also called the charge density method. Place unknown charges on the electrode surfaces and choose them so that every electrode is at its voltage. The potential anywhere then follows from Coulomb's law. There is no grid in space, and the potential is smooth everywhere, without jumps from one mesh cell to the next.
+- **[Finite differences](wiki:Finite_difference_method) (FD).** Cover space with a regular grid and replace the derivatives in Laplace's equation by differences between neighboring nodes. Each node's potential becomes a weighted average of its neighbors'. The method is simple and fast, but a uniform grid cannot be fine where the geometry is small and coarse where nothing happens.
+- **[Finite elements](wiki:Finite_element_method) (FEM).** Divide space into small elements, typically triangles, that can be tiny between the pole pieces and large far away. The potential minimizes the field energy $\tfrac{1}{2}\int \varepsilon\, \nabla\Phi\cdot\nabla\Phi\, dV$. Because the energy contains the permittivity or permeability of the material, the method also handles iron of finite, field-dependent permeability, which makes it the standard tool for magnetic lenses.
+- **[Boundary elements](wiki:Boundary_element_method) (BEM)**, also called the charge density method. Place unknown charges on the electrode surfaces and choose them so that every electrode is at its voltage. The potential anywhere then follows from Coulomb's law. There is no grid in space, and the potential is smooth everywhere, without jumps from one mesh cell to the next.
 
 For round lenses, all three are used in the two dimensions $(r, z)$.
 A three-dimensional calculation with the same computer resources is far less accurate, and electron optics needs fields accurate enough to place electrons in the image to within a fraction of a nanometer after centimeters of travel.
@@ -114,7 +114,7 @@ A ring of radius $a$ at height $z'$ carrying charge $q$ produces the potential
 m = \frac{4ar}{(r + a)^2 + (z - z')^2},
 :::
 
-where $K$ is the complete elliptic integral of the first kind.
+where $K$ is the [complete elliptic integral](wiki:Elliptic_integral) of the first kind.
 Requiring the potential at the midpoint of every panel to equal its electrode's voltage gives a dense linear system $G\boldsymbol{\sigma} = \mathbf{V}$, in which $G_{ij}$ is the potential at the midpoint of panel $i$ due to unit charge density on panel $j$.
 The diagonal entries need care, because $K(m)$ diverges logarithmically when the point approaches the ring, as it does on the panel itself.
 The solver integrates that logarithm analytically and the rest by Gaussian quadrature.
@@ -163,7 +163,7 @@ The [aberration integrals](#cs-integrals) need $\varphi''''$, and so does non-pa
 Any error in the axial potential is amplified by every derivative we take of it.
 
 @fig_w06_derivatives shows $\varphi''''$ of the einzel lens of [W03](#fem-fields) computed four ways, of which the boundary-element solution gives it in closed form.
-Differencing the finite-difference solution four times gives almost the same curve, because the direct solve leaves an error that varies smoothly along the axis, and smooth errors survive differentiation.
+Differencing the finite-difference solution four times gives almost the same curve, because the direct solve leaves an error that varies smoothly along the axis, and the derivatives of a smooth error stay small.
 Random errors in the samples behave differently, and rounding the samples to 0.01 V, about the precision of a field exported with six significant digits, adds noise that each derivative amplifies by a factor of order $1/h$, so that four derivatives turn a 0.01 V error into an error in $\varphi''''$ almost half the size of $\varphi''''$ itself.
 Iterative solvers stopped at a tolerance, and irregular finite-element meshes, produce the same kind of noise.
 
@@ -183,7 +183,7 @@ For the rounded samples in @fig_w06_derivatives, the spline brings the error dow
 ## Magnetic Lenses with Ideal Iron
 
 In the space between the pole pieces of a magnetic lens there is no current, so the magnetic field is the gradient of a scalar potential, $\mathbf{H} = -\nabla\psi$, and $\psi$ obeys Laplace's equation.
-Ampère's law says that the line integral of $\mathbf{H}$ around the coil equals the current it encloses, $NI$.
+Ampère's law states that the line integral of $\mathbf{H}$ around the coil equals the current it encloses, $NI$.
 If the iron is ideal, with infinite permeability, $\mathbf{H}$ vanishes inside it, so each pole piece is a surface of constant $\psi$, and the two pole pieces differ by $NI$.
 The magnetic problem is then the electrostatic problem with $\pm NI/2$ in place of the electrode voltages, and the same solvers apply.
 The axial field is $B(z) = -\mu_0\, \psi'(z)$.

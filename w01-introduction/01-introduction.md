@@ -25,7 +25,7 @@ By the end of this page, you should be able to:
 (why-electrons)=
 ## Resolution and Wavelength
 
-In 1873, Ernst Abbe showed that an optical microscope cannot resolve details much smaller than
+In 1873, Ernst Abbe showed that the resolution of an optical microscope is [limited by diffraction](wiki:Diffraction-limited_system), so that it cannot resolve details much smaller than
 
 :::{math}
 :label: eq_abbe
@@ -36,7 +36,7 @@ where $\lambda$ is the wavelength of the light, $n$ is the refractive index arou
 With visible light and large numerical-aperture objectives, $n\sin\alpha \approx 1.4$, so $d$ is about 200 nm.
 Imaging finer details requires a shorter wavelength.
 
-In 1924, Louis de Broglie proposed that every particle with momentum $p$ has a wavelength $\lambda = h/p$, where $h$ is Planck's constant.
+In 1924, Louis de Broglie proposed that every particle with momentum $p$ has a [wavelength](wiki:Matter_wave) $\lambda = h/p$, where $h$ is Planck's constant.
 An electron accelerated from rest through a potential $\Phi_0$ has kinetic energy $e\Phi_0$.
 At the voltages used in electron microscopes, tens to hundreds of kilovolts, electrons travel at a large fraction of the speed of light, and we require the relativistic relation between energy and momentum,
 
@@ -45,7 +45,7 @@ At the voltages used in electron microscopes, tens to hundreds of kilovolts, ele
 \lambda = \frac{h}{p} = \frac{h}{\sqrt{2 m e \hat\Phi_0}}, \qquad \hat\Phi_0 = \Phi_0 \left(1 + \frac{e\Phi_0}{2mc^2}\right),
 :::
 
-where $m$ is the rest mass of the electron and $\hat\Phi_0$ is the relativistically corrected potential, which we will use throughout the course.
+where $m$ is the rest mass of the electron and $\hat\Phi_0$ is the relativistically corrected potential, which we use throughout the course.
 
 :::{table}
 :label: table_relativistic
@@ -71,7 +71,7 @@ Later pages show [why round electron lenses are this imperfect](#w05-spherical-a
 ## A Short History of Electron Microscopy
 
 In 1926, Hans Busch showed that the magnetic field of a short coil focuses electrons like a glass lens focuses light.
-In 1931, Max Knoll and Ernst Ruska built the first electron microscope from two magnetic lenses, and by 1933 Ruska's instruments resolved details beyond the reach of light microscopes.
+In 1931, Max Knoll and Ernst Ruska built the first [electron microscope](wiki:Electron_microscope) from two magnetic lenses, and by 1933 Ruska's instruments resolved details beyond the reach of light microscopes.
 Ruska shared the 1986 Nobel Prize in Physics for this work.
 
 In 1936, Otto Scherzer proved that every round electron lens has positive spherical and chromatic aberration, which no round lens design can remove {cite:p}`10.1007/BF01349606`.
@@ -90,14 +90,14 @@ All electron microscopes share the same building blocks:
 - **detectors** for the transmitted or emitted electrons, X-rays, or light.
 
 How they are combined depends on how the image is formed:
-- In a **transmission electron microscope** (TEM), a parallel beam illuminates a thin specimen, and the objective, intermediate, and projector lenses form a magnified image of the specimen on a detector.
+- In a **[transmission electron microscope](wiki:Transmission_electron_microscopy)** (TEM), a parallel beam illuminates a thin specimen, and the objective, intermediate, and projector lenses form a magnified image of the specimen on a detector.
   All pixels are recorded at once, as in a wide-field light microscope.
-- In a **scanning electron microscope** (SEM), the lenses demagnify the source into a small probe, which is scanned across the surface of a bulk specimen.
+- In a **[scanning electron microscope](wiki:Scanning_electron_microscope)** (SEM), the lenses demagnify the source into a small probe, which is scanned across the surface of a bulk specimen.
   Detectors record the secondary and backscattered electrons that leave the surface, one probe position at a time.
-- A **scanning transmission electron microscope** (STEM) also scans a focused probe, but across a thin specimen, and records the electrons transmitted through it.
-  Most modern TEMs can be operated in both TEM and STEM modes, and we will see that the two are related by [reciprocity](#reciprocity).
+- A **[scanning transmission electron microscope](wiki:Scanning_transmission_electron_microscopy)** (STEM) also scans a focused probe, but across a thin specimen, and records the electrons transmitted through it.
+  Most modern TEMs can be operated in both TEM and STEM modes, which are related by [reciprocity](#reciprocity).
 
-The widget below shows the ray paths through an SEM and an S/TEM column, which we will use again in [](#w04-transfer-matrices), once we know how to compute those paths.
+The widget below shows the ray paths through an SEM and an S/TEM column.
 
 :::{anywidget} https://curiousbeams.github.io/em-widgets/observable-notebook.mjs
 {
@@ -125,7 +125,7 @@ where $\tau$ is the dwell time per pixel.
 With a dwell time of 20 µs, a 1024 × 1024 image takes 21 s.
 At 1 nm per pixel, that image covers about 1 µm², and an area of (100 µm)², a typical region of a chip or a tissue section, would take more than two days.
 
-The dwell time cannot simply be reduced, because each pixel needs enough electrons to rise above the shot noise of the beam.
+The dwell time cannot simply be reduced, because each pixel needs enough electrons to rise above the [shot noise](wiki:Shot_noise) of the beam.
 The number of electrons that land on a pixel is $N = I\tau/e$, so a shorter dwell time requires a proportionally larger probe current $I$.
 The current that fits into a probe of a given size is limited by the [brightness](#brightness) of the source, and the [probe size](#w07-probe-size) itself is limited by the lenses.
 
@@ -148,7 +148,7 @@ Diffraction dominates at small angles and the aberrations at large ones, and the
 @fig_w01_probe_size shows this competition for an SEM, in which diffraction favors large angles and the aberrations favor small ones, so there is an optimum.
 At 5 kV, chromatic aberration is the stronger of the two aberrations at the optimum, because the energy spread of the source is a larger fraction of the beam energy.
 Shifting the optimum means changing the lenses, since smaller aberrations allow larger angles, and so smaller probes and more current.
-[W07](#w07-probe-size) gives the formula for each curve, and by then we will be able to compute them for a real column, and in [W10](#w10-aberration-correctors) we will see how correctors change them.
+[W07](#w07-probe-size) gives the formula for each curve, and [W10](#w10-aberration-correctors) shows how correctors change them.
 
 :::{tip} Notebook
 The table and figure on this page are made in [](../notebooks/w01-introduction.ipynb).

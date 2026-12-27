@@ -38,7 +38,7 @@ A single multipole cannot do this, because its field has $n$-fold symmetry, but 
 
 An octupole's field grows as $r^3$, like spherical aberration, but with four-fold symmetry, pushing rays outward along two directions and inward along the two at 45° to them.
 Scherzer proposed in 1947 to use quadrupoles to make the beam astigmatic, so that it passes one octupole as a line along $x$, and another as a line along $y$.
-Each octupole then acts on the rays in one direction only, where its push can be made to oppose the round lens, and a third octupole at a round crossover takes care of what is left.
+Each octupole then acts on the rays in one direction only, where its push can be made to oppose the round lens, and a third octupole at a round crossover corrects what is left.
 Every element has to be aligned and stable to a small fraction of its strength, and a quadrupole–octupole corrector first improved the resolution of a dedicated STEM at the end of the 1990s [@Krivanek_1999].
 
 (thick-hexapole)=
@@ -106,6 +106,5 @@ In a corrected microscope, it is the fifth-order aberrations, and the stability 
 
 Neither corrector changes $C_c$, and correcting it needs elements whose focusing depends on the electron energy in the opposite way to a round lens, such as combinations of electrostatic and magnetic quadrupoles, whose energy dependences differ like those of the deflectors on the [previous page](#w10-deflectors-stigmators), or electron mirrors.
 Such correctors exist, but they are rarer and more complicated than spherical-aberration correctors.
-In [W13](#partial-coherence) we see what limiting the energy spread instead does to the contrast transfer of a TEM.
 
 > Combinations of multipoles can correct what round lenses cannot, and a pair of thick hexapoles, separated by a $-1$ transfer, leaves only a round, negative spherical aberration that cancels the objective's.

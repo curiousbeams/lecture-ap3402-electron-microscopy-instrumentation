@@ -11,8 +11,8 @@ numbering:
 ---
 
 On the [previous page](#w13-wave-aberrations), a probe-forming lens focused a wave to a point.
-In a TEM, the objective lens images a specimen lit by a plane wave instead, and its aberrations decide which details of the specimen show up in the image, and with which sign.
-This page derives the contrast transfer function (CTF) of a weak phase object and the envelopes that limit it.
+In a TEM, the objective lens images a specimen lit by a plane wave instead, and its aberrations determine which details of the specimen appear in the image, and with which sign.
+This page derives the [contrast transfer function](wiki:Contrast_transfer_function) (CTF) of a weak phase object and the envelopes that limit it.
 The [imaging basics appendix](#background-ctf) has the short version, in the notation of Jacob and Arjen's book.
 
 :::{admonition} Learning objectives
@@ -55,7 +55,7 @@ The Fourier transform of the image intensity is then
 I(\mathbf{k}) = \delta(\mathbf{k}) + 2\,\phi(\mathbf{k}) \sin\chi(\mathbf{k}).
 :::
 
-The **contrast transfer function** $\sin\chi$ says how strongly, and with which sign, each spatial frequency of the specimen's phase appears in the image.
+The **contrast transfer function** $\sin\chi$ describes how strongly, and with which sign, each spatial frequency of the specimen's phase appears in the image.
 Where $\sin\chi < 0$, a positive phase shift, such as that of an atom, makes the image darker, so atoms are dark on a bright background.
 Where it is positive, they are bright, and where it is zero, that spatial frequency is missing from the image.
 Terms that are odd in $\mathbf{k}$, such as axial coma, leave $\sin\chi$ to the even terms and multiply the transfer by $e^{-i\chi_\mathrm{odd}}$, which shifts each spatial frequency in the image without changing its strength.
@@ -67,7 +67,7 @@ A thin amorphous film, such as the carbon that supports most specimens, has a ph
 The power spectrum of its image, the **diffractogram**, is then $|\phi(\mathbf{k})|^2$ times $\sin^2\chi$, which gives bright rings where the transfer is strong, separated by dark rings at the zeros of $\sin\chi$.
 These are the Thon rings of @fig_w13_thon, which we simulated by imaging random films through @eq_image_wave and averaging their diffractograms.
 Their radii give the defocus and $C_{30}$, and astigmatism makes them elliptical.
-Microscopists use them to focus and stigmate, and in [W14](#coma-free-alignment) we use them to measure aberrations.
+Microscopists use them to focus and stigmate, and to measure aberrations ([](#coma-free-alignment)).
 
 :::{figure} #fig-w13-thon
 :label: fig_w13_thon
@@ -105,7 +105,7 @@ Where $\chi$ changes quickly with the spread, the oscillations of $\sin\chi$ was
 In the quasi-coherent approximation, both effects appear as envelopes that multiply the CTF, $\sin\chi \to E_t E_s \sin\chi$ {cite:p}`10.1007/978-1-4419-6533-2`.
 
 **Energy spread.**
-Through chromatic aberration, an electron with the relative energy deviation $\delta$ sees a different defocus.
+Through chromatic aberration, an electron with the relative energy deviation $\delta$ is imaged with a different defocus.
 In [W12](#fitting-chromatic) we fitted this directly, and the specimen-side defocus changes by $\kappa C_c\,\delta$, which is `C10_d1` divided by $|M|$, with $\kappa = \gamma/(1 + e\Phi_0/2mc^2)$ from [W05](#chromatic-aberration), 1.23 at 300 kV.
 An energy spread with standard deviation $\sigma_E$ at the beam energy $E$ therefore spreads the focus by
 

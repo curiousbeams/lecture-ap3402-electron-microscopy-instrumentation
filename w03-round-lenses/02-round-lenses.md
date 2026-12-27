@@ -11,7 +11,7 @@ numbering:
 ---
 
 The [previous page](#w03-laplace-expansion) gave the field near the axis of a round lens.
-This page shows how electrostatic and magnetic lenses use that field to focus a beam, and compares the two kinds.
+This page shows how [electrostatic](wiki:Electrostatic_lens) and [magnetic lenses](wiki:Magnetic_lens) use that field to focus a beam, and compares the two kinds.
 
 :::{admonition} Learning objectives
 :class: tip
@@ -27,7 +27,7 @@ By the end of this page, you should be able to:
 (round-lenses)=
 ## The Ideal Lens
 
-An ideal thin lens bends every ray toward the axis by an angle proportional to its distance from the axis:
+An ideal [thin lens](wiki:Thin_lens) bends every ray toward the axis by an angle proportional to its distance from the axis:
 
 :::{math}
 :label: eq_thin_lens_kick
@@ -43,8 +43,8 @@ All rays entering parallel to the axis then cross it at the same distance $f$ be
 :::
 
 where $M$ is the lateral magnification.
-An electron is deflected only by the Lorentz force, $\mathbf{F} = -e\left(\mathbf{E} + \mathbf{v}\times\mathbf{B}\right)$.
-A lens therefore needs an $\mathbf{E}$ or $\mathbf{B}$ for which the force is directed toward the axis and grows linearly with $r$, for rays at every azimuth.
+An electron is deflected by the [Lorentz force](wiki:Lorentz_force), $\mathbf{F} = -e\left(\mathbf{E} + \mathbf{v}\times\mathbf{B}\right)$.
+Focusing therefore requires an $\mathbf{E}$ or $\mathbf{B}$ for which the force is directed toward the axis and grows linearly with $r$, for rays at every azimuth.
 
 (electrostatic-lenses)=
 ## Electrostatic Lenses
@@ -65,15 +65,25 @@ Adding more plates around the axis does not help much either, because we need a 
 ### Focusing by Round Electrodes
 
 In [](#analytical-expansion) we found that near the axis of any round electrode arrangement, the radial field is $E_r = \tfrac{r}{2}\varphi''(z)$.
-It is linear in $r$ and the same at every azimuth, as a lens requires.
+It is linear in $r$ and the same at every azimuth, as @eq_thin_lens_kick requires.
 
 However, $E_r$ is only non-zero where $\varphi''(z) \neq 0$, so the axial potential must change along the axis.
 By Gauss's law, a field that converges radially somewhere must be accompanied by a change of $E_z$.
 
-> A round electrostatic lens always accelerates or decelerates the beam on its way through, and conversely every acceleration or deceleration acts as a lens.
+> A round electrostatic lens always accelerates or decelerates an electron beam, and conversely every acceleration or deceleration acts as a lens.
 
 (classic-geometries)=
 ### Electrode Geometries
+
+@fig_w03_electrodes shows the three basic geometries, with their equipotentials and paraxial rays computed with the ring-charge solver of [](#boundary-elements).
+
+:::{figure} ../figures/w03_electrode_geometries.svg
+:label: fig_w03_electrodes
+Equipotentials (orange) and paraxial rays (green) of three electrostatic lenses (gray).
+Top: a single aperture followed by an accelerating field up to a mesh.
+Middle: an immersion lens with $\Phi_2 = 6\,\Phi_1$.
+Bottom: a decelerating einzel lens with $\Phi_2 = 0.15\,\Phi_1$.
+:::
 
 **Single-aperture lens.**
 A plate with a round hole, with field $E_1$ on one side and $E_2$ on the other, is a thin lens with the focal length found by Davisson and Calbick in 1932 [@10.1103/PhysRev.42.580],
@@ -83,18 +93,17 @@ A plate with a round hole, with field $E_1$ on one side and $E_2$ on the other, 
 f = \frac{4 \Phi}{E_1 - E_2},
 :::
 
-where $\Phi$ is the potential of the plate relative to the cathode.
-For example, an electrode at $\Phi$ = 1 kV with $E_1$ = 1 kV/mm on one side and no field on the other has $f$ = 4 mm.
-Every extraction electrode of an electron gun is such a lens.
+where $E_1$ and $E_2$ are the axial fields $E_z$ before and after the plate, and $\Phi$ is the potential of the plate relative to the cathode.
+For example, an electrode at $\Phi$ = 1 kV with a field of 1 kV/mm on one side and none on the other has a focal length of 4 mm.
+The lens converges if the field accelerates the beam after the plate, as in @fig_w03_electrodes, and diverges if it accelerates the beam before the plate, as at the anode of an electron gun.
 
 **Immersion lens.**
 Two coaxial tubes or apertures at different potentials, so that the beam leaves with a different energy than it entered with.
-The two-tube lens is one of the few geometries with an exact solution, and we will use it in [W06](#w06-field-solvers) to test our field solvers.
+The two-tube lens is one of the few geometries for which the potential is known exactly.
 
 **Einzel (unipotential) lens.**
 Three electrodes, with the two outer ones at the same potential and the middle one at a different potential, as in @fig_w03_einzel, so the beam leaves with the energy it entered with.
-The middle electrode can be more negative (decelerating mode) or more positive (accelerating mode) than the outer ones, and in both cases the lens converges.
-We will prove in [W04](#paraxial-always-positive), after deriving the paraxial ray equation, that an electrostatic lens between two field-free regions is always a positive lens.
+The middle electrode can be more negative (decelerating mode) or more positive (accelerating mode) than the outer ones, and in both cases the lens converges, because an electrostatic lens between two field-free regions is always a positive lens ([](#paraxial-always-positive)).
 
 A convenient analytical model of the einzel lens is Schiske's potential,
 
@@ -103,11 +112,16 @@ A convenient analytical model of the einzel lens is Schiske's potential,
 \varphi(z) = \Phi_0 \left( 1 - \frac{k^2}{1 + z^2/a^2} \right),
 :::
 
-with $\Phi_0$ the potential outside the lens, $a$ the half-width of the field, and $k^2 < 1$ setting how deeply the potential dips.
+with $\Phi_0$ the potential outside the lens, $a$ the half-width of the field, and $k^2 < 1$ setting how deeply the potential dips (@fig_w03_schiske).
+
+:::{figure} ../figures/w03_schiske_field.svg
+:label: fig_w03_schiske
+Schiske's model of the axial potential of an einzel lens, @eq_schiske, for three depths $k^2$, with the half-width $a$ at which the dip is half as deep.
+:::
 
 ### Aberrations of Electrostatic Lenses
 
-Lenses are judged by their aberrations, chiefly the spherical aberration coefficient $C_s$ and the chromatic aberration coefficient $C_c$, which we will define properly in [](#w05-spherical-aberration).
+We compare lenses by their aberrations, chiefly the spherical aberration coefficient $C_s$ and the chromatic aberration coefficient $C_c$ (defined in [](#w05-spherical-aberration)).
 For an einzel lens with a focal length of a few times the electrode spacing $d$, the course reader compares three electrode shapes adjusted to the same $f/d = 2.5$, listed in @table_einzel_shapes.
 
 :::{table}
@@ -132,20 +146,26 @@ The best electrostatic lenses have $C_s$ of several focal lengths, which is one 
 
 ### An Electron in a Uniform Field
 
-An electron moving perpendicular to a uniform field $B$ circles at the cyclotron frequency $\omega_c = eB/m$ with radius $r_c = mv_\perp/(eB)$.
+An electron moving perpendicular to a uniform field $B$ circles at the [cyclotron frequency](wiki:Cyclotron_motion) $\omega_c = eB/m$ with radius $r_c = mv_\perp/(eB)$.
 With a forward velocity $v_z$ added, it follows a helix and returns to the axis after one period $2\pi m/(eB)$, a distance $2\pi m v_z/(eB)$ downstream.
-Every electron leaving an on-axis point returns to the axis at the same place, whatever its angle, so a long uniform field forms an image with unit magnification.
+Every electron leaving an on-axis point returns to the axis at the same place, whatever its angle (@fig_w03_uniform_field), so a long uniform field forms an image with unit magnification.
+
+:::{figure} ../figures/w03_uniform_field.svg
+:label: fig_w03_uniform_field
+Electrons that leave an on-axis point at the same angle to a uniform field $B$, in five directions.
+Seen along $z$ (right), each circles through the axis, and all return to it after every cyclotron period, a distance $2\pi m v_z/eB$ apart.
+:::
 
 ### Coils and Pole Pieces
 
 A coil alone gives a weak and spread-out field, so real lenses enclose the coil in iron, which guides the flux to a narrow gap of width $S$ between two pole pieces.
-By Ampère's law, $\oint \mathbf{H}\cdot d\mathbf{l} = NI$, and since $H$ is small in the iron, nearly all of the excitation $NI$ drops across the gap:
+By [Ampère's law](wiki:Ampère's_circuital_law), $\oint \mathbf{H}\cdot d\mathbf{l} = NI$, and since $H$ is small in the iron, nearly all of the excitation $NI$ drops across the gap:
 
 $$
 B_\text{gap} \approx \frac{\mu_0 N I}{S}.
 $$
 
-The field leaks out of the gap into the bore and has a bell-shaped axial profile, which we model with Glaser's field,
+The field leaks out of the gap into the bore and has a bell-shaped axial profile (@fig_w03_magnetic_lens), which we model with Glaser's field,
 
 :::{math}
 :label: eq_glaser
@@ -153,7 +173,13 @@ B(z) = \frac{B_0}{1 + z^2/a^2},
 :::
 
 with $B_0$ the peak field and $a$ the half-width at half maximum.
-Iron saturates at about 2 T, which limits $B_0$.
+Iron [saturates](wiki:Saturation_(magnetic)) at about 2 T, which limits $B_0$.
+
+:::{figure} ../figures/w03_magnetic_lens.svg
+:label: fig_w03_magnetic_lens
+Top: half a cross-section of a magnetic lens, with the coil (orange) in an iron yoke (gray) whose pole pieces leave a gap $S$ at the bore of radius $R$, and field lines (blue) computed for ideal iron.
+Bottom: Glaser's model of the axial field, @eq_glaser, with the half-width $a$ of the computed field.
+:::
 
 (magnetic-focusing)=
 ### Focusing in a Magnetic Lens
@@ -163,7 +189,7 @@ The force $-e\,\mathbf{v}\times\mathbf{B}$ from $v_z$ and $B_r$ is azimuthal, so
 Once it rotates, the force from its azimuthal velocity and $B_z$ points toward the axis.
 The radial force is therefore second order in the field, which is why a magnetic lens focuses whatever the sign of $B$.
 
-We derive the paraxial ray equation properly in [W04](#paraxial-magnetic), and in a frame rotating with the electron it reads
+In a frame that rotates about the axis with the electron, the paraxial ray equation reads
 
 :::{math}
 :label: eq_paraxial_magnetic_preview
@@ -173,14 +199,14 @@ r''(z) + \frac{\eta^2 B^2(z)}{4\hat\Phi_0}\, r(z) = 0,
 
 where $\hat\Phi_0 = \Phi_0 \left(1 + e\Phi_0/2mc^2\right)$ is the relativistically corrected beam potential, which at 200 kV is 20% larger than $\Phi_0$.
 For a weak lens the ray height barely changes inside the field, and integrating @eq_paraxial_magnetic_preview once gives the change of slope, which by @eq_thin_lens_kick is $-r/f$.
-This is Busch's thin-lens formula,
+This is the thin-lens formula of [Busch](wiki:Hans_Busch),
 
 :::{math}
 :label: eq_busch
 \frac{1}{f} = \frac{\eta^2}{4\hat\Phi_0} \int_{-\infty}^{\infty} B^2(z)\, dz.
 :::
 
-The image is rotated by the angle through which the frame turns,
+The frame turns at the [Larmor frequency](wiki:Larmor_precession), half the cyclotron frequency, and the angle through which it turns in the lens is the **Larmor rotation** of the image,
 
 :::{math}
 :label: eq_larmor_angle_preview
@@ -206,12 +232,13 @@ system.larmor_angle(lens.z_start, lens.z_end, voltage=200e3)
 
 :::{figure} #fig-w03-glaser-focal-length
 :label: fig_w03_glaser_focal_length
-Left: focal length of a Glaser lens against its strength $k^2$, from Busch's thin-lens formula (dashed), the exact paraxial solution (line), and `em-ray-tracer` (dots).
-Right: total image rotation against $k$, slightly below $\pi k$ because `em-ray-tracer` cuts the field's slowly decaying tails.
+Top: the ray that enters a Glaser field (gray) parallel to the axis, for three strengths, traced with `em-ray-tracer` in the rotating frame.
+Bottom: focal length against $k^2$ from Busch's formula (dashed), the exact solution (line), and `em-ray-tracer` (dots), and image rotation against $k$.
 :::
 
-For weak lenses ($k^2 \lesssim 0.1$) all three agree, but for stronger lenses Busch's formula underestimates the focal length, because the ray height changes inside the field and the thin-lens assumption fails.
-Beyond $k^2 \approx 1$, the focal length grows again, which [W04](#cardinal-elements) explains by distinguishing the focal length seen from outside the lens from the one inside it.
+For weak lenses ($k^2 \lesssim 0.1$) all three agree, but for stronger lenses Busch's formula underestimates the focal length, because the ray height changes inside the field (top of @fig_w03_glaser_focal_length) and the thin-lens assumption fails.
+Beyond $k^2 \approx 1$, the focal length grows again, because the ray crosses the axis inside the field, and the rest of the field bends it back toward the axis, so that it leaves the lens at a smaller angle.
+The traced rotation is slightly below $\pi k$, because `em-ray-tracer` cuts off the slowly decaying tails of the Glaser field.
 
 ### Advantages of Magnetic Lenses
 
@@ -220,7 +247,7 @@ Beyond $k^2 \approx 1$, the focal length grows again, which [W04](#cardinal-elem
 - **No high voltage near the beam.** The excitation is a current outside the vacuum, and the beam energy does not change.
 
 Magnetic lenses do not scale down well, because shrinking a lens by a factor $s$ at a fixed peak field needs $NI \propto s$, so the current density in the coil grows as $1/s$ and the coil overheats.
-Electrostatic lenses scale the other way, which is why they return in miniaturized and multi-beam columns ([W15](#w15-scaling)).
+Electrostatic lenses scale the other way, which is why miniaturized and multi-beam columns are built with electrostatic lenses ([](#w15-scaling)).
 
 (lens-widget)=
 ## Interactive Paraxial Rays

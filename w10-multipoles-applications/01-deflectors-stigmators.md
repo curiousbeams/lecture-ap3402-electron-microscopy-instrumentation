@@ -35,7 +35,7 @@ Fast scanning at low energies is therefore usually done electrostatically, and d
 
 Both kinds deflect slower electrons more, and for a relative energy deviation $\delta = \Delta U/U$, the deflection changes by $-\delta\,\alpha$ for an electrostatic deflector and by $-\delta\,\alpha/2$ for a magnetic one, at low energies.
 A deflected beam with an energy spread is therefore smeared out along the deflection.
-A Wien filter puts both fields in the same place, set so that their deflections cancel at the nominal energy.
+A [Wien filter](wiki:Wien_filter) puts both fields in the same place, set so that their deflections cancel at the nominal energy.
 Their dispersions do not cancel, so the filter disperses the beam by energy while letting the nominal energy through undeflected.
 
 (double-deflection)=
@@ -70,7 +70,7 @@ Right: two deflectors with the pivot in the objective.
 
 A lens whose bore is slightly elliptical, or whose pole pieces are slightly magnetized in one direction, is a round lens plus a weak quadrupole.
 That quadrupole focuses one plane a little more strongly than the other, so a point is imaged into two short lines at right angles, one at each of two foci, with a round disc of least confusion between them.
-This is two-fold astigmatism, $A_1$, or $C_{12}$ in the notation we use from [W12](#notation-crosswalk) on.
+This is two-fold astigmatism, $A_1$, or $C_{12}$ in the notation of the [notation appendix](#notation).
 For a good objective, the astigmatism from machining is of order a micrometer, which is far too much for atomic resolution.
 
 A stigmator cancels it with a quadrupole of the same strength and the opposite orientation.
@@ -80,7 +80,7 @@ Their two strengths set the real and imaginary parts of the correction.
 (stigmating-with-ert)=
 ## Stigmating with `em-ray-tracer`
 
-`em-ray-tracer` can do the stigmation for us, as in @fig_w10_stigmator, where a Glaser objective images a point, and a weak thin quadrupole above it plays the role of the out-of-round bore.
+`em-ray-tracer` can do the stigmation for us, as in @fig_w10_stigmator, where a Glaser objective images a point, and a weak thin quadrupole above it represents the out-of-round bore.
 At the image, this adds $|C_{12}|$ = 192 µm, referred to the object side, and 57 µm on the image side.
 The top row shows the line foci and the round disc between them.
 A second thin quadrupole, the stigmator, starts almost switched off.
@@ -95,6 +95,6 @@ Spots of a Glaser objective with an out-of-round defect, at the image and at the
 The stigmator sits at a different height than the defect, so it needs a different strength, here $-6.48~\mathrm{m^{-1}}$ against the defect's $2.0~\mathrm{m^{-1}}$.
 The two crossed quadrupoles also form a weak [doublet](#quadrupole-doublet), which focuses in both planes, so the image moves by 1.6 µm and the focus has to be readjusted.
 On a microscope, the operator does the same by eye, adjusting the two stigmator controls and the focus until the image is sharp.
-[W14](#ronchigram-measurement) shows how the astigmatism can be measured, and so corrected automatically.
+Astigmatism can also be measured from the image, and then corrected automatically ([](#ronchigram-measurement)).
 
 > A deflector tilts the beam, and a pair of them sets the point about which it tilts, while a stigmator is a quadrupole of adjustable strength and orientation that cancels the astigmatism of an imperfect lens.

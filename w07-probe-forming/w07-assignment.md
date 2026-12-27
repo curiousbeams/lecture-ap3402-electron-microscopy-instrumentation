@@ -60,5 +60,5 @@ The objective has target-side coefficients $C_s = C_c$ = 5 mm, the final beam en
 1. Find the best half-angle and the probe size, first without and then with the gun lens, using @eq_gun_lens. Which contribution dominates, and what is the source-to-probe magnification?
 2. Derive @eq_gun_lens from the Helmholtz–Lagrange relation, @eq_helmholtz_lagrange.
 3. Replace the source by a cold field emitter with $d_v$ = 2 nm, $B_r = 10^9~\mathrm{A\,m^{-2}\,sr^{-1}\,V^{-1}}$, and an FW50 energy spread of 0.3 eV, behind the same gun lens. How much smaller is the probe at 100 pA? Above which current does the gun lens add more than 10% to the probe size?
-4. Keep the Schottky source and change the final beam energy to 1 keV and to 30 keV, with the same lenses. Plot the probe size at 100 pA against the beam energy. In [W08](#probe-ee) we will add the Coulomb interactions in the column to this calculation.
+4. Keep the Schottky source and change the final beam energy to 1 keV and to 30 keV, with the same lenses. Plot the probe size at 100 pA against the beam energy.
 ::::

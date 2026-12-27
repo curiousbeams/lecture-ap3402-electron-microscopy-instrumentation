@@ -7,7 +7,7 @@ numbering:
 
 In this course, you will learn the physics of electron microscopy instrumentation: how electrons are emitted, how electric and magnetic fields focus and deflect them, what limits the sharpness of the probe or image, and how modern instruments correct these limits.
 
-The lecture notes derive the physics and the mathematics, and browser-based interactive widgets let you change the fields, lenses, and aberrations of the examples and see the effect.
+The lecture notes derive the physics and the mathematics, and interactive widgets in the browser show how the examples change with their fields, lenses, and aberrations.
 For numerical implementations and the computational assignments, we will use the open-source ray tracer [`em-ray-tracer`](https://github.com/curiousbeams/em-ray-tracer).
 
 :::::{tab-set}

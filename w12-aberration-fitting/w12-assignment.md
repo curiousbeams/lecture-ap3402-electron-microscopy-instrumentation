@@ -21,7 +21,7 @@ It provides the Glaser and Schiske lenses of [W11](#w11-fitting-field-aberration
 :label: ex_w12_notation
 
 1. Use @eq_four_index_deviation to write out the deviations of the terms $0\,2\,0\,0$, $1\,2\,0\,0$, and $0\,2\,2\,0$, and show that $1\,2\,1\,0$ gives the coma of @eq_seidel_deviation with its two tied terms.
-2. Show that when both $\omega$ and $w$ turn by $\phi$, the two parts of the deviation of a term turn by $(1 + \nu)\phi$ and $(1 - \nu)\phi$, with $\nu = (j - k) + (l - m)$, and derive the rule for the terms a round lens allows.
+2. Show that when both $\omega$ and $w$ turn by $\phi$, the two parts of the deviation of a term turn by $(1 + \nu)\phi$ and $(1 - \nu)\phi$, with $\nu = (j - k) + (l - m)$, and derive the rule for the terms that rotational symmetry allows.
 3. How many terms, and how many real parameters, does a full basis have up to orders 1, 2, and 3? How many of them does a round lens allow at each order? Check your counts with `len(AberrationBasis.full(n))`.
 4. A TEM objective has $C_{30}$ = 1.2 mm, two-fold astigmatism $C_{12}$ = 5 nm at $\phi_{12}$ = 30°, and axial coma $C_{21}$ = 200 nm at $\phi_{21}$ = 120°. Write each as a complex four-index coefficient, as `em-ray-tracer`'s `full` basis would report it.
 ::::
@@ -34,7 +34,7 @@ It provides the Glaser and Schiske lenses of [W11](#w11-fitting-field-aberration
 1. Fit `AberrationBasis.full(3)` to the Glaser lens with the bundle of [W11](#fitting-field-aberrations) (`rings`) and read the error. Which terms can the bundle not separate? Show why, from the positions of its object points.
 2. Fit the `sunflower` bundle about its mean and about the axis. List the terms that appear only about the mean, and estimate the size of the spurious axial coma from the coma coefficient of [W11](#fitting-field-aberrations) and the distance of the centroid from the axis. Compare with the fit.
 3. Reproduce @fig_w12_leakage and add a seventh-order basis. Up to which aperture does the third-order fit give $C_{30}$ to 0.1 %? And the fifth-order fit?
-4. Fit the `grid` bundle about the axis. Which terms that a round lens forbids look significant, and what do they have in common? Explain with the symmetry of the grid.
+4. Fit the `grid` bundle about the axis. Which terms that rotational symmetry forbids appear significant, and what do they have in common? Explain with the symmetry of the grid.
 ::::
 
 ::::{exercise} A misaligned objective

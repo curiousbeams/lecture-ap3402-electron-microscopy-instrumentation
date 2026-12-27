@@ -10,7 +10,7 @@ numbering:
     start: 4
 ---
 
-On the [previous page](#w09-multipole-fields) we saw that a quadrupole has a field that grows linearly with the distance from the axis, like a lens, but focuses in one plane while it defocuses in the other.
+On the [previous page](#w09-multipole-fields) we saw that a [quadrupole](wiki:Quadrupole_magnet) has a field that grows linearly with the distance from the axis, like a lens, but focuses in one plane while it defocuses in the other.
 Here we work out its first-order optics, check it with `em-ray-tracer`, and see how two quadrupoles together can focus in both planes.
 
 :::{admonition} Learning objectives
@@ -103,6 +103,6 @@ In the other plane, the ray reaches the second one further out, where its focusi
 This is the principle of strong focusing that keeps the beams of particle accelerators together.
 
 The two planes still focus at different distances and with different magnifications, so a doublet makes a stretched, astigmatic image of a point.
-Three or four quadrupoles, set up symmetrically, can make the image round, and next week we see how such quadrupole multiplets, together with octupoles or hexapoles, correct the aberrations of round lenses.
+Three or four quadrupoles, set up symmetrically, can make the image round, and such quadrupole multiplets, together with octupoles or hexapoles, correct the aberrations of round lenses ([](#w10-aberration-correctors)).
 
 > A quadrupole is a lens that focuses in one plane and defocuses in the other, with a power that grows linearly with its field, and pairs and multiplets of quadrupoles focus in both planes.

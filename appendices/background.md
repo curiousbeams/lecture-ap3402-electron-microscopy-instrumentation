@@ -68,7 +68,7 @@ d = \frac{\lambda}{2 n \sin\alpha},
 $$
 
 with $n\sin\alpha$ the numerical aperture.
-The Rayleigh criterion, in which the maximum of one Airy pattern falls on the first zero of the other, gives the slightly larger $0.61\lambda/(n\sin\alpha)$.
+The [Rayleigh criterion](wiki:Angular_resolution), in which the maximum of one Airy pattern falls on the first zero of the other, gives the slightly larger $0.61\lambda/(n\sin\alpha)$.
 Which of the two applies in practice depends on how small a dip between two peaks can be detected in the presence of noise.
 For visible light, $d$ is a few hundred nanometers.
 
@@ -120,7 +120,7 @@ They also separate the column into sections that can be pumped to different vacu
 
 A few practical points recur throughout the course.
 
-- **Dwell time and pixel size.** The beam sweeps continuously, and the time over which the detector integrates the signal for one pixel is the dwell time. The pixel size is not the resolution, and by the Nyquist criterion the pixel should be at most half the smallest feature to be resolved, and pixels much smaller than half the probe add measurement time but no information.
+- **Dwell time and pixel size.** The beam sweeps continuously, and the time over which the detector integrates the signal for one pixel is the dwell time. The pixel size is not the resolution, and by the [Nyquist criterion](wiki:Nyquist–Shannon_sampling_theorem) the pixel should be at most half the smallest feature to be resolved, and pixels much smaller than half the probe add measurement time but no information.
 - **Current and probe size.** More current shortens the dwell time, but it makes the probe larger, both through the source contribution ([W02](#brightness), [W07](#probe-contributions)) and through Coulomb interactions between the electrons, which spread the beam sideways and increase its energy spread ([W08](#w08-coulomb-interactions)).
 - **Depth of field.** The small angles of an electron probe give a large depth of field, which is why SEM images of rough objects look sharp from front to back.
 - **Astigmatism.** A lens whose field is not perfectly round focuses more strongly in one direction than in the perpendicular one. Through focus, the probe is first a line in one direction and then in the other. Stigmators, quadrupole fields that add an astigmatism of their own, correct it ([W10](#astigmatism-stigmators)).
@@ -139,7 +139,7 @@ These interactions produce the signals that microscopes detect:
 
 - **Transmitted and elastically scattered electrons** leave a thin specimen at the bottom. Unlike inelastically scattered electrons, they keep their phase relation with the incident wave, so they can interfere and form phase-contrast images and diffraction patterns.
 - **Backscattered electrons** (BSE) are beam electrons that leave through the top surface after scattering through more than 90°. Their yield increases with atomic number, which gives compositional contrast, and they come from a depth set by the interaction volume.
-- **Secondary electrons** (SE) are specimen electrons knocked loose by inelastic scattering, with energies below 50 eV and mostly below a few eV. They escape only from the top few nanometers, which makes them sensitive to the topography of the surface. They are collected by an Everhart–Thornley detector, or pulled up through the objective lens to an in-lens detector.
+- **Secondary electrons** (SE) are specimen electrons knocked loose by inelastic scattering, with energies below 50 eV and mostly below a few eV. They escape only from the top few nanometers, which makes them sensitive to the topography of the surface. They are collected by an [Everhart–Thornley detector](wiki:Everhart–Thornley_detector), or pulled up through the objective lens to an in-lens detector.
 - **Characteristic X-rays** are emitted when an inner-shell vacancy is filled. Their energies identify the elements in the specimen, which is the basis of energy-dispersive X-ray spectroscopy (EDX). Braking radiation (bremsstrahlung) adds a continuous background. **Auger electrons** and **cathodoluminescence** come from related relaxation processes.
 
 Inelastic scattering also deposits energy in the specimen, which can break chemical bonds, heat the specimen, or at high energy displace atoms directly (beam damage).
@@ -185,7 +185,7 @@ Four properties are used throughout this course:
 
 - **Shift.** Shifting a signal changes only the phases of its transform, not its amplitudes.
 - **Scaling.** A narrow feature has a wide transform, and vice versa.
-- **Convolution.** The image of an object is its convolution with the PSF, and the convolution theorem turns this into a product: $\hat g = \hat f\, \hat h$. The transform of the PSF is the **transfer function**, which says how strongly each spatial frequency reaches the image.
+- **Convolution.** The image of an object is its convolution with the PSF, and the [convolution theorem](wiki:Convolution_theorem) turns this into a product: $\hat g = \hat f\, \hat h$. The transform of the PSF is the **transfer function**, which describes how strongly each spatial frequency reaches the image.
 - **Sampling.** A signal sampled with pixel size $\Delta x$ can only represent frequencies up to the Nyquist frequency $1/(2\Delta x)$. Higher frequencies are not lost but reappear at lower ones (aliasing).
 
 Read more in the book: [Essentials of Fourier analysis](https://interactivetextbooks.tudelft.nl/basic-principles-of-biological-electron-microscopy/content/11_fourier-transform.html).

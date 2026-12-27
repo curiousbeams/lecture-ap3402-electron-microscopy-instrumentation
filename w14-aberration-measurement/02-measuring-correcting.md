@@ -80,7 +80,7 @@ In the assignment, the stigmated two-fold astigmatism falls from 8 nm to 0.1 nm 
 
 A TEM objective images with parallel illumination, and its residual axial coma depends on the direction of that illumination.
 In [W12](#parasitic-aberrations) we saw that tilting a lens adds axial coma, and tilting the beam does the same.
-Tilting the illumination by a small complex angle $\tau$ moves the point about which the specimen sees the aberration function, from $\omega = 0$ to $\omega = \tau$.
+Tilting the illumination by a small complex angle $\tau$ moves the point about which the aberration function is expanded at the specimen, from $\omega = 0$ to $\omega = \tau$.
 Expanding $W(\omega + \tau)$ in $\omega$ gives new coefficients, among them
 
 :::{math}

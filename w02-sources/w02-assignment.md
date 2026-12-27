@@ -14,7 +14,7 @@ Start from the [starter notebook](../notebooks/w02-assignment-starter.ipynb), wh
 
 :::
 
-The double-slit exercise is adapted from a problem we wrote for PION, based on the experiment of Frabboni, Gazzadi, and Pozzi {cite:p}`10.1063/1.2962987`.
+The double-slit exercise is adapted from a problem we wrote for PION 2026, based on the experiment of Frabboni, Gazzadi, and Pozzi {cite:p}`10.1063/1.2962987`.
 
 ## Derivations
 

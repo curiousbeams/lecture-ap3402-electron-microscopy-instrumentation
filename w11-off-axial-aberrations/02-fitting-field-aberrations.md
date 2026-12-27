@@ -161,7 +161,7 @@ Each aberration can be dealt with in its own way.
 
 In a multi-beam SEM, the beams pass the objective side by side, at fixed distances from its axis, so the outer beams set how many beams the objective can take and how far apart they can be.
 
-> Spherical aberration limits the image near the axis, and the off-axial aberrations take over at a distance set by the aperture. Field curvature and astigmatism can be refocused and stigmated with the scan, distortion can be calibrated, but coma has to be kept small by design.
+> Spherical aberration limits the image near the axis, and the off-axial aberrations dominate beyond a distance set by the aperture. Field curvature and astigmatism can be refocused and stigmated with the scan, distortion can be calibrated, but coma has to be kept small by design.
 
 (off-axial-chromatic)=
 ## Chromatic Aberrations off the Axis

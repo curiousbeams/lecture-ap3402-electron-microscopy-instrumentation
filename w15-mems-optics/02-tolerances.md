@@ -14,7 +14,7 @@ The [previous page](#w15-scaling) found that a small electrostatic lens has smal
 In MEMS fabrication, the shape of each electrode is defined by lithography, much more precisely than the micrometer scale of the lens, and its thickness is that of the wafer, which comes in a few standard values, such as 300 µm and 525 µm.
 Assembly is less precise, because the wafers are made separately and stacked, so each electrode is only as well aligned to the next as the stacking allows.
 {cite:t}`10.48550/arXiv.2606.09423` made it a design requirement that their monochromator could be assembled by passive alignment, with mating features rather than adjustment {cite:p}`10.1109/JMEMS.2003.820289`, accurate to 10 µm.
-This page asks how large such errors may be for the lens of the previous page, and borrows their method for adding up tolerances.
+This page estimates how large such errors may be for the lens of the previous page, with their method for adding up tolerances.
 
 :::{admonition} Learning objectives
 :class: tip
@@ -108,7 +108,7 @@ At $R$ = 200 µm, the probe of the previous page is 5.0 nm at 6.8 mrad, so $b$ =
 - **for the 2 mm lens at 1 kV**, with a 15.7 nm probe at 2.2 mrad, $T_\mathrm{worst}$ = 39 µm and $T_\mathrm{random}$ = 63 µm.
 
 The tolerance grows as $R^{3/2}$, because the coma per micrometer is the same at both sizes, but the larger lens works at a smaller angle, $\alpha^2 \propto 1/R$, and with a larger probe, $b \propto \sqrt{R}$.
-A 2 mm lens can be machined and aligned to tens of micrometers, but the MEMS lens needs its electrodes aligned to about a micrometer, unless the column can tilt the beam to correct the coma.
+A 2 mm lens can be machined and aligned to tens of micrometers, but the MEMS lens needs its electrodes aligned to about a micrometer, unless the beam can be tilted to correct the coma.
 
 (voltage-tolerances)=
 ## Voltage Stability

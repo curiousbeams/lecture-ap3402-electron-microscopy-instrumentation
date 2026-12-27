@@ -30,13 +30,13 @@ A probe-forming column has three parts.
 - **The condenser lenses**, which image the source onto the target with a magnification $M$, usually much smaller than one. Changing their strength changes $M$ and, at a fixed angle, the current.
 - **The final lens**, the objective, with an aperture that limits the half-angle $\alpha$ of the beam at the target. Its aberration coefficients $C_s$ and $C_c$, referred to the target side, set the blur.
 
-The [electron-column widget](#microscope-types) lets you build such a column and follow the rays through it.
+In the [electron-column widget](#microscope-types) we can build such a column and follow the rays through it.
 Here we only need the three properties of the source, $M$ and $\alpha$, and the two coefficients.
 
 (fw50)=
 ## Definitions of Probe Size
 
-A probe has no sharp edge, since the current density falls off with the distance from the center, in a distribution called the point spread function.
+A probe has no sharp edge, since the current density falls off with the distance from the center, in a distribution called the [point spread function](wiki:Point_spread_function).
 For a Gaussian distribution, the full width at half maximum (FWHM) is a fine measure of size, but many probes are far from Gaussian.
 A probe limited by spherical aberration can have a bright core on a broad halo, so that its FWHM is small but contains almost none of the current.
 We therefore use the **FW50**, the diameter of the circle that contains half of the current, which for a Gaussian probe equals the FWHM.
@@ -59,7 +59,7 @@ with $\hat\Phi$ the relativistic beam potential at the target.
 At a given current, a larger angle allows a smaller source image, and this is the only contribution that carries current, while the others only blur.
 
 **Diffraction.**
-An aperture of half-angle $\alpha$ focuses a wave into an Airy pattern.
+An aperture of half-angle $\alpha$ focuses a wave into an [Airy pattern](wiki:Airy_disk).
 Its first dark ring has a diameter of $1.22\lambda/\alpha$, but half of the current lies within
 
 :::{math}
@@ -135,7 +135,7 @@ Changing the current at a fixed angle means changing the condenser lenses, and s
 (probe-widget)=
 ## Interactive Probe Size
 
-The widget below evaluates @eq_barth_kruit for a column of your choice.
+The widget below evaluates @eq_barth_kruit for a given source, beam voltage, probe current, $C_s$, and $C_c$.
 The left panel shows the contributions against the angle, as in @fig_w07_contributions, and the right panel the current against the probe size at the best angle, which is the subject of the [next page](#w07-probe-current).
 
 :::{anywidget} https://curiousbeams.github.io/em-widgets/observable-notebook.mjs
@@ -146,7 +146,7 @@ The left panel shows the contributions against the angle, as in @fig_w07_contrib
 :::
 
 :::{tip} Things to try
-1. Start from the 30 kV Schottky SEM and lower the voltage to 1 kV. Which contribution takes over, and how large is the probe now?
+1. Start from the 30 kV Schottky SEM and lower the voltage to 1 kV. Which contribution dominates, and how large is the probe now?
 2. At 1 kV, switch the source to a cold field emitter. Its brightness is ten times higher and its energy spread smaller. Which of the two matters more for the smallest probe?
 3. Halve $C_s$, then halve $C_c$ instead. At 30 kV, which one helps? At 1 kV?
 4. Raise the current by a factor of a hundred. How do the best angle and the dominant contributions change?

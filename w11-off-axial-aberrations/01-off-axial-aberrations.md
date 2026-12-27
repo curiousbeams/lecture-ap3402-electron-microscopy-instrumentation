@@ -61,10 +61,10 @@ These are the only third-order terms that rotational symmetry allows, since turn
 @fig_w11_patterns shows the pattern each makes for an object point on the $x$ axis.
 
 - **Spherical aberration** blurs every point the same way, into a round disc.
-- **Coma** grows linearly with the distance from the axis. Each cone of rays becomes a circle of radius $|c_\mathrm{coma}||\omega|^2|w|$, displaced from the image point by twice its radius, so the circles of all cones fill a comet with a 60° tail pointing away from the axis.
-- **Astigmatism** grows as the square of the distance. At the image plane it maps each cone of rays onto a circle, traversed the other way round, but it focuses the rays in the radial and in the tangential direction at different distances, into two short lines at right angles.
-- **Field curvature** also grows as the square of the distance. It is a defocus that depends on $|w|^2$, so the sharp image lies on a curved surface instead of a plane.
-- **Distortion** grows as the cube of the distance. It does not blur at all, but moves each image point, so that a square grid is imaged with its lines bent outward (pincushion) or inward (barrel).
+- **[Coma](wiki:Coma_(optics))** grows linearly with the distance from the axis. Each cone of rays becomes a circle of radius $|c_\mathrm{coma}||\omega|^2|w|$, displaced from the image point by twice its radius, so the circles of all cones fill a comet with a 60° tail pointing away from the axis.
+- **[Astigmatism](wiki:Astigmatism_(optical_systems))** grows as the square of the distance. At the image plane it maps each cone of rays onto a circle, traversed the other way round, but it focuses the rays in the radial and in the tangential direction at different distances, into two short lines at right angles.
+- **[Field curvature](wiki:Petzval_field_curvature)** also grows as the square of the distance. It is a defocus that depends on $|w|^2$, so the sharp image lies on a curved surface instead of a plane.
+- **[Distortion](wiki:Distortion_(optics))** grows as the cube of the distance. It does not blur at all, but moves each image point, so that a square grid is imaged with its lines bent outward (pincushion) or inward (barrel).
 
 :::{figure} #fig-w11-patterns
 :label: fig_w11_patterns
@@ -80,7 +80,7 @@ In a magnetic lens, the electrons spiral around the axis, and the image is rotat
 The coefficients of coma, astigmatism, and distortion then become complex, with real parts that are the isotropic aberrations above and imaginary parts that are anisotropic ones, turned by 90°.
 Anisotropic coma tilts the comet sideways, anisotropic astigmatism turns the line foci, and anisotropic distortion twists the image of a square grid into a spiral.
 This is why @eq_seidel_deviation writes the second coma term with the complex conjugate $\bar c_\mathrm{coma}$, because anisotropic coma enters it with the opposite sign.
-The two coma terms are tied together because all the terms derive from a single aberration function, which we meet in [W12](#aberration-function) and [W13](#lens-phase).
+The two coma terms are tied together because all the terms derive from a single aberration function ([](#aberration-function)).
 Spherical aberration and field curvature have no anisotropic part, and electrostatic lenses, which do not rotate the image, have only real coefficients.
 
 (notation-off-axial)=
@@ -88,7 +88,7 @@ Spherical aberration and field curvature have no anisotropic part, and electrost
 
 The perturbation theory on the [next page](#w11-fitting-field-aberrations) writes the same terms with the position $u_a$ of a ray in the aperture and its position $u_0$ in the object, as $C_1|u_a|^2u_a + C_2u_a^2\bar u_0 + C_3|u_a|^2u_0 + C_4|u_0|^2u_a + C_5u_0^2\bar u_a + C_6|u_0|^2u_0$.
 $C_1$ is spherical aberration, $C_2$ and $C_3$ are coma, tied by $C_3 = 2\bar C_2$, $C_4$ is field curvature, $C_5$ astigmatism, and $C_6$ distortion.
-The [notation appendix](#notation) lists these names next to those of the other conventions we use, and [W12](#four-index-notation) adds the notation of the GPT code.
+The [notation appendix](#notation) lists these names next to those of the other conventions we use, including the notation of the GPT code.
 
 (aberration-spots-widget)=
 ## Interactive Aberration Spots

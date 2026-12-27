@@ -7,7 +7,7 @@ numbering:
 ---
 
 In [W03](#analytical-expansion) we saw that the field near the axis of a round lens follows from its axial potential $\varphi(z)$ or axial field $B(z)$, and this page turns that into an equation of motion.
-We keep only terms linear in the distance from the axis $r$ and in the slope $r' = dr/dz$, the paraxial approximation, and drop the higher orders, which are the aberrations of [W05](#w05-non-paraxial-ray-equations).
+We keep only terms linear in the distance from the axis $r$ and in the slope $r' = dr/dz$, the [paraxial approximation](wiki:Paraxial_approximation), and drop the higher orders, which are the aberrations of [W05](#w05-non-paraxial-ray-equations).
 
 :::{admonition} Learning objectives
 :class: tip
@@ -94,7 +94,7 @@ Substituting, the terms in $w'$ and $\Omega'$ cancel if the frame turns with $\t
 w'' + \frac{\eta^2 B^2(z)}{4\Phi_0}\, w = 0, \qquad \theta(z) = \frac{\eta}{2\sqrt{\Phi_0}} \int_{z_o}^{z} B(\zeta)\, d\zeta.
 :::
 
-In the rotating (Larmor) frame, $x$ and $y$ decouple and both feel the same restoring force, proportional to $B^2$.
+In the rotating ([Larmor](wiki:Larmor_precession)) frame, $x$ and $y$ decouple, and the same restoring force, proportional to $B^2$, acts on both.
 
 > A magnetic lens focuses through rotation, and in the Larmor frame the rotation disappears, leaving a restoring force that is positive whatever the sign of $B$.
 
@@ -147,7 +147,7 @@ $$
 $$
 
 Write this for $g$ and for $h$, multiply each by the other ray and subtract.
-The second terms cancel, and what is left is a total derivative:
+The second terms cancel, and what is left is a total derivative of the [Wronskian](wiki:Wronskian) $gh' - g'h$ of the two rays:
 
 :::{math}
 :label: eq_wronskian
@@ -163,8 +163,8 @@ At the image, $h = 0$, $g = M$ and $h' = M_\alpha$, the angular magnification, s
 M\, M_\alpha = \sqrt{\frac{\hat\varphi(z_o)}{\hat\varphi(z_i)}}.
 :::
 
-This is the Helmholtz–Lagrange relation, which at constant energy gives $M M_\alpha = 1$, so an image that is demagnified 100 times is formed by rays whose angles are 100 times larger.
-It underlies the conservation of [brightness](#brightness) and the [probe-forming optics](#w07-probe-size) of later weeks.
+This is the [Helmholtz–Lagrange relation](wiki:Lagrange_invariant), which at constant energy gives $M M_\alpha = 1$, so an image that is demagnified 100 times is formed by rays whose angles are 100 times larger.
+It underlies the conservation of [brightness](#brightness) and the design of [probe-forming columns](#w07-probe-size).
 
 :::{figure} #fig-w04-wronskian
 :label: fig_w04_wronskian
@@ -175,7 +175,7 @@ Their combination in @eq_wronskian stays constant (green), here computed from ra
 (cardinal-elements)=
 ## Cardinal Elements: Real and Asymptotic
 
-In geometrical light optics, a thick lens is described by its focal points and principal planes.
+In geometrical light optics, a thick lens is described by its [focal points and principal planes](wiki:Cardinal_point_(optics)).
 For electron lenses we have to be careful, because the field has no sharp edges and the specimen often sits inside it.
 There are two ways to define these elements.
 

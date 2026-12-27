@@ -8,7 +8,7 @@ numbering:
 
 In [W13](#w13-wave-aberrations) we computed what a known aberration function does to a probe and to an image.
 At the microscope the aberrations are unknown, and they have to be measured before a corrector or a stigmator can remove them.
-The most direct view of the aberration function is the **Ronchigram**, the pattern that a focused probe makes in the diffraction plane after a thin specimen, which can be described with rays as well as with waves.
+The most direct view of the aberration function is the **[Ronchigram](wiki:Ronchigram)**, the pattern that a focused probe makes in the diffraction plane after a thin specimen, which can be described with rays as well as with waves.
 This page explains what a Ronchigram shows, and the [next page](#w14-measuring-correcting) uses it, with the [diffractograms](#thon-rings), to measure and correct aberrations.
 
 :::{admonition} Learning objectives
@@ -38,7 +38,7 @@ Two neighboring rays a small angle $d\boldsymbol\alpha$ apart cross the film a d
 d\mathbf{r} = \mathsf{H}\, d\boldsymbol\alpha, \qquad \mathsf{H} = \begin{pmatrix} \partial_x\partial_x W & \partial_x\partial_y W \\ \partial_y\partial_x W & \partial_y\partial_y W \end{pmatrix}
 :::
 
-apart, so the shadow is magnified by the inverse of the Hessian $\mathsf{H}$ of the wavefront error.
+apart, so the shadow is magnified by the inverse of the [Hessian](wiki:Hessian_matrix) $\mathsf{H}$ of the wavefront error.
 With defocus alone, $W = C_{10}\alpha^2/2$ and $\mathsf{H} = C_{10}$, so the film appears as a uniformly magnified projection, upright for one sign of $C_{10}$ and inverted for the other, like the shadow of an object held between a point source and a wall.
 Every other aberration makes the magnification vary across the Ronchigram.
 
@@ -57,7 +57,7 @@ For an underfocus, $C_{10} < 0$, both vanish at some angle.
 The first zero, at $\alpha^2 = -C_{10}/3C_{30}$, is a **radial ring of infinite magnification**, where rays on either side of it cross the film at the same radius and the shadow folds over.
 The second, at $\alpha^2 = -C_{10}/C_{30}$, is an **azimuthal ring**, on which all the rays pass through the axis.
 Lin and Cowley used these two rings to calibrate the defocus and $C_{30}$ of a STEM {cite:p}`10.1016/0304-3991(86)90005-7`.
-In general, the shadow is infinitely magnified wherever $\det\mathsf{H} = 0$, the **caustics** of the ray picture, where neighboring rays cross the film at the same point.
+In general, the shadow is infinitely magnified wherever $\det\mathsf{H} = 0$, the **[caustics](wiki:Caustic_(optics))** of the ray picture, where neighboring rays cross the film at the same point.
 
 @fig_w14_shadow compares Ronchigrams computed with waves, as the diffraction pattern $|\mathcal{F}[\psi(\mathbf{r})e^{i\phi(\mathbf{r})}]|^2$ of the probe after the film, with the ray picture, the film's phase at $\mathbf{r}(\boldsymbol\alpha)$.
 The probe is a 300 kV probe with a 40 mrad aperture and $C_{30}$ = 50 µm, as after a corrector, for which $\alpha_0$ = 14 mrad.
@@ -74,7 +74,7 @@ The orange lines are the caustics, $\det\mathsf{H} = 0$.
 :::
 
 The flat region in the center of an underfocused Ronchigram, where the magnification is large and nearly uniform, is the part of the aperture over which $W$ hardly changes.
-Operators use its size to choose the probe-forming aperture, because the [best probe](#diffraction-meets-aberration) lets $W$ vary by about a quarter of a wavelength across it.
+Operators use its size to choose the probe-forming aperture, because in the [best probe](#diffraction-meets-aberration) $W$ varies by about a quarter of a wavelength across it.
 
 (ronchigram-signatures)=
 ## Signatures of the Other Aberrations

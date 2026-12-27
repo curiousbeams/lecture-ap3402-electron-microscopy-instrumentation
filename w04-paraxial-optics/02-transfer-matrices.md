@@ -40,7 +40,7 @@ By @eq_ray_combination, the ray at any later plane is
 \begin{pmatrix} r \\ r' \end{pmatrix}_{z_o}.
 :::
 
-The columns of the transfer matrix are the two fundamental rays.
+The columns of the [transfer matrix](wiki:Ray_transfer_matrix_analysis) are the two fundamental rays.
 By @eq_wronskian, its determinant is $AD - BC = \sqrt{\hat\varphi(z_o)/\hat\varphi(z)}$, which equals 1 whenever the beam has the same energy at both ends.
 
 ### Drifts and Thin Lenses
@@ -158,7 +158,7 @@ Things to try:
 ### Reciprocity
 
 Reverse every ray in a TEM column and swap the source for the detector, and you get a STEM column.
-This principle of reciprocity means that a bright-field STEM image recorded with a small on-axis detector contains the same information as a TEM image taken with parallel illumination.
+This principle of [reciprocity](wiki:Helmholtz_reciprocity) means that a bright-field STEM image recorded with a small on-axis detector contains the same information as a TEM image taken with parallel illumination.
 
 :::{anywidget} https://curiousbeams.github.io/em-widgets/observable-notebook.mjs
 {

@@ -7,8 +7,8 @@ numbering:
 ---
 
 The round lenses of the previous weeks focus a beam, but they cannot steer it.
-To move a beam across a sample, to bring it back onto the axis after a misaligned lens, or to undo the astigmatism of a lens that is not quite round, we need forces that point in a chosen direction.
-Fields that do this have no rotational symmetry, and they come from electrodes or pole pieces arranged around the beam, called multipoles.
+To move a beam across a sample, to bring it back onto the axis after a misaligned lens, or to undo the [astigmatism](wiki:Astigmatism_(optical_systems)) of a lens that is not quite round, we need forces that point in a chosen direction.
+Fields that do this have no rotational symmetry, and they come from electrodes or pole pieces arranged around the beam, called [multipoles](wiki:Multipole_magnet).
 This page works out their fields and how to make them from real electrodes, and the [next page](#w09-quadrupole-optics) treats the quadrupole as a lens.
 
 :::{admonition} Learning objectives
@@ -27,8 +27,8 @@ By the end of this page, you should be able to:
 
 Even a basic SEM needs several kinds of multipoles.
 - **Deflectors** (dipoles) tilt and shift the beam to align it with the lenses, and scan it across the sample.
-- **Stigmators** (quadrupoles) correct the astigmatism of lenses whose bores or pole pieces are slightly out of round.
-- **Correctors** combine quadrupoles, hexapoles, and octupoles to cancel the spherical and chromatic aberration of the objective, as we see next week.
+- **[Stigmators](wiki:Stigmator)** (quadrupoles) correct the astigmatism of lenses whose bores or pole pieces are slightly out of round.
+- **Correctors** combine quadrupoles, hexapoles, and octupoles to cancel the spherical and chromatic aberration of the objective.
 
 (multipole-expansion)=
 ## The Multipole Expansion
@@ -97,7 +97,7 @@ The color of each electron marks how far from the axis it started.
 ## Magnetic Multipoles
 
 Magnetic multipoles are built from pole pieces with coils, and in the space between the poles the magnetic scalar potential obeys the same Laplace equation.
-A pole wound with $N$ turns carrying a current $I$ plays the role of an electrode at the potential $NI$.
+A pole wound with $N$ turns carrying a current $I$ is equivalent to an electrode at the potential $NI$.
 The field pattern is the same, but the force on an electron moving along the axis, $-e\mathbf v\times\mathbf B$, is perpendicular to $\mathbf B$, so a magnetic multipole acts like an electrostatic one turned by $90°/n$.
 Magnetic multipoles are used where the beam energy is high, and electrostatic ones where it is low, or where they must switch fast, as in scanning.
 

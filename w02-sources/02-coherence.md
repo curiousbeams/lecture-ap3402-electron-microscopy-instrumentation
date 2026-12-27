@@ -9,7 +9,8 @@ numbering:
     start: 2
 ---
 
-A TEM forms its images by interference between the unscattered wave and the waves scattered by the specimen, and interference is only visible if the waves have a fixed phase relation, which we call coherence.
+A TEM forms its images by interference between the unscattered wave and the waves scattered by the specimen ([W13](#w13-contrast-transfer)).
+This interference is only observable if the waves have a fixed phase relation, which is called [coherence](wiki:Coherence_(physics)).
 This page relates the coherence of an electron beam to the size of its source and to its brightness.
 
 :::{admonition} Learning objectives
@@ -26,7 +27,7 @@ By the end of this page, you should be able to:
 (double-slit)=
 ## Young's Experiment with Electrons
 
-A double slit shows the wave nature of electrons directly.
+A [double slit](wiki:Double-slit_experiment) shows the wave nature of electrons directly.
 Jönsson first did the experiment in 1961, with micrometer-sized slits in a dedicated apparatus {cite:p}`10.1007/BF01342460`.
 In 2008, Frabboni, Gazzadi, and Pozzi repeated it in a TEM at 200 kV, with two slits 83 nm wide and 420 nm apart, milled with a focused ion beam in a gold film {cite:p}`10.1063/1.2962987`.
 
@@ -52,8 +53,8 @@ For a perfect plane wave, $V = 1$, and the intensity drops to zero between the f
 ## Spatial Coherence
 
 The reason is that the slits are not illuminated by one plane wave.
-Each point of the source sends its own wave, and the waves from different points have no fixed phase relation.
-Different electrons are never coherent with each other, so each electron interferes only with itself, and the pattern is the sum of the intensities of the patterns from all source points.
+Each point of the source sends its own spherical wave, and waves from different points have no fixed phase relation.
+Unlike the photons of a laser, different electrons are never coherent with each other, so each electron interferes only with itself, and the pattern is the sum of the intensities of the patterns from all source points.
 
 Let's take two source points whose waves reach the slits at directions that differ by a small angle $\delta$.
 Each produces the fringes of @eq_two_slits, but the second pattern is shifted by $\delta$.
@@ -67,7 +68,7 @@ The envelope is much wider than $\sigma$ and barely changes, while the fringes a
 V = \exp\left(-\frac{2\pi^2 \sigma^2 d^2}{\lambda^2}\right) = \exp\left(-\frac{d^2}{2\ell_c^2}\right), \qquad \ell_c = \frac{\lambda}{2\pi\sigma}.
 :::
 
-The **transverse coherence length** $\ell_c$ is the distance over which two points in the beam can still interfere.
+@eq_visibility defines the **transverse coherence length** $\ell_c$ as the distance over which two points in the beam can still interfere.
 Slits much closer together than $\ell_c$ give clear fringes, and slits much further apart give none.
 
 :::{figure} #fig-w02-visibility
@@ -76,11 +77,11 @@ Left: the double-slit pattern of @eq_two_slits for the slits of Frabboni et al. 
 Right: the visibility of @eq_visibility against the slit distance in units of the coherence length.
 :::
 
-What matters is the range of angles at which the illumination arrives, which is set by the size of the source as seen from the specimen.
-More generally, the degree of coherence between two points a distance $x$ apart is the Fourier transform of the angular distribution of the illumination, a result known as the van Cittert–Zernike theorem, which for a Gaussian distribution gives @eq_visibility.
-For illumination from a uniform disk of semi-angle $\theta_c$, it is the Airy function $2J_1(v)/v$ with $v = 2\pi\theta_c x/\lambda$, which has fallen by 12% at $x = \lambda/(2\pi\theta_c)$ and reaches zero at $x = 0.61\lambda/\theta_c$.
+Coherence is therefore set by the range of angles at which the illumination arrives, which depends on the size of the source as seen from the specimen.
+More generally, the degree of coherence between two points a distance $x$ apart is the Fourier transform of the angular distribution of the illumination, a result known as the [van Cittert–Zernike theorem](wiki:Van_Cittert–Zernike_theorem), which for a Gaussian distribution gives @eq_visibility.
+For illumination from a uniform disk of semi-angle $\theta_c$, it is the amplitude of the [Airy pattern](wiki:Airy_disk), $2J_1(v)/v$ with $v = 2\pi\theta_c x/\lambda$, which has fallen by 12% at $x = \lambda/(2\pi\theta_c)$ and reaches zero at $x = 0.61\lambda/\theta_c$.
 
-> Spatial coherence is set by the angular spread of the illumination, not by the source alone, so any beam can be made more coherent by spreading it over a larger area or by cutting it with an aperture, at the cost of current density.
+> Spatial coherence is set by the angular spread of the illumination, not by the source alone, so an electron beam can be made more coherent by spreading it over a larger area or by cutting it with an aperture, at the cost of current density.
 
 (coherent-current)=
 ### Coherence and Brightness
@@ -96,7 +97,7 @@ I_c = B\, \pi\ell_c^2\, \pi\sigma^2 = \frac{B\lambda^2}{4} = \frac{h^2}{8me}\, B
 where we used $B = B_r \hat\Phi$ and $\lambda^2 = h^2/(2me\hat\Phi)$, so the accelerating voltage drops out.
 With $h^2/8me = 3.8 \times 10^{-19}~\mathrm{V\,m^2}$, a Schottky source with $B_r = 10^8~\mathrm{A\,m^{-2}\,sr^{-1}\,V^{-1}}$ can deliver about 40 pA of coherent current, and a cold field emitter ten times more.
 The prefactor depends on how exactly we define the coherent area, but in every definition the coherent current is fixed by the reduced brightness.
-The same bound limits the current in a diffraction-limited probe, which we will meet in [](#current-i-lambda).
+The same bound limits the current in a diffraction-limited probe ([](#current-i-lambda)).
 
 (temporal-coherence)=
 ### Temporal Coherence
@@ -105,12 +106,13 @@ Electrons with slightly different energies have slightly different wavelengths, 
 Two waves that travel paths differing by many wavelengths therefore lose their phase relation.
 The length over which this happens, the longitudinal or temporal coherence length, is $\ell_t = \lambda^2/\Delta\lambda$.
 Non-relativistically, $\Delta\lambda/\lambda = \Delta E/2E$, so $\ell_t = 2\lambda E/\Delta E$.
-At 200 kV with $\Delta E = 0.7$ eV, $\ell_t \approx 1.4$ µm, far longer than the path differences in a double slit or a microscope, so we can usually take the longitudinal coherence for granted.
+At 200 kV with $\Delta E = 0.7$ eV, $\ell_t \approx 1.4$ µm, far longer than the path differences in a double slit or a microscope, so we are rarely limited by the longitudinal coherence length.
+The energy spread still limits the resolution of a microscope, through the chromatic aberration of its lenses ([](#partial-coherence)).
 
 (biprism)=
 ## The Electron Biprism
 
-Electron microscopes do not usually contain slits, and the electron version of an interferometer is the biprism, introduced by Möllenstedt and Düker {cite:p}`10.1007/BF01326780`, a thin wire a fraction of a micrometer across, at a positive potential between two grounded electrodes.
+The electron version of an interferometer is the biprism, introduced by Möllenstedt and Düker {cite:p}`10.1007/BF01326780`, a thin wire a fraction of a micrometer across, at a positive potential between two grounded electrodes.
 Electrons passing on either side of the wire are deflected toward it by a small angle $\alpha$, proportional to the wire voltage, so the two halves of the beam overlap below it.
 
 :::{figure} #fig-w02-biprism
@@ -120,11 +122,11 @@ Rays passing left of the wire are deflected to the right, and vice versa.
 Extended backward (dotted), each half of the beam appears to come from its own virtual source, and the two halves overlap at the detector.
 :::
 
-Seen from below, the two halves of the beam come from two virtual sources, a distance $2a\alpha$ apart for a source a distance $a$ above the wire (@fig_w02_biprism).
-They act like the two slits of Young's experiment and produce fringes in the overlap region, with a spacing $\lambda (a + b) / 2a\alpha$ at a detector a distance $b$ below the wire.
+Seen from below, the two halves of the beam come from two virtual sources, a distance $2a\,\alpha$ apart for a source a distance $a$ above the wire (@fig_w02_biprism).
+They act like the two slits of Young's experiment and produce fringes in the overlap region, with a spacing $\lambda (a + b) / 2a\,\alpha$ at a detector a distance $b$ below the wire.
 Raising the wire voltage widens the overlap region and narrows the fringes, so the number of fringes grows as $\alpha^2$.
 Tonomura and coworkers used a biprism to show that the fringes build up one electron at a time {cite:p}`10.1119/1.16104`.
-Off-axis electron holography uses a biprism in the same way to measure the phase of the electron wave.
+Off-axis [electron holography](wiki:Electron_holography) uses a biprism in the same way to measure the phase of the electron wave.
 
 (interference-widget)=
 ## Interactive Interferometers

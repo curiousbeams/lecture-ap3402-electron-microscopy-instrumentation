@@ -57,11 +57,11 @@ K_\Lambda = \left(\frac{0.54\,\pi}{2}\right)^2 \frac{h^2}{2me} = 1.08\times 10^{
 :::
 
 For a Schottky source with $B_r = 10^8~\mathrm{A\,m^{-2}\,sr^{-1}\,V^{-1}}$, $I_\Lambda$ = 108 pA, at any beam energy and for any lens.
-The energy and the lens only decide how large the probe that carries this current is, here 0.96 nm at 30 kV and 10.4 nm at 1 kV, the dots in @fig_w07_id_curves.
+The energy and the lens only set the size of the probe that carries this current, here 0.96 nm at 30 kV and 10.4 nm at 1 kV, the dots in @fig_w07_id_curves.
 
 $I_\Lambda$ is close to the [coherent current](#coherent-current), @eq_coherent_current, which is $3.8\times 10^{-19} B_r$.
 It is 2.8 times larger, because a probe whose source image is as large as its diffraction disc is nearly, but not fully, coherent.
-A STEM that needs a coherent probe, for example for ptychography, is limited to a current of this order however good its lenses are.
+A STEM that needs a coherent probe, for example for [ptychography](wiki:Ptychography), is limited to a current of this order however good its lenses are.
 
 > The current in a probe near its smallest size is set by the brightness of the source alone, while the lenses and the beam energy set how small that probe is.
 
@@ -89,7 +89,7 @@ A source with a small virtual source size, such as a cold field emitter with $d_
 
 @fig_w07_gun_lens shows this for a 5 kV SEM.
 Without gun-lens aberrations, the cold field emitter gives a smaller probe than the Schottky source at every current.
-With a gun lens of $C_{s,g} = C_{c,g}$ = 20 mm, typical of a gun lens designed for a Schottky source, it loses most of its advantage above a few nanoamperes, and a better gun lens, here 2 mm, recovers it.
+With a gun lens of $C_{s,g} = C_{c,g}$ = 20 mm, typical of a gun lens designed for a Schottky source, most of this advantage is lost above a few nanoamperes, and a better gun lens, here 2 mm, restores it.
 
 :::{figure} #fig-w07-gun-lens
 :label: fig_w07_gun_lens
@@ -105,4 +105,4 @@ Several effects make real probes larger:
 - **Coulomb interactions** between the electrons in the beam, which grow with the current and are the subject of [](#w08-coulomb-interactions);
 - **astigmatism** and other parasitic aberrations of imperfect lenses, which stigmators correct ([W10](#astigmatism-stigmators));
 - **off-axis aberrations**, which grow toward the edge of the scanned field ([W11](#w11-off-axial-aberrations));
-- **higher-order aberrations**, which take over once spherical or chromatic aberration is corrected ([W10](#w10-aberration-correctors) and [W13](#w13-wave-aberrations)).
+- **higher-order aberrations**, which dominate once spherical or chromatic aberration is corrected ([W10](#w10-aberration-correctors) and [W13](#w13-wave-aberrations)).

@@ -80,7 +80,7 @@ The scaling of @eq_td_holtsmark and @eq_td_pencil, and examples like the one abo
 
 - **Keep the beam energy high**, and decelerate only in or just before the final lens. Both estimates fall steeply with the beam energy.
 - **Keep the column short**, and especially the parts that carry a lot of current.
-- **Remove unwanted current early.** The gun emits far more than the probe needs, and an aperture close to the source keeps the rest from crowding the column.
+- **Remove unwanted current early.** The gun emits far more than the probe needs, and an aperture close to the source removes the rest before it travels down the column.
 - **Avoid unnecessary crossovers**, and keep the beam angle large where there is one. In the Holtsmark regime, the displacement falls as $\alpha^{-4/3}$.
 
 These rules conflict with others, since a shorter column leaves less room for detectors and deflectors, and a larger angle means larger aberrations.
@@ -95,4 +95,4 @@ Each beam carries only a small current, so its own interactions are small, and s
 The total current, and so the imaging speed, grows with the number of beams.
 Where the beams share a crossover, though, electrons from different beams meet, and the interactions there have to be checked.
 
-> Coulomb interactions grow with the current, the length of the column, and the inverse of the beam energy, so columns that need current use a high beam energy, a short column, and a wide beam, or split the current over many beams.
+> Coulomb interactions grow with the current, the length of the column, and the inverse of the beam energy, so a column for large currents is designed with a high beam energy, a short length, and a wide beam, or with the current split over many beams.

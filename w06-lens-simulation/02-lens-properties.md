@@ -28,8 +28,8 @@ By the end of this page, you should be able to:
 ## A Computed Field in `em-ray-tracer`
 
 `em-ray-tracer` accepts an axial profile in two forms.
-`RoundFieldLens.from_axial_samples` takes values on a grid, such as the axial potential from `FDGrid` or a column exported from another program, and fits a B-spline to them.
-`RoundFieldLens.from_axial_analytical` takes a function of $z$ written with `torch` operations and differentiates it by automatic differentiation.
+`RoundFieldLens.from_axial_samples` takes values on a grid, such as the axial potential from `FDGrid` or a column exported from another program, and fits a [B-spline](wiki:B-spline) to them.
+`RoundFieldLens.from_axial_analytical` takes a function of $z$ written with `torch` operations and differentiates it by [automatic differentiation](wiki:Automatic_differentiation).
 The boundary-element solution is such a function, @eq_bem_axial, so its derivatives in `em-ray-tracer` are exact.
 
 The potential depends linearly on the electrode voltages, so one solution with 1 V on the middle electrode serves every excitation, and `axial_torch(scale=V_m)` multiplies it by $V_m$.

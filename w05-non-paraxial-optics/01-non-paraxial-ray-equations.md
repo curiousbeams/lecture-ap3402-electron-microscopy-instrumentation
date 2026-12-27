@@ -43,13 +43,13 @@ For a magnetic lens, $(F_x, F_y, F_z)$ is the field $\mathbf{B}$.
 For an electrostatic lens, the $F_z$ line with $F = \varphi$ is the potential $\Phi(x, y, z)$ itself, and the field is $\mathbf{E} = -\nabla\Phi$.
 
 Each term in the transverse components is one power of $r$ higher than the last.
-We will call the highest power of $r$ that we keep in $F_x$ and $F_y$ the **expansion order**:
+We call the highest power of $r$ that we keep in $F_x$ and $F_y$ the **expansion order**:
 
 - order 1 keeps $B_x = -\tfrac{x}{2}B'$ and $B_y = -\tfrac{y}{2}B'$, the paraxial field of @eq_near_axis_magnetic;
 - order 3 adds the terms in $r^3$, which bring in $B'''$ (or $\varphi''''$ for an electrostatic lens);
 - order 5 adds the terms in $r^5$, and so on.
 
-> The expansion order is how much of the off-axis field we keep, and it says nothing yet about how accurately we treat the motion of the electron in that field.
+> The expansion order is how much of the off-axis field we keep, which is separate from how accurately we treat the motion of the electron in that field.
 
 (exact-ray-equations)=
 ## The Exact Ray Equations
@@ -116,7 +116,7 @@ On these logarithmic axes the points fall on a line of slope 3, and the dashed l
 In @fig_w05_cubic, we see the following.
 
 1. The miss distance grows as $\alpha_o^3$ over more than two decades, so doubling the angle makes the blur eight times larger.
-   This is spherical aberration, and its coefficient sets the scale of the line.
+   This is [spherical aberration](wiki:Spherical_aberration), and its coefficient sets the scale of the line.
 2. Even at expansion order 1, the rays miss the axis, and they do so as $\alpha_o^3$.
    This comes from the non-linearity of the motion, since the factors $w$ and the slope–field products in @eq_exact_ray are themselves of third order, but the coefficient is only about 60% of the right one.
 3. Orders 3 and 5 agree, because the terms in $r^3$ complete the third-order aberration, and the terms in $r^5$ only matter at angles larger than the ones we traced.
@@ -124,13 +124,13 @@ In @fig_w05_cubic, we see the following.
 > Third-order aberrations need the field to third order (expansion order 3) and the motion to third order, and keeping only one of the two gets the scaling right but the size wrong.
 
 For an electrostatic Schiske lens with $k = 0.9$, the order-1 rays come closer, at about 87% of the right coefficient, but the conclusion is the same.
-This matters in [W06](#derivatives-matter), because an order-3 trace needs the fourth derivative of the axial potential, which a field solver has to deliver accurately.
+An order-3 trace therefore needs the fourth derivative of the axial potential, which a field solver must compute accurately ([](#derivatives-matter)).
 
 (non-paraxial-widget)=
 ## Rays in Three Dimensions
 
 In the Larmor frame, paraxial rays through a magnetic lens stay in planes through the axis.
-In the lab frame, which is where @eq_exact_ray lives, they turn about the axis while they focus.
+In the lab frame, in which @eq_exact_ray is written, they turn about the axis while they focus.
 The widget below traces @eq_exact_ray in your browser, for a Glaser and a Schiske lens.
 Its expansion orders are the same as `em-ray-tracer`'s, and its *paraxial* option uses the linear equations of [W04](#w04-paraxial-ray-equation).
 It leaves out the relativistic corrections ($\gamma = 1$, $\hat\Phi = \Phi$), which at its 1 kV and 5 V beams change nothing you could see.

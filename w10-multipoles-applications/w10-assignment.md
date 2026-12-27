@@ -51,6 +51,6 @@ It provides the objective with an out-of-round defect of @fig_w10_stigmator, a h
 
 1. Trace a parallel beam, filled out to 20 µm, through a single 40 mm hexapole with $K = 5\times10^5~\mathrm{m^{-2}}$ and plot it at the exit of the hexapole and 100 mm further on. Show that the beam becomes a three-pointed star, and compare it with a thin hexapole of the same $K$.
 2. Repeat the traced points of @fig_w10_hexapole for hexapoles 20 mm and 40 mm long. Show that the spherical aberration of the pair scales as $K^2 L$, while the three-fold astigmatism of one hexapole does not depend on $L$.
-3. With the Glaser objective of the starter notebook, find $K^*$ from @eq_hexapole_k_star and check by tracing that the corrected column has no third-order spherical aberration. For an aperture angle of 1, 3, and 10 mrad at the probe, compare the geometric FW50 of the probe at its best focus with and without the corrector. Where does the fifth-order aberration take over?
+3. With the Glaser objective of the starter notebook, find $K^*$ from @eq_hexapole_k_star and check by tracing that the corrected column has no third-order spherical aberration. For an aperture angle of 1, 3, and 10 mrad at the probe, compare the geometric FW50 of the probe at its best focus with and without the corrector. Where does the fifth-order aberration start to dominate?
 4. Make the transfer doublet slightly imperfect by changing the focal length of its second lens by 1%. What appears at the probe, and how large is it? What would you add to the column to correct it?
 ::::

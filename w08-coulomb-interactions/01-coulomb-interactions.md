@@ -129,7 +129,7 @@ which follows the smaller one.
 The estimates above rest on several approximations: weak collisions, uniform beams, and slices that add up independently.
 They can be checked with a simulation that computes the forces between all the electrons.
 `em-ray-tracer` cannot do this, because it traces each electron through the fields on its own, stepping along $z$, while interactions need all the electrons at the same moment.
-The course module [`coulomb_mc`](#appendix-coulomb-mc) is a short Monte Carlo simulation of one field-free segment.
+The course module [`coulomb_mc`](#appendix-coulomb-mc) is a short [Monte Carlo](wiki:Monte_Carlo_method) simulation of one field-free segment.
 - Electrons enter at random times, at the rate $I/e$. Each one is aimed at a random point of the crossover, with a slope that fills the cone of half-angle $\alpha$ uniformly.
 - All electrons inside the segment push each other by Coulomb's law, and we step all of them forward in time together.
 - When they have left, each electron is traced back along its final direction to the crossover plane, and compared with where it was aimed.
