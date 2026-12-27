@@ -160,11 +160,12 @@ project:
       children:
         - file: appendices/background.md
         - file: appendices/notation.md
+        - file: notebooks/appendix-em-ray-tracer.ipynb
         - file: appendices/lens-solvers-source.md
         - file: appendices/coulomb-mc-source.md
     - title: Notebooks
       children:
-        - pattern: notebooks/*.ipynb
+        - pattern: notebooks/w*.ipynb
 site:
   template: book-theme
   # template: https://github.com/curvenote-themes/spa-preview/archive/refs/heads/main.zip

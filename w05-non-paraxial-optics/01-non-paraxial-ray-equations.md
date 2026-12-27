@@ -25,7 +25,7 @@ By the end of this page, you should be able to:
 ## The Field Off the Axis
 
 We expanded the potential of a round lens in powers of $r$ in [W03](#analytical-expansion) ([%s](#eq_near_axis_expansion)).
-The ray equations are easiest to write in Cartesian coordinates, so let's rewrite that expansion for the field components.
+A ray through a magnetic lens does not stay in a plane through the axis, so we write the ray equations in Cartesian coordinates, and need that expansion for the field components.
 Let $F(z)$ be the axial profile of the lens: the axial field $B(z)$ for a magnetic lens, or the axial potential $\varphi(z)$ for an electrostatic one.
 Laplace's equation then fixes the field at every point near the axis,
 
@@ -63,7 +63,19 @@ $$
 
 so $d/dt = (v/w)\, d/dz$, where $v$ is its full speed.
 By energy conservation, the magnitude of the relativistic momentum depends only on the local potential, $p = \sqrt{2me\hat\Phi}$, with $\hat\Phi = \Phi\left(1 + e\Phi/2mc^2\right)$ evaluated where the electron is.
-Writing the Lorentz force $\dot{\mathbf{p}} = -e\left(\mathbf{E} + \mathbf{v}\times\mathbf{B}\right)$ in terms of $z$ and eliminating the longitudinal component gives, after a few lines of algebra,
+With $\mathbf{p} = p\,(x', y', 1)/w$, the $x$ and $z$ components of the force law $\dot{\mathbf{p}} = \mathbf{F} = -e\left(\mathbf{E} + \mathbf{v}\times\mathbf{B}\right)$ read
+
+$$
+\frac{d}{dz}\left(\frac{p\, x'}{w}\right) = \frac{w}{v} F_x, \qquad \frac{d}{dz}\left(\frac{p}{w}\right) = \frac{w}{v} F_z.
+$$
+
+Expanding the first with the product rule and using the second to eliminate $(p/w)'$ gives
+
+$$
+x'' = \frac{w^2}{p\, v}\left(F_x - x' F_z\right).
+$$
+
+With $p v = 2e\hat\Phi/\gamma$ and $e/p = \eta/\sqrt{\hat\Phi}$, the electric and magnetic parts of $F_x - x' F_z$, and the same steps for $y$, give
 
 :::{math}
 :label: eq_exact_ray
