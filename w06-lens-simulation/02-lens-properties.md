@@ -112,7 +112,7 @@ Solving the same lens with `FDGrid` and passing the axial samples to `em-ray-tra
 | grid spacing $h$ | $f$ | $C_{s,\infty}$ | $C_{c,\infty}$ |
 |---|---|---|---|
 | 0.100 mm | −0.90% | −2.1% | −0.74% |
-| 0.050 mm | −0.39% | −0.95% | −0.32% |
+| 0.050 mm | −0.39% | −0.96% | −0.32% |
 | 0.025 mm | −0.19% | −0.48% | −0.16% |
 
 Errors of the einzel lens's focal properties computed from finite-difference fields, relative to the boundary-element values.

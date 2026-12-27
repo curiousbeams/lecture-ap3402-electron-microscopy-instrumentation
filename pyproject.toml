@@ -7,7 +7,7 @@ requires-python = ">=3.12"
 # Everything here goes into the kernel image (Dockerfile and requirements.txt);
 # tools for writing and building the site are in the dev group below.
 dependencies = [
-    "em-ray-tracer",          # pinned below
+    "em-ray-tracer==0.1.0",
     "torch>=2.7",             # CPU wheels, pinned to the CPU index below
     "numpy>=2",
     "scipy>=1.14",
@@ -31,10 +31,6 @@ dev = [
 ]
 
 [tool.uv.sources]
-# A commit tarball rather than git+https, so the slim kernel image needs no git.
-# Bump the hash as em-ray-tracer changes land (then re-lock and re-export), and switch to
-# the PyPI release once it is out.
-em-ray-tracer = { url = "https://github.com/curiousbeams/em-ray-tracer/archive/dd87e434577fbe2846233dfdd76987e7aa3278a9.tar.gz" }
 # The default Linux torch wheel pulls in the CUDA libraries, several GB the
 # CPU-only container never uses.
 torch = [{ index = "pytorch-cpu" }]
