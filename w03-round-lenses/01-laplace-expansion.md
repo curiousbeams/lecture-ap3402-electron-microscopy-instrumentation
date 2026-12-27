@@ -107,7 +107,7 @@ B_r(r, z) = -\frac{r}{2}\, B'(z) + \frac{r^3}{16}\, B'''(z) - \cdots
 The radial field $B_r$ appears wherever the axial field changes, at the entrance and exit of the lens, and this fringe field starts the electrons rotating about the axis, as we will see.
 
 (fem-fields)=
-## How Far from the Axis Can We Trust It?
+## Validity of the Expansion
 
 Let's check @eq_near_axis_expansion numerically on a real electrode geometry, an einzel lens of three plates with a round bore, with the middle plate at a different voltage from the two grounded outer plates.
 We compute its potential with the ring-charge solver in `lens_solvers.py`, which we will build ourselves in [](#boundary-elements).
@@ -153,7 +153,7 @@ Closer to the electrodes the gains shrink, and near the bore radius adding terms
 > A Taylor series converges only up to the nearest point where the function stops being analytic, which for a lens is the electrode surface, so the near-axis expansion describes the region well inside the bore, where the electrons are.
 
 (lens-fields-widget)=
-## Try It
+## Interactive Lens Fields
 
 The widget below solves the same einzel lens in your browser, with a voltage of your choice on each plate.
 It shows the equipotentials, the axial potential and its second derivative, and the error of the truncated expansion along a line at a distance $r$ from the axis.

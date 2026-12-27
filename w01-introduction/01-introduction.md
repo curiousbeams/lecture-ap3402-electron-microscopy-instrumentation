@@ -23,7 +23,7 @@ By the end of this page, you should be able to:
 :::
 
 (why-electrons)=
-## Why Electrons?
+## Resolution and Wavelength
 
 In 1873, Ernst Abbe showed that an optical microscope cannot resolve details much smaller than
 
@@ -123,14 +123,14 @@ $$
 
 where $\tau$ is the dwell time per pixel.
 With a dwell time of 20 µs, a 1024 × 1024 image takes 21 s.
-At 1 nm per pixel, that image covers about 1 µm$^2$, and an area of (100 µm)$^2$, a typical region of a chip or a tissue section, would take more than two days.
+At 1 nm per pixel, that image covers about 1 µm², and an area of (100 µm)², a typical region of a chip or a tissue section, would take more than two days.
 
 The dwell time cannot simply be reduced, because each pixel needs enough electrons to rise above the shot noise of the beam.
 The number of electrons that land on a pixel is $N = I\tau/e$, so a shorter dwell time requires a proportionally larger probe current $I$.
 The current that fits into a probe of a given size is limited by the [brightness](#brightness) of the source, and the [probe size](#w07-probe-size) itself is limited by the lenses.
 
 (probe-limits)=
-## What Limits the Probe?
+## Limits on the Probe Size
 
 Four effects set the smallest probe a column can form.
 
@@ -141,15 +141,14 @@ Four effects set the smallest probe a column can form.
 
 :::{figure} #fig-w01-probe-size
 :label: fig_w01_probe_size
-Contributions to the probe diameter of an SEM at 5 kV against the probe semi-angle, for lenses with spherical and chromatic aberration coefficients of 2 mm and an energy spread of 0.7 eV.
+Contributions to the probe diameter of an SEM at 5 kV against the semi-angle, for spherical and chromatic aberration coefficients of 2 mm and an energy spread of 0.7 eV.
 Diffraction dominates at small angles and the aberrations at large ones, and the smallest probe, 1.8 nm, forms at about 7.5 mrad.
-The respective formulas are given in [](#w07-probe-size).
 :::
 
 @fig_w01_probe_size shows this competition for an SEM, in which diffraction favors large angles and the aberrations favor small ones, so there is an optimum.
 At 5 kV, chromatic aberration is the stronger of the two aberrations at the optimum, because the energy spread of the source is a larger fraction of the beam energy.
 Shifting the optimum means changing the lenses, since smaller aberrations allow larger angles, and so smaller probes and more current.
-By [W07](#w07-probe-size) we will be able to compute each of these curves for a real column, and in [W10](#w10-aberration-correctors) we will see how correctors change them.
+[W07](#w07-probe-size) gives the formula for each curve, and by then we will be able to compute them for a real column, and in [W10](#w10-aberration-correctors) we will see how correctors change them.
 
 :::{tip} Notebook
 The table and figure on this page are made in [](../notebooks/w01-introduction.ipynb).

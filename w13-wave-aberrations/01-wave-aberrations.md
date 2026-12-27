@@ -1,5 +1,5 @@
 ---
-title: Aberrations of the Wave
+title: Wave Aberrations
 short_title: Wave Aberrations
 label: w13-wave-aberrations
 numbering:
@@ -53,9 +53,9 @@ In the polar notation of [W12](#notation-crosswalk), and in abTEM's convention {
 \chi(k, \phi) = \frac{2\pi}{\lambda} \sum_{n,m} \frac{1}{n+1}\, C_{nm}\, (\lambda k)^{n+1} \cos m(\phi - \phi_{nm}),
 :::
 
-with the same coefficients $C_{nm}$ as @tbl_w12_crosswalk, and the defocus $\Delta f = -C_{10}$, positive for an underfocus.
+with the same coefficients $C_{nm}$ as @table_aberration_names, and the defocus $\Delta f = -C_{10}$, positive for an underfocus.
 The angles are the angles at the plane we care about: at the probe for a probe-forming lens, and at the specimen for an imaging lens.
-In em-ray-tracer this means the image-side coefficients, `fit.rescaled(slope_scale=1 / abs(M))`, for a probe, and the coefficients divided by $|M|$ for the specimen side of an objective.
+In `em-ray-tracer` this means the image-side coefficients, `fit.rescaled(slope_scale=1 / abs(M))`, for a probe, and the coefficients divided by $|M|$ for the specimen side of an objective.
 
 @fig_w13_terms shows the phase factor $e^{-i\chi}$ for one term at a time, each strong enough to delay the edge of the aperture by one wavelength, and the probe it forms.
 Defocus and spherical aberration keep the probe round, while the others give it the symmetry of their $m$, from the comet of axial coma to the three-fold star of three-fold astigmatism.
@@ -98,7 +98,7 @@ The widget computes @eq_probe_wave on a grid, for a 300 kV probe and an aberrati
 :::
 
 (diffraction-meets-aberration)=
-## Diffraction Meets Spherical Aberration
+## Diffraction and Spherical Aberration
 
 For a round lens with only defocus and spherical aberration, a change of scale makes every lens look the same.
 Measure the angles in units of $\alpha_0 = (\lambda/C_{30})^{1/4}$ and the lengths in units of $d_0 = (C_{30}\lambda^3)^{1/4}$.
@@ -115,9 +115,8 @@ For a round probe, the Fourier transform of @eq_probe_wave becomes a one-dimensi
 
 :::{figure} #fig-w13-probe
 :label: fig_w13_probe
-Left: the FW50 of a probe limited by spherical aberration, at the defocus that minimizes it, against the aperture, in the units of @eq_chi_reduced.
-The wave calculation (green) is compared with the diffraction and ray contributions of [W07](#probe-contributions) and with their combination by @eq_barth_kruit.
-Right: the intensity at the best focus for three apertures, normalized to the peak of the best probe.
+Left: FW50 of a probe limited by spherical aberration, at its best defocus, against the aperture in the units of @eq_chi_reduced, from the wave calculation (green) and from the [W07](#probe-contributions) contributions combined by @eq_barth_kruit.
+Right: intensity at the best focus for three apertures, relative to the peak of the best probe.
 :::
 
 @fig_w13_probe shows three results of the wave calculation.
@@ -134,7 +133,7 @@ The FW50 is a single number for a probe that has a core and a halo, and near the
 For imaging, the core makes the resolution and the halo adds a background, so a probe slightly above the best FW50 aperture can still give sharper images.
 
 (rays-and-waves)=
-## When Rays Are Enough
+## Rays and Waves
 
 @eq_ray_from_wavefront also tells us where the rays of the same lens land.
 @fig_w13_rays_waves compares the current inside a circle for the wave and for rays from the same $\chi$, at the same focus.
@@ -150,7 +149,7 @@ The fraction of the probe current inside a circle, for the wave (green) and for 
 The dotted line marks the FW50 of the wave.
 :::
 
-To compute the probe of a lens traced with em-ray-tracer, we fit its axial aberrations, refer them to the image side, and evaluate @eq_chi_abtem:
+To compute the probe of a lens traced with `em-ray-tracer`, we fit its axial aberrations, refer them to the image side, and evaluate @eq_chi_abtem:
 
 ```python
 fit = tracer.fit_aberrations(AberrationBasis.axial(5), plane="image", rotation="larmor")

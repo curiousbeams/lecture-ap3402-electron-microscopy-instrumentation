@@ -9,7 +9,7 @@ numbering:
 So far, every aberration we met was axial, blurring the image of a point on the axis in the same way for every point near it.
 A TEM images a whole field of view, an SEM scans its probe away from the axis, and a multi-beam SEM sends dozens of beams through its objective side by side.
 Points away from the axis are imaged with further aberrations, which grow with their distance from the axis.
-This page shows where these off-axial aberrations come from and what they look like, and the [next page](#w11-fitting-field-aberrations) computes them for a real lens with em-ray-tracer.
+This page shows where these off-axial aberrations come from and what they look like, and the [next page](#w11-fitting-field-aberrations) computes them for a real lens with `em-ray-tracer`.
 
 :::{admonition} Learning objectives
 :class: tip
@@ -46,7 +46,7 @@ A real lens has them for more reasons than this one, so each gets its own coeffi
 (five-aberrations)=
 ## The Five Third-Order Aberrations
 
-em-ray-tracer describes a round lens by the object position $w = x + iy$ and the object-side slope $\omega = x' + iy'$ of each ray, and writes its third-order error at the image as
+`em-ray-tracer` describes a round lens by the object position $w = x + iy$ and the object-side slope $\omega = x' + iy'$ of each ray, and writes its third-order error at the image as
 
 :::{math}
 :label: eq_seidel_deviation
@@ -68,8 +68,8 @@ These are the only third-order terms that rotational symmetry allows, since turn
 
 :::{figure} #fig-w11-patterns
 :label: fig_w11_patterns
-The patterns of the five third-order aberrations for an object point on the $x$ axis, made by three cones of rays (blue, green, orange from the inside out).
-Astigmatism is drawn for the outer cone at three focus settings, which shows its two line foci.
+The five third-order aberrations for an object point on the $x$ axis, from three cones of rays (blue, green, orange from the inside out).
+Astigmatism is drawn for the outer cone at three focus settings, showing its two line foci.
 Distortion is drawn on a grid of object points (gray), whose images it moves (orange).
 :::
 
@@ -91,7 +91,7 @@ $C_1$ is spherical aberration, $C_2$ and $C_3$ are coma, tied by $C_3 = 2\bar C_
 The [notation appendix](#notation) lists these names next to those of the other conventions we use, and [W12](#four-index-notation) adds the notation of the GPT code.
 
 (aberration-spots-widget)=
-## Try It
+## Interactive Aberration Spots
 
 The widget draws the spots of a grid of object points for any mix of the five aberrations, including the anisotropic ones, and one of them at full size.
 

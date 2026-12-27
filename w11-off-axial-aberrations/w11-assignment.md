@@ -11,7 +11,7 @@ Complete all four exercises and hand in one PDF report per group with your answe
 
 For each coding exercise, explain in the report what your code computes, which numerical parameters you chose and how you checked them, and what limits the accuracy of your result.
 Start from the [starter notebook](../notebooks/w11-assignment-starter.ipynb).
-It provides the Glaser lens of @tbl_w11_glaser, an electrostatic Schiske lens, the bundle of rays for an off-axial fit, the fit itself, and the deviations of the five third-order aberrations.
+It provides the Glaser lens of @table_glaser_aberrations, an electrostatic Schiske lens, the bundle of rays for an off-axial fit, the fit itself, and the deviations of the five third-order aberrations.
 
 :::
 
@@ -33,7 +33,7 @@ An aperture selects, from each object point $w$, a bundle of rays centered on a 
 The rays in the bundle have slopes $\omega = \omega_c + \omega_a$.
 
 1. Take a lens with spherical aberration $C_{30}$ only. Expand its deviation in powers of $\omega_a$, and find the coefficients of coma, astigmatism, field curvature, and distortion for the bundles of the aperture.
-2. Now take the Glaser lens of @tbl_w11_glaser. Where must the aperture be for the bundles to have no isotropic coma? Where is that point relative to the lens? Can the anisotropic coma be removed in the same way?
+2. Now take the Glaser lens of @table_glaser_aberrations. Where must the aperture be for the bundles to have no isotropic coma? Where is that point relative to the lens? Can the anisotropic coma be removed in the same way?
 3. Find all five coefficients of the Glaser lens for bundles centered on rays through that point. Which aberrations are left? Why does a thin lens with its aperture in the lens have no distortion? Check your answer by tracing cones of 1 mrad from object points 100 and 200 µm from the axis, centered on the chief ray (the starter's `cone` takes its slope), and compare their RMS spots with those of cones centered on the direction of the axis.
 ::::
 
@@ -42,7 +42,7 @@ The rays in the bundle have slopes $\omega = \omega_c + \omega_a$.
 ::::{exercise} Fitting the Glaser lens
 :label: ex_w11_fit
 
-1. Reproduce @tbl_w11_glaser with the starter notebook. Refit with fields of 25, 100, and 200 µm and aperture angles of 0.5, 2, and 4 mrad, scaled together. How do the coefficients change, and what does that tell you about the aberrations of fifth order?
+1. Reproduce @table_glaser_aberrations with the starter notebook. Refit with fields of 25, 100, and 200 µm and aperture angles of 0.5, 2, and 4 mrad, scaled together. How do the coefficients change, and what does that tell you about the aberrations of fifth order?
 2. Trace cones of 1 mrad from object points 0, 50, and 100 µm from the axis to planes up to 160 µm in front of the Gaussian image, and find the plane where the RMS radius of each spot is smallest. Using that a ray with object-side slope $\omega$ leaves the image with slope $\omega/M$, predict how far the best focus of an off-axis point moves, and compare with the traced shifts. How much smaller is the spot of the 100 µm point at its best focus than at the Gaussian image?
 3. Use @eq_pattern_sizes to find the radius of the field within which every off-axial aberration stays below the axial spherical aberration, for aperture angles of 0.5, 1, and 2 mrad. Which aberration sets the radius? How much larger would the field get with dynamic focus and dynamic stigmation, and what would you need to gain more?
 ::::

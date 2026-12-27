@@ -17,7 +17,7 @@ By the end of this page, you should be able to:
 
 1. Calculate the field of a round lens off the axis to a given expansion order.
 2. Explain the two sources of non-linearity in the exact ray equations, in the field and in the motion.
-3. Trace non-paraxial rays through a lens with em-ray-tracer at a chosen expansion order.
+3. Trace non-paraxial rays through a lens with `em-ray-tracer` at a chosen expansion order.
 4. Determine the spherical aberration of a lens from the growth of the ray deviation with the aperture angle.
 :::
 
@@ -101,7 +101,7 @@ For a magnetic lens, $B_y = -\tfrac{y}{2}B'$ and $B_z = B$, and the first line b
 :::
 
 (expansion-order)=
-## Aberrations Grow as the Cube of the Angle
+## Scaling with the Semi-Angle
 
 Let's trace rays through a magnetic lens with @eq_exact_ray and see what changes.
 We take a Glaser lens with $k^2 = 0.5$ at 200 kV, place a point object $20a$ in front of it, and launch cones of rays at increasing semi-angles $\alpha_o$.
@@ -109,9 +109,8 @@ At the paraxial (Gaussian) image, every paraxial ray would arrive exactly on the
 
 :::{figure} #fig-w05-cubic
 :label: fig_w05_cubic
-Mean distance from the axis at the Gaussian image of rays leaving an on-axis object point at semi-angle $\alpha_o$, through a Glaser lens ($k^2 = 0.5$, 200 kV), traced with em-ray-tracer at three expansion orders.
-On these logarithmic axes the points fall on a line of slope 3.
-The dashed line is $C_{30}\,\alpha_o^3$, with $C_{30}$ fitted to the order-3 rays.
+Mean distance from the axis at the Gaussian image of rays from an on-axis point at semi-angle $\alpha_o$, through a Glaser lens ($k^2 = 0.5$, 200 kV), traced with `em-ray-tracer` at three expansion orders.
+On these logarithmic axes the points fall on a line of slope 3, and the dashed line is $C_{30}\,\alpha_o^3$ fitted to the order-3 rays.
 :::
 
 In @fig_w05_cubic, we see the following.
@@ -133,7 +132,7 @@ This matters in [W06](#derivatives-matter), because an order-3 trace needs the f
 In the Larmor frame, paraxial rays through a magnetic lens stay in planes through the axis.
 In the lab frame, which is where @eq_exact_ray lives, they turn about the axis while they focus.
 The widget below traces @eq_exact_ray in your browser, for a Glaser and a Schiske lens.
-Its expansion orders are the same as em-ray-tracer's, and its *paraxial* option uses the linear equations of [W04](#w04-paraxial-ray-equation).
+Its expansion orders are the same as `em-ray-tracer`'s, and its *paraxial* option uses the linear equations of [W04](#w04-paraxial-ray-equation).
 It leaves out the relativistic corrections ($\gamma = 1$, $\hat\Phi = \Phi$), which at its 1 kV and 5 V beams change nothing you could see.
 
 :::{anywidget} https://curiousbeams.github.io/em-widgets/observable-notebook.mjs
@@ -157,7 +156,7 @@ It leaves out the relativistic corrections ($\gamma = 1$, $\hat\Phi = \Phi$), wh
    The outermost cone shrinks while the inner ones grow, because the outer rays cross the axis first.
 :::
 
-## Tracing with em-ray-tracer
+## Tracing with `em-ray-tracer`
 
 The code behind @fig_w05_cubic uses `Rays.from_cone`, which launches rings of rays from one object point, and `ODESolver.nonparaxial`, which integrates @eq_exact_ray with the field expanded to the order we choose:
 

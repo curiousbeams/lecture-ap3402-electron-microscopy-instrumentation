@@ -8,7 +8,7 @@ numbering:
 In this course, you will learn the physics of electron microscopy instrumentation: how electrons are emitted, how electric and magnetic fields focus and deflect them, what limits the sharpness of the probe or image, and how modern instruments correct these limits.
 
 The lecture notes derive the physics and the mathematics, and browser-based interactive widgets let you change the fields, lenses, and aberrations of the examples and see the effect.
-For numerical implementations and the computational assignments, we will use the open-source ray tracer [em-ray-tracer](https://github.com/curiousbeams/em-ray-tracer).
+For numerical implementations and the computational assignments, we will use the open-source ray tracer [`em-ray-tracer`](https://github.com/curiousbeams/em-ray-tracer).
 
 :::::{tab-set}
 
@@ -54,6 +54,11 @@ By the end of this course, you should be able to:
 Each week has lecture notes and an assignment, which you complete in a group of two or three and hand in as a written report on Brightspace before the next week's lecture.
 The groups are assigned at random on Brightspace each week.
 Your two lowest assignment grades do not count toward your final grade.
+@table_schedule lists the topic of each week.
+
+:::{table}
+:label: table_schedule
+:align: center
 
 | Week | Topic |
 |---|---|
@@ -72,6 +77,9 @@ Your two lowest assignment grades do not count toward your final grade.
 | W13 | [Wave aberrations](#w13-wave-aberrations) |
 | W14 | [Measuring and correcting wave aberrations](#w14-ronchigrams) |
 | W15 | [MEMS electron optics: scaling and tolerances](#w15-scaling) |
+
+The weekly topics, each linked to its first page.
+:::
 
 (running-code)=
 ## Running the Code

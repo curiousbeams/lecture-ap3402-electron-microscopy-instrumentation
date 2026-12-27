@@ -55,5 +55,5 @@ Use Glaser lenses at 200 kV with the object $20a$ upstream, as in @fig_w05_integ
 1. Implement the magnetic integral @eq_cs_magnetic, using the axial ray $h$ from the paraxial solver and the field derivatives from `lens.axial_derivative`. Compare the image-side $C_s$ with the fitted `C30` for $k^2$ from 0.3 to 2.
 2. Double the half-width $a$ at fixed $k^2$, keeping the object at $20a$. How do the image position, the magnification and $C_s$ change? Explain the result by rewriting the paraxial equation in the dimensionless coordinate $z/a$.
 3. Keep the lens fixed at $k^2 = 1$ and move the object from $10a$ to $200a$ upstream. Plot $C_{s,o}$ and $C_{s,i}$ against the object distance. Which one approaches a constant, and what does that constant describe?
-4. em-ray-tracer does not use the energy column $\delta$ of the ray state yet. Measure $C_c$ for the lens of part 3, with the object at $20a$, by tracing the same ray at the beam voltages $V(1 \pm \delta)$, and compare with @eq_cc_magnetic. Do not forget the factor $\kappa$.
+4. `em-ray-tracer` does not use the energy column $\delta$ of the ray state yet. Measure $C_c$ for the lens of part 3, with the object at $20a$, by tracing the same ray at the beam voltages $V(1 \pm \delta)$, and compare with @eq_cc_magnetic. Do not forget the factor $\kappa$.
 ::::

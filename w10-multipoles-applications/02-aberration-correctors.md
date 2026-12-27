@@ -13,7 +13,7 @@ numbering:
 By [Scherzer's theorem](#scherzer-theorem), a lens that is rotationally symmetric, static, free of space charge, and forms a real image always has positive spherical and chromatic aberration.
 In [W07](#optimum-angle) we saw the consequence, a probe limited by $C_s$ and $C_c$ rather than by the wavelength.
 A corrector gets around the theorem by giving up rotational symmetry, combining multipoles so that their aberrations cancel those of the round lenses.
-This page explains how the two kinds of spherical-aberration correctors in use today work, and checks one of them with em-ray-tracer.
+This page explains how the two kinds of spherical-aberration correctors in use today work, and checks one of them with `em-ray-tracer`.
 
 :::{admonition} Learning objectives
 :class: tip
@@ -23,7 +23,7 @@ By the end of this page, you should be able to:
 1. Explain how a combination of multipoles produces a round third-order term that can cancel spherical aberration.
 2. Derive the round third-order aberration of a thick hexapole.
 3. Calculate the hexapole strength that cancels the spherical aberration of the objective in a Rose corrector.
-4. Assess the residual aberrations of a corrected column with em-ray-tracer.
+4. Assess the residual aberrations of a corrected column with `em-ray-tracer`.
 :::
 
 (round-from-multipoles)=
@@ -46,7 +46,7 @@ Every element has to be aligned and stable to a small fraction of its strength, 
 
 A hexapole is simpler, since to first order in its strength it only adds three-fold astigmatism, $A_2$, the triangle of [W09](#four-multipoles), but to second order it also gives a round term.
 
-Take a hexapole of length $L$ and integrated strength $K$, in which a ray obeys $w'' = -(K/L)\,\bar w^2$, as for em-ray-tracer's thin `Multipole(3, K)` spread over $L$.
+Take a hexapole of length $L$ and integrated strength $K$, in which a ray obeys $w'' = -(K/L)\,\bar w^2$, as for `em-ray-tracer`'s thin `Multipole(3, K)` spread over $L$.
 A ray that enters parallel to the axis at $w_0$ leaves, to first order, with the slope $-K\bar w_0^2$, which is $A_2$.
 Inside the hexapole, though, the ray has already moved by $-(K/L)z^2\bar w_0^2/2$ by the time it reaches depth $z$, and the hexapole acts on the moved ray.
 Putting the moved ray back into the equation and integrating again gives, at the exit,
@@ -83,7 +83,7 @@ K^* = \sqrt{\frac{3C_s}{2Lh^4}}.
 Haider and colleagues built it into a 200 kV TEM, the first transmission microscope with corrected spherical aberration [@Haider_1998; @Haider_1998b].
 
 (hexapole-check)=
-## Checking the Corrector with em-ray-tracer
+## Checking the Corrector with `em-ray-tracer`
 
 In @fig_w10_hexapole we build the column from thin lenses, which have no aberrations of their own, and two 40 mm hexapoles traced as `MultipoleFieldLens` fields.
 A collimator makes the beam parallel in the first hexapole, two lenses of focal length 50 mm, spaced 100 mm apart, make the $-1$ transfer, and an objective with $h$ = 20 mm focuses the probe.
@@ -92,11 +92,11 @@ The first hexapole alone has $A_2 = Kh^3$, and the pair cancels it to about one 
 
 :::{figure} #fig-w10-hexapole
 :label: fig_w10_hexapole
-Aberrations at the probe of a hexapole corrector traced with em-ray-tracer, against the integrated strength of each hexapole.
+Aberrations at the probe of a hexapole corrector traced with `em-ray-tracer`, against the integrated strength of each hexapole.
 The spherical aberration of the pair follows @eq_hexapole_pair_c30, and the three-fold astigmatism of one hexapole follows $Kh^3$, while the pair cancels it.
 :::
 
-Replacing the thin objective by a Glaser lens with $f$ = 8.46 mm and $C_s$ = 166 mm, @eq_hexapole_k_star gives $K^*$ = 34 900 m$^{-2}$.
+Replacing the thin objective by a Glaser lens with $f$ = 8.46 mm and $C_s$ = 166 mm, @eq_hexapole_k_star gives $K^* = 34\,900~\mathrm{m^{-2}}$.
 At that strength, the traced column has $C_{30}$ = 3.4 µm, a correction to two parts in $10^5$.
 The fifth-order spherical aberration $C_{50}$ grows in the process, from 3.9 m to 60 m.
 In a corrected microscope, it is the fifth-order aberrations, and the stability of the many power supplies, that set the new limit on the aperture angle.

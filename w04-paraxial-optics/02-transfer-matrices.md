@@ -21,7 +21,7 @@ By the end of this page, you should be able to:
 
 1. Calculate the transfer matrix of a column of drifts and thin lenses.
 2. Determine the image planes and magnifications of a column from its transfer matrix.
-3. Construct a ray diagram of an electron column with apertures in em-ray-tracer.
+3. Construct a ray diagram of an electron column with apertures in `em-ray-tracer`.
 4. Explain the reciprocity between TEM and STEM imaging.
 :::
 
@@ -78,13 +78,17 @@ In a ray diagram, apertures clip the bundle, and they set the beam current and t
 ### Beyond Two Dimensions
 
 A magnetic lens rotates the image, which mixes $x$ and $y$, so a full description needs a $4\times 4$ matrix acting on $(x, x', y, y')$.
-em-ray-tracer goes one step further and uses $6\times 6$ matrices acting on $(x, x', y, y', \delta, 1)$, where $\delta$ is the relative energy deviation of the ray.
+`em-ray-tracer` goes one step further and uses $6\times 6$ matrices acting on $(x, x', y, y', \delta, 1)$, where $\delta$ is the relative energy deviation of the ray.
 The constant 1 in the last entry makes a deflector a matrix too, because a deflection by $\alpha_x$ adds $\alpha_x$ to $x'$ whatever the ray, which is an entry in the last column.
 For a round system without deflectors, the top-left $2\times 2$ block is the matrix of @eq_transfer_matrix_rays.
 
 ## A Scanning Electron Microscope
 
-We define each element by its axial position and its focal length or aperture radius.
+@table_sem_column defines each element by its axial position and its focal length or aperture radius.
+
+:::{table}
+:label: table_sem_column
+:align: center
 
 | type | name | axial position | aperture radius | focal length |
 |:--:|:--:|:--:|:--:|:--:|
@@ -95,7 +99,10 @@ We define each element by its axial position and its focal length or aperture ra
 | lens | objective | 1.3 | | 0.13 |
 | plane | specimen | 1.5 | | |
 
-In em-ray-tracer, the drifts between the elements follow from their positions and are not elements themselves:
+The elements of the SEM column, with positions, aperture radii, and focal lengths in meters.
+:::
+
+In `em-ray-tracer`, the drifts between the elements follow from their positions and are not elements themselves:
 
 ```{code} python
 from em_ray_tracer import Aperture, OpticalSystem, Plane, Rays, RayTracer, ThinLens
@@ -120,9 +127,9 @@ An aperture does not delete the rays it stops, but marks them in a mask, `alive`
 
 :::{figure} #fig-w04-sem-column
 :label: fig_w04_sem_column
-The column of the table, traced with em-ray-tracer, with $z$ running down the page as in a microscope.
-C1 forms a crossover just below it, C2 images that crossover above the objective aperture, and the objective focuses the beam onto the specimen.
-The spray and objective apertures stop the outer rays, and only 22% of the fan reaches the specimen.
+The column of @table_sem_column traced with `em-ray-tracer`, with $z$ running down the page as in a microscope.
+C1 forms a crossover just below it, C2 images it above the objective aperture, and the objective focuses the beam onto the specimen.
+The apertures stop the outer rays, and 22% of the fan reaches the specimen.
 :::
 
 For this column, the system matrix from the source to the specimen has $B \approx 0$ and $A = -0.077$, so the specimen plane is an image of the source, demagnified 13 times.

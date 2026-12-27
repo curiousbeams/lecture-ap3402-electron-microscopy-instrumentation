@@ -11,7 +11,7 @@ Complete all four exercises and hand in one PDF report per group with your answe
 
 For each coding exercise, explain in the report what your code computes, which numerical parameters you chose and how you checked them, and what limits the accuracy of your result.
 Start from the [starter notebook](../notebooks/w15-assignment-starter.ipynb).
-It provides the MEMS einzel lens of the lecture at any size, its focal properties from em-ray-tracer, the [probe model](#barth-kruit), and the lens with one or more electrodes moved sideways.
+It provides the MEMS einzel lens of the lecture at any size, its focal properties from `em-ray-tracer`, the [probe model](#barth-kruit), and the lens with one or more electrodes moved sideways.
 
 :::
 
@@ -33,14 +33,14 @@ It provides the MEMS einzel lens of the lecture at any size, its focal propertie
 
 1. With `lens_properties`, compute the focal length, working distance, $C_s$, and $C_c$ of the accelerating lens at $R$ = 200 µm and at 50 µm, and check that they are proportional to $R$.
 2. Find the voltage of the middle electrode in the decelerating mode that gives the same working distance, with `brentq` on `focal_plane`, and its $C_s$ and $C_c$. Compute the best probe against $R$, with the field limit, for both modes. Which mode gives the smaller probe, and at which bore? Why does the field limit even out the difference between the modes that we found in [W06](#einzel-modes)?
-3. Repeat for a cold field emitter ($B_r = 10^9$ A m$^{-2}$ sr$^{-1}$ V$^{-1}$, $\Delta U$ = 0.3 eV, as in [W07](#id-curves)), and separately for a field limit of $3 \times 10^7$ V/m. Which of the two changes moves the best bore, and which only changes the probe size?
+3. Repeat for a cold field emitter ($B_r = 10^9~\mathrm{A\,m^{-2}\,sr^{-1}\,V^{-1}}$, $\Delta U$ = 0.3 eV, as in [W07](#id-curves)), and separately for a field limit of $3 \times 10^7$ V/m. Which of the two changes moves the best bore, and which only changes the probe size?
 ::::
 
 ::::{exercise} Moving electrodes
 :label: ex_w15_shifts
 
-1. With `moved_lens` and `fit_cone`, reproduce the table of [](#moving-one-electrode) for shifts of 1 µm and 5 µm. Is the response linear? Which other aberration appears, and how does it grow with the shift?
-2. Compare the sum of the three electrodes with em-ray-tracer's own shift of the whole lens, `round_lens(bem, R, v_middle, shift=(dx, 0.0))`.
+1. With `moved_lens` and `fit_cone`, reproduce @table_electrode_shifts for shifts of 1 µm and 5 µm. Is the response linear? Which other aberration appears, and how does it grow with the shift?
+2. Compare the sum of the three electrodes with `em-ray-tracer`'s own shift of the whole lens, `round_lens(bem, R, v_middle, shift=(dx, 0.0))`.
 3. Move the entrance and exit electrodes by +1 µm and the middle one by −1 µm. What happens to the coma and to the image position? If you could test a stack for only one pattern of misalignment, which would you choose, and why?
 4. Repeat one of the shifts at $R$ = 50 µm, with the shift scaled by the same factor, and confirm that the coefficients per unit shift do not change.
 ::::

@@ -34,7 +34,7 @@ A lens simulation has four steps.
 We have done steps 3 and 4, and this page is about step 2, where most of the numerical error comes from.
 
 (three-methods)=
-## Three Ways to Solve Laplace's Equation
+## Methods for Solving Laplace's Equation
 
 In the space between the electrodes, the potential satisfies Laplace's equation, and the electrodes fix its value on their surfaces.
 There are three common ways to solve this problem numerically.
@@ -74,7 +74,7 @@ On the axis, $i = 0$, the term $(1/r)\,\partial\Phi/\partial r$ becomes $\partia
 
 Nodes inside an electrode, and on the outer edges of the box, have a fixed potential.
 Writing @eq_fd_stencil or @eq_fd_axis for every free node gives one sparse linear system, which `FDGrid.solve` hands to a sparse direct solver.
-Older programs, and the reader's appendix, instead sweep the grid repeatedly, replacing each node by the weighted average of its neighbors until nothing changes.
+Older programs, and the course reader's appendix, instead sweep the grid repeatedly, replacing each node by the weighted average of its neighbors until nothing changes.
 Both give the same answer, but the direct solve is exact to rounding error, while the iteration stops at a tolerance.
 
 ```{code} python
@@ -95,9 +95,9 @@ Halving the grid spacing makes the answer four times more accurate and the syste
 
 :::{figure} #fig-w06-convergence
 :label: fig_w06_convergence
-Error of the two solvers against the exact potential of two tubes of radius $R$ at 0 V and 1000 V, on the axis between $0.2R$ and $2.5R$ from the junction.
-Left: finite differences, against the number of nodes per tube radius.
-Right: boundary elements, against the number of panels per tube, for the potential and for its fourth derivative.
+Error of the two solvers against the exact potential of two tubes of radius $R$ at 0 V and 1000 V, on the axis from $0.2R$ to $2.5R$ from the junction.
+Left: finite differences, against nodes per tube radius.
+Right: boundary elements, against panels per tube, for the potential and its fourth derivative.
 :::
 
 (boundary-elements)=
@@ -171,10 +171,10 @@ Iterative solvers stopped at a tolerance, and irregular finite-element meshes, p
 :label: fig_w06_derivatives
 Fourth derivative of the axial potential of the einzel lens of [W03](#fem-fields) (middle plate at −8 kV).
 The finite-difference grid has $h$ = 0.05 mm.
-The B-spline is the fit that em-ray-tracer makes to any sampled field.
+The B-spline is the fit that `em-ray-tracer` makes to any sampled field.
 :::
 
-em-ray-tracer handles sampled fields by fitting a B-spline to them, which smooths the noise at the cost of some bias where the field changes quickly.
+`em-ray-tracer` handles sampled fields by fitting a B-spline to them, which smooths the noise at the cost of some bias where the field changes quickly.
 For the rounded samples in @fig_w06_derivatives, the spline brings the error down to 7%.
 
 > Before trusting an aberration coefficient computed from someone else's field, plot the fourth derivative of the axial potential, because if it is noisy, so is the coefficient.
@@ -192,7 +192,7 @@ The axial field is $B(z) = -\mu_0\, \psi'(z)$.
 Three numbers check the solution:
 
 - the integral of $B$ along the axis is $\mu_0 NI$ to four digits, as Ampère's law requires;
-- the full width at half maximum of $B(z)$ is 11.4 mm, close to the effective length $\sqrt{S^2 + 0.45\,d^2}$ = 12.0 mm that the reader quotes for such lenses;
+- the full width at half maximum of $B(z)$ is 11.4 mm, close to the effective length $\sqrt{S^2 + 0.45\,d^2}$ = 12.0 mm that the course reader quotes for such lenses;
 - a Glaser field with the same peak and width has 39% more area under it, because of its long tails, so fitting a Glaser model by its width overestimates the focusing.
 
 :::{figure} #fig-w06-magnetic-field

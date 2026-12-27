@@ -16,7 +16,7 @@ By the end of this page, you should be able to:
 
 1. Calculate the deflection angle and the energy dispersion of electrostatic and magnetic deflectors.
 2. Determine the kicks of a double deflector that tilt the beam about a given pivot point.
-3. Correct the two-fold astigmatism of a lens with a stigmator, using the optimizer of em-ray-tracer.
+3. Correct the two-fold astigmatism of a lens with a stigmator, using the optimizer of `em-ray-tracer`.
 :::
 
 (deflection-angle)=
@@ -54,13 +54,13 @@ For deflectors at $z_1$ and $z_2$ that should tilt the beam by $\tau$ about a pi
 :::
 
 which add up to $\tau$ and cancel each other's displacement at $z_p$.
-em-ray-tracer's `DoubleDeflector` takes the tilt, the shift, and the pivot plane, and works out the kicks.
+`em-ray-tracer`'s `DoubleDeflector` takes the tilt, the shift, and the pivot plane, and works out the kicks.
 On the right of @fig_w10_deflectors, the pivot sits in the objective, and the beam passes through its center at every scan position while the probe moves just as far.
 A TEM uses the same pair with the pivot in the specimen plane, to tilt the illumination without moving it off the area being imaged.
 
 :::{figure} #fig-w10-deflectors
 :label: fig_w10_deflectors
-Scanning a parallel beam across a sample in the back focal plane of a thin objective, traced with em-ray-tracer, for five tilts.
+Scanning a parallel beam across a sample in the back focal plane of a thin objective, traced with `em-ray-tracer`, for five tilts.
 Left: one deflector (dashed line).
 Right: two deflectors with the pivot in the objective.
 :::
@@ -78,9 +78,9 @@ Since a quadrupole's orientation should be adjustable, a stigmator is two quadru
 Their two strengths set the real and imaginary parts of the correction.
 
 (stigmating-with-ert)=
-## Stigmating with em-ray-tracer
+## Stigmating with `em-ray-tracer`
 
-em-ray-tracer can do the stigmation for us, as in @fig_w10_stigmator, where a Glaser objective images a point, and a weak thin quadrupole above it plays the role of the out-of-round bore.
+`em-ray-tracer` can do the stigmation for us, as in @fig_w10_stigmator, where a Glaser objective images a point, and a weak thin quadrupole above it plays the role of the out-of-round bore.
 At the image, this adds $|C_{12}|$ = 192 µm, referred to the object side, and 57 µm on the image side.
 The top row shows the line foci and the round disc between them.
 A second thin quadrupole, the stigmator, starts almost switched off.
@@ -89,10 +89,10 @@ One step of the LBFGS optimizer brings $|C_{12}|$ below $10^{-11}$ m, and the bo
 
 :::{figure} #fig-w10-stigmator
 :label: fig_w10_stigmator
-Spots of a Glaser objective with an out-of-round defect, at the image and at the two line foci, before (top) and after (bottom) em-ray-tracer optimized the stigmator.
+Spots of a Glaser objective with an out-of-round defect, at the image and at the two line foci, before (top) and after (bottom) `em-ray-tracer` optimized the stigmator.
 :::
 
-The stigmator sits at a different height than the defect, so it needs a different strength, here $-6.48$ m$^{-1}$ against the defect's 2.0 m$^{-1}$.
+The stigmator sits at a different height than the defect, so it needs a different strength, here $-6.48~\mathrm{m^{-1}}$ against the defect's $2.0~\mathrm{m^{-1}}$.
 The two crossed quadrupoles also form a weak [doublet](#quadrupole-doublet), which focuses in both planes, so the image moves by 1.6 µm and the focus has to be readjusted.
 On a microscope, the operator does the same by eye, adjusting the two stigmator controls and the focus until the image is sharp.
 [W14](#ronchigram-measurement) shows how the astigmatism can be measured, and so corrected automatically.

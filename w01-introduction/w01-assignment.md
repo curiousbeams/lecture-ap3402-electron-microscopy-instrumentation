@@ -31,7 +31,7 @@ For a secondary electron yield of 0.25, i.e. on average 0.25 secondary electrons
 
 1. A feature is visible when its contrast exceeds five times the noise, and the noise in a pixel that detects $N$ electrons is $\sqrt{N}$. How many electrons must be detected per pixel, and how many must arrive?
 2. What is the dwell time at a probe current of 100 pA, and how long does a 1024 × 1024 image take?
-3. What probe current would you need to image an area of (100 µm)$^2$ at 1 nm per pixel in one hour?
+3. What probe current would you need to image an area of (100 µm)² at 1 nm per pixel in one hour?
 4. Give two reasons why increasing the probe current of a single beam makes it harder to keep the probe small. How does a multi-beam SEM get around this?
 ::::
 

@@ -1,5 +1,5 @@
 ---
-title: How Much Current Fits in a Probe
+title: Current in a Focused Probe
 short_title: Probe Current
 label: w07-probe-current
 numbering:
@@ -32,7 +32,7 @@ For every current, we optimize the angle and record the smallest probe, and the 
 
 :::{figure} #fig-w07-id-curves
 :label: fig_w07_id_curves
-Probe current against the smallest probe size, at the best half-angle for every current, for a Schottky source ($B_r = 10^8$ A m$^{-2}$ sr$^{-1}$ V$^{-1}$, $\Delta U$ = 0.5 eV) at 30 kV and 1 kV, and for a cold field emitter ($B_r = 10^9$ A m$^{-2}$ sr$^{-1}$ V$^{-1}$, $\Delta U$ = 0.3 eV) at 1 kV. The objective has $C_s = C_c$ = 5 mm.
+Probe current against the smallest probe size, at the best half-angle for every current, for a Schottky source ($B_r = 10^8~\mathrm{A\,m^{-2}\,sr^{-1}\,V^{-1}}$, $\Delta U$ = 0.5 eV) at 30 kV and 1 kV, and for a cold field emitter ($B_r = 10^9~\mathrm{A\,m^{-2}\,sr^{-1}\,V^{-1}}$, $\Delta U$ = 0.3 eV) at 1 kV. The objective has $C_s = C_c$ = 5 mm.
 :::
 
 Each curve has two parts.
@@ -56,7 +56,7 @@ I_\Lambda = K_\Lambda B_r,
 K_\Lambda = \left(\frac{0.54\,\pi}{2}\right)^2 \frac{h^2}{2me} = 1.08\times 10^{-18}\ \mathrm{m^2\,sr\,V}.
 :::
 
-For a Schottky source with $B_r = 10^8$ A m$^{-2}$ sr$^{-1}$ V$^{-1}$, $I_\Lambda$ = 108 pA, at any beam energy and for any lens.
+For a Schottky source with $B_r = 10^8~\mathrm{A\,m^{-2}\,sr^{-1}\,V^{-1}}$, $I_\Lambda$ = 108 pA, at any beam energy and for any lens.
 The energy and the lens only decide how large the probe that carries this current is, here 0.96 nm at 30 kV and 10.4 nm at 1 kV, the dots in @fig_w07_id_curves.
 
 $I_\Lambda$ is close to the [coherent current](#coherent-current), @eq_coherent_current, which is $3.8\times 10^{-19} B_r$.
@@ -97,7 +97,7 @@ Probe current against probe size for a 5 kV SEM with an objective of $C_s = C_c$
 :::
 
 (probe-left-out)=
-## What We Left Out
+## Limitations of the Model
 
 @eq_barth_kruit assumes a perfectly focused, stigmated, and aligned probe on the axis.
 Several effects make real probes larger:

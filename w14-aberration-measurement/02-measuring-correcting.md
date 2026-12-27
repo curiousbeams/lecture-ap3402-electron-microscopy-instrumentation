@@ -41,7 +41,11 @@ Fitting the measured Hessians of all patches with the basis of @eq_chi_abtem, up
 
 @fig_w14_measure shows the measurement for the corrected probe of the previous page, at an underfocus of 400 nm and with two-fold and three-fold astigmatism and axial coma added.
 The probe moves by 0.3 nm, and 529 patches of 32 × 32 pixels each give a Hessian.
-The fit recovers every coefficient to within 3 %:
+The fit recovers every coefficient to within 3%, as @table_hessian_fit shows.
+
+:::{table}
+:label: table_hessian_fit
+:align: center
 
 | Coefficient | True | Measured |
 |---|---|---|
@@ -50,6 +54,9 @@ The fit recovers every coefficient to within 3 %:
 | $C_{21}$ | 400 nm at −1.00 rad | 403 nm at −0.92 rad |
 | $C_{23}$ | 300 nm at 0.30 rad | 307 nm at 0.29 rad |
 | $C_{30}$ | 50 µm | 48.7 µm |
+
+The aberrations added to the probe and those measured from the Hessians of the Ronchigram.
+:::
 
 $C_{32}$ and $C_{34}$, which are zero, come out at 1.6 and 0.6 µm, a measure of the noise of the method.
 

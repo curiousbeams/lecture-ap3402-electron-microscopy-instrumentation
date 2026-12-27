@@ -11,7 +11,7 @@ numbering:
 ---
 
 On the [previous page](#w09-multipole-fields) we saw that a quadrupole has a field that grows linearly with the distance from the axis, like a lens, but focuses in one plane while it defocuses in the other.
-Here we work out its first-order optics, check it with em-ray-tracer, and see how two quadrupoles together can focus in both planes.
+Here we work out its first-order optics, check it with `em-ray-tracer`, and see how two quadrupoles together can focus in both planes.
 
 :::{admonition} Learning objectives
 :class: tip
@@ -20,7 +20,7 @@ By the end of this page, you should be able to:
 
 1. Derive the transfer matrices of a quadrupole in the sharp-cut-off model.
 2. Calculate the focal lengths of a quadrupole in its focusing and defocusing planes.
-3. Compare the sharp-cut-off model with a quadrupole traced in em-ray-tracer.
+3. Compare the sharp-cut-off model with a quadrupole traced in `em-ray-tracer`.
 4. Explain why a quadrupole doublet focuses in both planes.
 :::
 
@@ -73,17 +73,17 @@ For a stronger one, the focusing plane is weaker and the defocusing plane strong
 At $\beta L = \pi$, $f_x$ is infinite, and a ray that enters parallel to the axis leaves parallel to it, on the other side.
 
 (quadrupole-check)=
-## Checking the Model with em-ray-tracer
+## Checking the Model with `em-ray-tracer`
 
-em-ray-tracer describes a multipole field by the strengths of its harmonics along the axis, `MultipoleFieldLens.from_axial_analytical({2: (a2, b2)}, ...)`, and traces rays through it with the full non-paraxial equations.
+`em-ray-tracer` describes a multipole field by the strengths of its harmonics along the axis, `MultipoleFieldLens.from_axial_analytical({2: (a2, b2)}, ...)`, and traces rays through it with the full non-paraxial equations.
 In @fig_w09_quadrupole, the skew strength $b_2(z)$ of a magnetic quadrupole is a block of length 20 mm with edges 0.1 mm wide.
 On the left, rays that enter parallel to the axis converge in $x$ and diverge in $y$.
-On the right, the focal lengths come from the transfer matrix that em-ray-tracer builds by tracing the principal rays, `transfer_map(z_start, z_end, r_interest=...)`.
+On the right, the focal lengths come from the transfer matrix that `em-ray-tracer` builds by tracing the principal rays, `transfer_map(z_start, z_end, r_interest=...)`.
 They agree with @eq_quad_focal_lengths to three digits over the whole range.
 
 :::{figure} #fig-w09-quadrupole
 :label: fig_w09_quadrupole
-A magnetic quadrupole traced with em-ray-tracer.
+A magnetic quadrupole traced with `em-ray-tracer`.
 Left: rays entering parallel to the axis at three heights, in the focusing ($x$) and defocusing ($y$) planes, for $\beta L = 1$, and the shaded band is the quadrupole.
 Right: ratio of the focal lengths in the two planes from the traced transfer matrix, against the sharp-cut-off model.
 :::

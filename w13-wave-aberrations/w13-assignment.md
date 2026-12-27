@@ -21,7 +21,7 @@ It provides the aberration function in abTEM's notation, round probes by a Hanke
 :label: ex_w13_wavefront
 
 1. Show that the path from a point at a distance $r$ from the axis of a thin lens to its focus is longer than the axial path by about $r^2/2f$. What phase must an ideal lens add to a plane wave?
-2. For spherical aberration alone, write the wavefront error $W(\alpha)$ from @eq_chi_abtem and @eq_chi_from_w, and show that @eq_ray_from_wavefront gives the ray deviation $C_{30}\alpha^3$ of [W05](#aberration-perturbation). Check that $W$ is the four-index term $c_{2200}|\omega|^4$ of [W12](#four-index-notation) with the conversion of @tbl_w12_crosswalk.
+2. For spherical aberration alone, write the wavefront error $W(\alpha)$ from @eq_chi_abtem and @eq_chi_from_w, and show that @eq_ray_from_wavefront gives the ray deviation $C_{30}\alpha^3$ of [W05](#aberration-perturbation). Check that $W$ is the four-index term $c_{2200}|\omega|^4$ of [W12](#four-index-notation) with the conversion of @table_aberration_names.
 3. Derive @eq_chi_reduced. Why are $\alpha_0$ and $d_0$ the only angle and length that can be formed from $C_{30}$ and $\lambda$?
 4. Rayleigh's rule asks that $\chi$ vary by no more than $\pi/2$ across the aperture. For an aperture $x$ in the units of @eq_chi_reduced, find the defocus $D$ that makes the peak-to-valley variation of $\chi$ smallest, and the largest aperture that meets the rule. Compare both with the best probe of @fig_w13_probe.
 ::::

@@ -94,7 +94,7 @@ I_c = B\, \pi\ell_c^2\, \pi\sigma^2 = \frac{B\lambda^2}{4} = \frac{h^2}{8me}\, B
 :::
 
 where we used $B = B_r \hat\Phi$ and $\lambda^2 = h^2/(2me\hat\Phi)$, so the accelerating voltage drops out.
-With $h^2/8me = 3.8 \times 10^{-19}$ V m$^2$, a Schottky source with $B_r = 10^8$ A m$^{-2}$ sr$^{-1}$ V$^{-1}$ can deliver about 40 pA of coherent current, and a cold field emitter ten times more.
+With $h^2/8me = 3.8 \times 10^{-19}~\mathrm{V\,m^2}$, a Schottky source with $B_r = 10^8~\mathrm{A\,m^{-2}\,sr^{-1}\,V^{-1}}$ can deliver about 40 pA of coherent current, and a cold field emitter ten times more.
 The prefactor depends on how exactly we define the coherent area, but in every definition the coherent current is fixed by the reduced brightness.
 The same bound limits the current in a diffraction-limited probe, which we will meet in [](#current-i-lambda).
 
@@ -115,7 +115,7 @@ Electrons passing on either side of the wire are deflected toward it by a small 
 
 :::{figure} #fig-w02-biprism
 :label: fig_w02_biprism
-Rays from a point source through a biprism, traced with em-ray-tracer, with the angles exaggerated.
+Rays from a point source through a biprism, traced with `em-ray-tracer`, with the angles exaggerated.
 Rays passing left of the wire are deflected to the right, and vice versa.
 Extended backward (dotted), each half of the beam appears to come from its own virtual source, and the two halves overlap at the detector.
 :::
@@ -127,7 +127,7 @@ Tonomura and coworkers used a biprism to show that the fringes build up one elec
 Off-axis electron holography uses a biprism in the same way to measure the phase of the electron wave.
 
 (interference-widget)=
-## Try It
+## Interactive Interferometers
 
 The widget below simulates both interferometers, for a source with a Gaussian spread of illumination angles, and counts the electrons as they arrive at the detector.
 In biprism mode, the source sits 0.1 m above the wire and the detector 0.3 m below it.

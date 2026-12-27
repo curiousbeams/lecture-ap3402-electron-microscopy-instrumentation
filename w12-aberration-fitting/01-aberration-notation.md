@@ -22,7 +22,7 @@ By the end of this page, you should be able to:
 :::
 
 (aberration-function)=
-## One Function for All Aberrations
+## The Aberration Function
 
 In [W11](#five-aberrations), the two coma terms were tied together, since the second carried the conjugate of the first coefficient in @eq_seidel_deviation.
 The reason is that all the ray deviations of a lens derive from one scalar function of the slope $\omega$ and the object point $w$ of a ray, the **aberration function** $\chi(\omega, w)$:
@@ -55,7 +55,7 @@ and by @eq_aberration_function each term deflects a ray by
 \qquad f = \omega^j\,\bar\omega^k\,w^l\,\bar w^m .
 :::
 
-The ray-tracing code GPT names its aberrations by these four indices, and em-ray-tracer's `AberrationBasis.full` calls the same terms `o{j}{k}w{l}{m}`.
+The ray-tracing code GPT names its aberrations by these four indices, and `em-ray-tracer`'s `AberrationBasis.full` calls the same terms `o{j}{k}w{l}{m}`.
 
 (reading-a-term)=
 ### Reading a Term
@@ -73,13 +73,13 @@ A term and its partner with the indices swapped in pairs, $k\,j\,m\,l$, describe
 
 :::{figure} #fig-w12-terms
 :label: fig_w12_terms
-The patterns of ten terms of the aberration function, labeled by their indices $j\,k\,l\,m$, for a real coefficient.
-Each object point of a 5×5 grid sends two cones of rays (blue, orange), drawn as small circles around the point, which the term deforms.
-The top row has the axial aberrations, the same everywhere, and the bottom row has the [off-axial ones](#five-aberrations) and one term that a round lens does not allow.
+Patterns of ten terms of the aberration function, labeled $j\,k\,l\,m$, for real coefficients.
+Each point of a 5×5 grid sends two cones of rays (blue, orange), drawn as circles that the term deforms.
+The top row has the axial aberrations, and the bottom row the [off-axial ones](#five-aberrations) and one term a round lens does not allow.
 :::
 
 (notation-crosswalk)=
-## One Aberration, Several Names
+## Converting Between Notations
 
 We now have three notations in use: the names of [W11](#notation-off-axial), the four indices, and the polar $C_{nm}$ of [W05](#cs-check) (and of wave-optics codes such as abTEM).
 They differ by constant factors, because each puts a different number in front of the monomial.
@@ -90,13 +90,14 @@ For the axial terms, with $n = j + k - 1$ and $m = |k - j|$,
 C_{nm}\, e^{i m \phi_{nm}} = (n + 1)\, c_{jk00} ,
 :::
 
-and @tbl_w12_crosswalk lists the terms we use most.
+and @table_aberration_names lists the terms we use most.
 We checked every factor in the notebook by fitting the same rays in both notations, and they agree to all printed digits.
 
-:::{table} The aberrations we meet most, in three notations. The last column converts the four-index coefficient.
-:label: tbl_w12_crosswalk
+:::{table}
+:label: table_aberration_names
+:align: center
 
-| Aberration | $j\,k\,l\,m$ | em-ray-tracer, `full` | em-ray-tracer, named | Conversion |
+| Aberration | $j\,k\,l\,m$ | `em-ray-tracer`, `full` | `em-ray-tracer`, named | Conversion |
 |---|---|---|---|---|
 | defocus | 1 1 0 0 | `o11w00` | `C10` | $C_{10} = 2c_{1100}$ |
 | two-fold astigmatism | 0 2 0 0 | `o02w00` | `C12` | $C_{12}e^{2i\phi_{12}} = 2c_{0200}$ |
@@ -107,6 +108,9 @@ We checked every factor in the notebook by fitting the same rays in both notatio
 | field astigmatism | 0 2 2 0 | `o02w20` | `field_astigmatism` | $c_\mathrm{ast} = 2c_{0220}$ |
 | field curvature | 1 1 1 1 | `o11w11` | `field_curvature` | $c_\mathrm{curv} = 2c_{1111}$ |
 | distortion | 0 1 2 1 | `o01w21` | `distortion` | $c_\mathrm{dist} = c_{0121}$ |
+
+The aberrations we meet most, in three notations.
+The last column converts the four-index coefficient.
 :::
 
 The [notation appendix](#notation) collects these with the other conventions of the course.
@@ -114,7 +118,7 @@ The [notation appendix](#notation) collects these with the other conventions of 
 > Every aberration is a term of one function, $\chi$, and four indices say what it does: its order, how it repeats around the aperture, how it grows and turns across the field, and whether a round lens may have it.
 
 (aberration-terms-widget)=
-## Try It
+## Interactive Aberration Terms
 
 The widget draws the pattern of any one term.
 
@@ -130,7 +134,7 @@ The widget draws the pattern of any one term.
 2. Set $j\,k = 0\,2$ and try $l\,m = 2\,0$, $1\,1$, and $0\,2$. Which of them does a round lens allow, and which way do the line foci point in each?
 3. Find every third-order term that a round lens allows, and compare the list with [W11](#five-aberrations).
 4. Choose a real monomial, such as $1\,1\,1\,1$, and switch the coefficient to imaginary. Why does nothing happen?
-5. Compare $0\,2\,0\,0$ with $2\,0\,0\,0$. Why does em-ray-tracer keep only one of them?
+5. Compare $0\,2\,0\,0$ with $2\,0\,0\,0$. Why does `em-ray-tracer` keep only one of them?
 :::
 
 :::{tip} Notebook

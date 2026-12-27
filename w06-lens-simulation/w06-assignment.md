@@ -33,7 +33,7 @@ Start from the [starter notebook](../notebooks/w06-assignment-starter.ipynb), wh
 Take the einzel lens of [W03](#fem-fields) (bore radius 2 mm, plates 1 mm thick and 3 mm apart, middle plate at −8 kV, 10 kV beam).
 
 1. Solve it with `FDGrid` at $h$ = 0.1, 0.05 and 0.025 mm and with `RingBEM` at 20, 40 and 80 panels per side. Compare $\varphi''(0)$ and $\varphi''''(0)$ from each, differencing the grid values for the finite-difference solutions. Which solver converges faster, and why is the finite-difference convergence slower here than in @fig_w06_convergence?
-2. Round the finite-difference axial potential at $h$ = 0.05 mm to 0.01 V and to 1 V, and pass each to em-ray-tracer with `RoundFieldLens.from_axial_samples`. Fit $C_{s,\infty}$ as in @fig_w06_cs_fit and compare with the boundary-element value. Plot $\varphi''''$ of the spline em-ray-tracer fitted in each case.
+2. Round the finite-difference axial potential at $h$ = 0.05 mm to 0.01 V and to 1 V, and pass each to `em-ray-tracer` with `RoundFieldLens.from_axial_samples`. Fit $C_{s,\infty}$ as in @fig_w06_cs_fit and compare with the boundary-element value. Plot $\varphi''''$ of the spline `em-ray-tracer` fitted in each case.
 3. Now use a 1 keV beam and the same electrodes. For each mode, find the middle-plate voltage that gives $f$ = 20 mm, and compute $C_{s,\infty}$ and $C_{c,\infty}$ for both. Which mode would you choose, and what limits it?
 4. Compute the surface field on the middle plate from the solved charge densities. Plot it along the outline of the plate, and show what happens to its maximum when you double and quadruple the number of panels. What is a sensible number to compare with a breakdown limit?
 ::::

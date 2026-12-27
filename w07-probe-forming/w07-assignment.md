@@ -31,7 +31,7 @@ Start from the [starter notebook](../notebooks/w07-assignment-starter.ipynb), wh
 :label: ex_w07_calculator
 
 Implement @eq_source_image to @eq_barth_kruit as a function of the half-angle, the current, the beam voltage, the brightness, the energy spread, $C_s$, and $C_c$.
-Take a Schottky source with $d_v$ = 30 nm, $B_r = 10^8$ A m$^{-2}$ sr$^{-1}$ V$^{-1}$, and an FW50 energy spread of 1 eV, at 80 kV, with $C_s$ = 1 mm and $C_c$ = 2 mm.
+Take a Schottky source with $d_v$ = 30 nm, $B_r = 10^8~\mathrm{A\,m^{-2}\,sr^{-1}\,V^{-1}}$, and an FW50 energy spread of 1 eV, at 80 kV, with $C_s$ = 1 mm and $C_c$ = 2 mm.
 
 1. Compute all four contributions and the probe size for $\alpha$ = 10 mrad and a source-to-probe magnification of 1/150. What is the current?
 2. At that current, plot the contributions and the probe size against $\alpha$, and find the best angle. Which contributions balance there?
@@ -53,12 +53,12 @@ The starter notebook sets up a Glaser objective at 30 kV that images a point $30
 ::::{exercise} A low-voltage SEM
 :label: ex_w07_sem
 
-A Schottky source with $d_v$ = 30 nm, $B_r = 10^8$ A m$^{-2}$ sr$^{-1}$ V$^{-1}$, and an FW50 energy spread of 1 eV is extracted at 5 kV.
+A Schottky source with $d_v$ = 30 nm, $B_r = 10^8~\mathrm{A\,m^{-2}\,sr^{-1}\,V^{-1}}$, and an FW50 energy spread of 1 eV is extracted at 5 kV.
 The gun lens is a thin electrostatic lens with source-side coefficients $C_{s,g} = C_{c,g}$ = 5 mm.
 The objective has target-side coefficients $C_s = C_c$ = 5 mm, the final beam energy is 5 keV, and the probe current is 100 pA.
 
 1. Find the best half-angle and the probe size, first without and then with the gun lens, using @eq_gun_lens. Which contribution dominates, and what is the source-to-probe magnification?
 2. Derive @eq_gun_lens from the Helmholtz–Lagrange relation, @eq_helmholtz_lagrange.
-3. Replace the source by a cold field emitter with $d_v$ = 2 nm, $B_r = 10^9$ A m$^{-2}$ sr$^{-1}$ V$^{-1}$, and an FW50 energy spread of 0.3 eV, behind the same gun lens. How much smaller is the probe at 100 pA? Above which current does the gun lens add more than 10% to the probe size?
+3. Replace the source by a cold field emitter with $d_v$ = 2 nm, $B_r = 10^9~\mathrm{A\,m^{-2}\,sr^{-1}\,V^{-1}}$, and an FW50 energy spread of 0.3 eV, behind the same gun lens. How much smaller is the probe at 100 pA? Above which current does the gun lens add more than 10% to the probe size?
 4. Keep the Schottky source and change the final beam energy to 1 keV and to 30 keV, with the same lenses. Plot the probe size at 100 pA against the beam energy. In [W08](#probe-ee) we will add the Coulomb interactions in the column to this calculation.
 ::::

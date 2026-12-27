@@ -25,7 +25,7 @@ By the end of this page, you should be able to:
 :::
 
 (round-lenses)=
-## What a Lens Has to Do
+## The Ideal Lens
 
 An ideal thin lens bends every ray toward the axis by an angle proportional to its distance from the axis:
 
@@ -49,7 +49,7 @@ A lens therefore needs an $\mathbf{E}$ or $\mathbf{B}$ for which the force is di
 (electrostatic-lenses)=
 ## Electrostatic Lenses
 
-### Why Not Deflector Plates?
+### Deflection Between Plates
 
 A pair of parallel plates with a field $E$ between them, over a length $L$, deflects an electron of beam potential $\Phi_0$ by the small angle
 
@@ -62,7 +62,7 @@ which you will derive in the assignment.
 The deflection is the same for every ray, independent of where it enters, so a pair of plates steers the beam but cannot focus it.
 Adding more plates around the axis does not help much either, because we need a force that is radial, rotationally symmetric, and linear in $r$.
 
-### Round Electrodes Focus Automatically
+### Focusing by Round Electrodes
 
 In [](#analytical-expansion) we found that near the axis of any round electrode arrangement, the radial field is $E_r = \tfrac{r}{2}\varphi''(z)$.
 It is linear in $r$ and the same at every azimuth, as a lens requires.
@@ -73,7 +73,7 @@ By Gauss's law, a field that converges radially somewhere must be accompanied by
 > A round electrostatic lens always accelerates or decelerates the beam on its way through, and conversely every acceleration or deceleration acts as a lens.
 
 (classic-geometries)=
-### Three Classic Geometries
+### Electrode Geometries
 
 **Single-aperture lens.**
 A plate with a round hole, with field $E_1$ on one side and $E_2$ on the other, is a thin lens with the focal length found by Davisson and Calbick in 1932 [@10.1103/PhysRev.42.580],
@@ -105,16 +105,23 @@ A convenient analytical model of the einzel lens is Schiske's potential,
 
 with $\Phi_0$ the potential outside the lens, $a$ the half-width of the field, and $k^2 < 1$ setting how deeply the potential dips.
 
-### How Good Are Electrostatic Lenses?
+### Aberrations of Electrostatic Lenses
 
 Lenses are judged by their aberrations, chiefly the spherical aberration coefficient $C_s$ and the chromatic aberration coefficient $C_c$, which we will define properly in [](#w05-spherical-aberration).
-For an einzel lens with a focal length of a few times the electrode spacing $d$, the reader tabulates the following for three electrode shapes adjusted to the same $f/d = 2.5$:
+For an einzel lens with a focal length of a few times the electrode spacing $d$, the course reader compares three electrode shapes adjusted to the same $f/d = 2.5$, listed in @table_einzel_shapes.
+
+:::{table}
+:label: table_einzel_shapes
+:align: center
 
 | electrode shape | $\varphi_2/\varphi_1$ | $C_s/d$ | $C_c/d$ |
 |:--:|:--:|:--:|:--:|
 | A | 5 | 11.9 | 2.1 |
 | B | 3.7 | 66.7 | 2.6 |
 | C | 4.1 | 24.0 | 2.4 |
+
+Aberrations of einzel lenses with three electrode shapes, all with $f/d = 2.5$, from the course reader.
+:::
 
 Here $\varphi_2/\varphi_1$ is the ratio of the middle to outer electrode potentials.
 The same focal length can come with very different aberrations, and much of lens design is about keeping $C_s$ and $C_c$ small.
@@ -129,7 +136,7 @@ An electron moving perpendicular to a uniform field $B$ circles at the cyclotron
 With a forward velocity $v_z$ added, it follows a helix and returns to the axis after one period $2\pi m/(eB)$, a distance $2\pi m v_z/(eB)$ downstream.
 Every electron leaving an on-axis point returns to the axis at the same place, whatever its angle, so a long uniform field forms an image with unit magnification.
 
-### Making the Field
+### Coils and Pole Pieces
 
 A coil alone gives a weak and spread-out field, so real lenses enclose the coil in iron, which guides the flux to a narrow gap of width $S$ between two pole pieces.
 By Ampère's law, $\oint \mathbf{H}\cdot d\mathbf{l} = NI$, and since $H$ is small in the iron, nearly all of the excitation $NI$ drops across the gap:
@@ -149,7 +156,7 @@ with $B_0$ the peak field and $a$ the half-width at half maximum.
 Iron saturates at about 2 T, which limits $B_0$.
 
 (magnetic-focusing)=
-### How a Magnetic Lens Focuses
+### Focusing in a Magnetic Lens
 
 An electron that enters the lens parallel to the axis at height $r_0$ first crosses the fringe field, where $B_r = -\tfrac{r}{2}B'(z)$ by @eq_near_axis_magnetic.
 The force $-e\,\mathbf{v}\times\mathbf{B}$ from $v_z$ and $B_r$ is azimuthal, so the electron starts to rotate about the axis.
@@ -186,7 +193,7 @@ $$
 k^2 = \frac{\eta^2 B_0^2 a^2}{4 \hat\Phi_0}, \qquad \frac{1}{f} = \frac{\pi k^2}{2a}, \qquad \theta = \pi k.
 $$
 
-Let's check these predictions against em-ray-tracer, which integrates the full paraxial equation through the field:
+Let's check these predictions against `em-ray-tracer`, which integrates the full paraxial equation through the field:
 
 ```{code} python
 from em_ray_tracer import OpticalSystem, RoundFieldLens
@@ -199,15 +206,14 @@ system.larmor_angle(lens.z_start, lens.z_end, voltage=200e3)
 
 :::{figure} #fig-w03-glaser-focal-length
 :label: fig_w03_glaser_focal_length
-Left: focal length of a Glaser lens against its strength $k^2$, from Busch's thin-lens formula (dashed), the exact solution of the paraxial equation for the Glaser field (line), and em-ray-tracer (dots).
-Right: the total image rotation against $k$.
-The traced rotation sits slightly below $\pi k$ because em-ray-tracer cuts the field's slowly decaying tails at a finite distance.
+Left: focal length of a Glaser lens against its strength $k^2$, from Busch's thin-lens formula (dashed), the exact paraxial solution (line), and `em-ray-tracer` (dots).
+Right: total image rotation against $k$, slightly below $\pi k$ because `em-ray-tracer` cuts the field's slowly decaying tails.
 :::
 
 For weak lenses ($k^2 \lesssim 0.1$) all three agree, but for stronger lenses Busch's formula underestimates the focal length, because the ray height changes inside the field and the thin-lens assumption fails.
 Beyond $k^2 \approx 1$, the focal length grows again, which [W04](#cardinal-elements) explains by distinguishing the focal length seen from outside the lens from the one inside it.
 
-### Why Microscopes Use Magnetic Lenses
+### Advantages of Magnetic Lenses
 
 - **Strength.** Focusing a beam of 100 keV or more electrostatically needs fields close to vacuum breakdown, around 10 kV/mm, across centimeters. A magnetic lens of the same strength needs only a modest coil current.
 - **Aberrations.** For the same focal length, magnetic lenses reach smaller $C_s$ and $C_c$ than electrostatic ones. A good objective lens has $C_s \approx 1$ mm.

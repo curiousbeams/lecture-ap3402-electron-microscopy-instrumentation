@@ -52,7 +52,7 @@ The starter notebook builds the [einzel lens](#fem-fields) of the lecture notes 
 ::::{exercise} Magnetic lens scaling and rotation
 :label: ex_w03_magnetic
 
-Use em-ray-tracer for this exercise.
+Use `em-ray-tracer` for this exercise.
 
 1. Show analytically that narrowing the Glaser field at fixed $B_0$ increases its peak curvature $|B''(0)|$, but weakens the lens in the thin-lens limit. Then verify the scaling of $1/f$ with $B_0$ and $a$ numerically with `RoundFieldLens.glaser` and `OpticalSystem.focal_length`, at 30 kV.
 2. A "top-hat" lens has a constant field $B$ over a length $L$. Compute its total image rotation from @eq_larmor_angle_preview.

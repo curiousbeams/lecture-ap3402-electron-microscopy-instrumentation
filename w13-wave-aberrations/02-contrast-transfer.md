@@ -71,9 +71,9 @@ Microscopists use them to focus and stigmate, and in [W14](#coma-free-alignment)
 
 :::{figure} #fig-w13-thon
 :label: fig_w13_thon
-Simulated diffractograms of a thin amorphous film imaged by the 300 kV objective below, at an underfocus of 300 nm, averaged over eight films.
+Simulated diffractograms of a thin amorphous film, imaged by the 300 kV objective below at 300 nm underfocus, averaged over eight films.
 Left: with 30 nm of two-fold astigmatism at 30°, which makes the rings elliptical.
-Right: without astigmatism, averaged around the rings, against $(E_t\sin\chi)^2$ times the spectrum of the film.
+Right: without astigmatism, averaged around the rings, against $(E_t\sin\chi)^2$ times the film's spectrum.
 :::
 
 (scherzer-focus)=
@@ -92,7 +92,7 @@ It is usually quoted as the point resolution, often with the prefactor 0.66.
 In the units of @eq_chi_reduced, Scherzer focus is $D = -\sqrt{1.5}$, where $\chi$ dips to $-3\pi/4$ before it turns up again.
 
 Let's apply this to a real lens, a Glaser field with a half-width of 1.8 mm and a peak of 2.1 T, with the specimen 1.8 mm in front of its center, which is close to the objective of an uncorrected 300 kV microscope.
-We trace it with em-ray-tracer, with rays at three energies, and fit `AberrationBasis.axial(5, chromatic=1)`.
+We trace it with `em-ray-tracer`, with rays at three energies, and fit `AberrationBasis.axial(5, chromatic=1)`.
 Referred to the specimen, it has $C_{30}$ = 1.92 mm and $C_c$ = 1.88 mm.
 Its Scherzer focus is an underfocus of 75 nm, and the first zero of $\sin\chi$ is at 0.222 nm, as @eq_scherzer predicts.
 

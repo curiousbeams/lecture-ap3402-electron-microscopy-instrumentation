@@ -43,7 +43,7 @@ Any crossover further down the column adds to it.
 (low-voltage-sem)=
 ## A Low-Voltage SEM
 
-Let's take the 1 keV SEM of [W07](#id-curves): a Schottky source with $B_r = 10^8$ A m$^{-2}$ sr$^{-1}$ V$^{-1}$, a virtual source of $d_v$ = 30 nm, and $\Delta U$ = 0.5 eV, and an objective with $C_s = C_c$ = 5 mm.
+Let's take the 1 keV SEM of [W07](#id-curves): a Schottky source with $B_r = 10^8~\mathrm{A\,m^{-2}\,sr^{-1}\,V^{-1}}$, a virtual source of $d_v$ = 30 nm, and $\Delta U$ = 0.5 eV, and an objective with $C_s = C_c$ = 5 mm.
 We model the column as two field-free segments.
 
 - **From the source to the objective**, 250 mm at the column potential $V_c$. Its crossover is the source itself, at the entrance ($S_c = 0$), and its displacement is magnified onto the probe with the source, by $M = d_I/d_v$.
@@ -86,7 +86,7 @@ The scaling of @eq_td_holtsmark and @eq_td_pencil, and examples like the one abo
 These rules conflict with others, since a shorter column leaves less room for detectors and deflectors, and a larger angle means larger aberrations.
 
 (multi-beam)=
-## Many Beams Instead of One
+## Multi-Beam Instruments
 
 An SEM that must image a large area quickly needs current, and both the brightness of the source and the Coulomb interactions limit how much current one beam can carry into a small probe.
 A way around both limits is to use many beams, since a Schottky source emits into a much wider cone than a single probe uses.

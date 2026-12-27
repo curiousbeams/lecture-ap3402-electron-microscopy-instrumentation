@@ -48,7 +48,7 @@ r'' + \frac{\varphi'}{2\varphi}\, r' + \frac{\varphi''}{4\varphi}\, r = 0.
 > The term in $\varphi''$ is the focusing force of the curved potential, and the term in $\varphi'$ damps the slope, because an electron that speeds up along $z$ keeps its transverse momentum, so its slope decreases.
 
 (paraxial-always-positive)=
-### Electrostatic Lenses Always Converge
+### Convergence of Electrostatic Lenses
 
 In [W03](#electrostatic-lenses) we claimed that an einzel lens converges whether its middle electrode is more positive or more negative than the outer ones, and we can now prove it.
 Substitute $r = R\, \varphi^{-1/4}$ in @eq_paraxial_electrostatic.
@@ -111,7 +111,7 @@ r'' + \frac{\gamma\varphi'}{2\hat\varphi}\, r' + \frac{\gamma\varphi'' + \eta^2 
 This is the relativistic form, in which $\hat\varphi$ replaces $\varphi$ and the Lorentz factor $\gamma$ appears in front of the electrostatic terms.
 Setting $\gamma = 1$ and $\hat\varphi = \varphi$ recovers @eq_paraxial_electrostatic and @eq_paraxial_magnetic.
 At 200 kV, $\hat\varphi$ is 20% larger than $\varphi$, so the correction matters for a TEM.
-This is the equation em-ray-tracer integrates when we choose `ODESolver.paraxial()`, in the lab frame, where the rotation appears as the $x$–$y$ coupling of @eq_paraxial_magnetic_lab.
+This is the equation `em-ray-tracer` integrates when we choose `ODESolver.paraxial()`, in the lab frame, where the rotation appears as the $x$–$y$ coupling of @eq_paraxial_magnetic_lab.
 
 (fundamental-rays)=
 ## Fundamental Rays
@@ -130,7 +130,7 @@ Any ray that starts at height $r_o$ with slope $r'_o$ is then
 r(z) = r_o\, g(z) + r'_o\, h(z).
 :::
 
-The reader and slides call these rays $r_b$ and $r_a$, as the [notation appendix](#notation) lists.
+The course reader and slides call these rays $r_b$ and $r_a$, as the [notation appendix](#notation) lists.
 The fundamental rays give the imaging properties of the lens directly:
 
 - **Image plane.** Where $h(z_i) = 0$, all rays from one object point meet again, whatever their slope.
@@ -169,7 +169,7 @@ It underlies the conservation of [brightness](#brightness) and the [probe-formin
 :::{figure} #fig-w04-wronskian
 :label: fig_w04_wronskian
 Inside a Schiske lens the electrons slow down, so $\hat\varphi$ dips (gray) and $g h' - g' h$ rises (blue).
-Their combination in @eq_wronskian stays constant (green), here computed from rays traced with em-ray-tracer.
+Their combination in @eq_wronskian stays constant (green), here computed from rays traced with `em-ray-tracer`.
 :::
 
 (cardinal-elements)=
@@ -189,9 +189,9 @@ There are two ways to define these elements.
 
 :::{figure} #fig-w04-fundamental-rays
 :label: fig_w04_fundamental_rays
-The field ray $g$ and axial ray $h$ through a Glaser lens with $k^2 = 1$ at 200 kV, in the Larmor frame, for an object at $z = -16a$ (off the left of the plot).
-The dotted lines are the asymptotes of $g$, which define the asymptotic focus and principal plane.
-The real focus, where $g$ actually crosses the axis, lies a third of $a$ further downstream.
+The field ray $g$ and axial ray $h$ through a Glaser lens with $k^2 = 1$ at 200 kV, in the Larmor frame, for an object at $z = -16a$, off the plot.
+The dotted asymptotes of $g$ define the asymptotic focus and principal plane.
+The real focus, where $g$ crosses the axis, lies $a/3$ further downstream.
 :::
 
 For the Glaser field both kinds of focal length are known in closed form.
@@ -199,7 +199,7 @@ Writing $\omega = \sqrt{1 + k^2}$, the real focal length is $a / \sin(\pi/\omega
 
 :::{figure} #fig-w04-cardinal
 :label: fig_w04_cardinal
-Real and asymptotic focal lengths of a Glaser lens against its strength, exact (lines) and traced with em-ray-tracer (dots).
+Real and asymptotic focal lengths of a Glaser lens against its strength, exact (lines) and traced with `em-ray-tracer` (dots).
 :::
 
 For weak lenses the two agree, but as the lens strengthens, the real focal length keeps decreasing toward $a$, which is why objective lenses are operated at high excitation.
@@ -207,7 +207,7 @@ The asymptotic focal length instead grows again and diverges at $k^2 = 3$.
 There, a ray that enters parallel to the axis crosses it once inside the field and leaves parallel again, so the lens is telescopic.
 This explains the turn-around of @fig_w03_glaser_focal_length, which used the asymptotic focal length.
 
-## Tracing with em-ray-tracer
+## Tracing with `em-ray-tracer`
 
 For the figures on this page, `Rays.principal` launches unit rays in $x$, $x'$, $y$, and $y'$, which are the fundamental rays $g$ and $h$ in each direction.
 Tracing them gives the trajectories and, through `gaussian_image`, the asymptotic image position and the complex magnification $M e^{i\theta}$:

@@ -22,7 +22,7 @@ By the end of this page, you should be able to:
 :::
 
 (shadow-image)=
-## A Shadow of the Specimen
+## The Shadow Image
 
 Put a thin amorphous film close to the focus of a STEM probe, and look at the pattern on a detector in the far field.
 Without a specimen we would see a uniform bright disc, because in the diffraction plane the probe is $A(\mathbf{k})\,e^{-i\chi(\mathbf{k})}$, by [Equation %s](#eq_probe_wave), and the detector records only its intensity, the aperture.
@@ -43,7 +43,7 @@ With defocus alone, $W = C_{10}\alpha^2/2$ and $\mathsf{H} = C_{10}$, so the fil
 Every other aberration makes the magnification vary across the Ronchigram.
 
 (caustics)=
-## Rings of Infinite Magnification
+## Caustics
 
 With defocus and spherical aberration, a ray at the angle $\alpha$ crosses the film at the radius $C_{10}\alpha + C_{30}\alpha^3$.
 Its radial and azimuthal magnifications are then set by

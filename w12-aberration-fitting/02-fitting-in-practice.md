@@ -29,7 +29,7 @@ By the end of this page, you should be able to:
 
 Every term of @eq_four_index_deviation is linear in the real and imaginary parts of its coefficient, so the fit is a linear least-squares problem.
 Each ray contributes two rows, the $x$ and $y$ of its deviation at the image, and each real parameter is a column, its deviation for every ray.
-em-ray-tracer solves this system by a QR factorization, which also gives two measures of quality:
+`em-ray-tracer` solves this system by a QR factorization, which also gives two measures of quality:
 
 - the **residual**, the RMS of what the fitted terms do not explain;
 - the **uncertainty** of each coefficient, from the residual and the shape of the design matrix, which says how well the rays pin that coefficient down.
@@ -52,14 +52,14 @@ Three things decide whether a fit to these terms can be trusted.
 
 **Separating the terms.**
 The bundle of [W11](#fitting-field-aberrations), two rings of four object points, is too symmetric, because on it some of the cubic distortion-like terms take the same values at every point, and no fit can separate them.
-em-ray-tracer then raises an error that names the terms it cannot constrain, and a sunflower spiral of 25 object points, which has no such symmetry, avoids the problem.
+`em-ray-tracer` then raises an error that names the terms it cannot constrain, and a sunflower spiral of 25 object points, which has no such symmetry, avoids the problem.
 
 **The expansion point.**
 By default, the fit measures slopes and positions from the mean of the input rays, which for the 25 points of the spiral lies about 1 µm from the axis.
 About that point, the round lens looks misaligned, with 15 significant terms, 8 of which a round lens forbids, such as two-fold astigmatism and axial coma.
 They are real, but they describe the same lens seen from 1 µm off its axis.
 About the axis, with `reference=(0, 0)`, only the 7 terms the round lens allows remain, and every other term is within 1.4 uncertainties of zero.
-Through the factors of @tbl_w12_crosswalk, those 7 agree with the `round_lens` fit of [W11](#fitting-field-aberrations).
+Through the factors of @table_aberration_names, those 7 agree with the `round_lens` fit of [W11](#fitting-field-aberrations).
 
 **Truncation.**
 @fig_w12_leakage fits an on-axis cone at the Gaussian image with third- and fifth-order bases, as the aperture opens.
@@ -79,7 +79,7 @@ A square grid of object points shows a milder form of the same bias, because its
 (parasitic-aberrations)=
 ## Parasitic Aberrations of a Misaligned Lens
 
-Every em-ray-tracer component takes a `shift` and a `tilt`, so let's shift the Glaser lens by $s$ and fit the axial basis to a cone from the axis.
+Every `em-ray-tracer` component takes a `shift` and a `tilt`, so let's shift the Glaser lens by $s$ and fit the axial basis to a cone from the axis.
 In the frame of the lens, the object point now sits at $-s$, so the cone is an off-axial bundle, and the [off-axial coefficients](#fitting-field-aberrations) predict what it shows: axial coma $|C_{21}| = 3|c_\mathrm{coma}|\,s$, two-fold astigmatism $|C_{12}| = |c_\mathrm{ast}|\,s^2$, and a defocus $c_\mathrm{curv}s^2$.
 The traced fits agree with all three to $10^{-4}$, and @fig_w12_parasitic shows the axial coma.
 A shift of only 10 µm gives 3.4 mm of axial coma, whose comet is 3.4 nm long at 1 mrad, a third of the 11 nm blur of spherical aberration, and at smaller angles the coma dominates, because it grows only as $\alpha^2$.
@@ -101,7 +101,7 @@ The direction in which the beam meets the lens therefore matters as much as the 
 (fitting-chromatic)=
 ## Chromatic Aberration
 
-The last column of the ray state, $\delta = (E - E_0)/E_0$, is the energy deviation of each ray, and em-ray-tracer traces a ray with $\delta$ in the potential $\varphi + \delta V$.
+The last column of the ray state, $\delta = (E - E_0)/E_0$, is the energy deviation of each ray, and `em-ray-tracer` traces a ray with $\delta$ in the potential $\varphi + \delta V$.
 A basis built with `chromatic=1` adds the version of each term multiplied by $\delta$, named with the suffix `_d1`.
 For the Glaser lens, we fit three copies of a cone, with $\delta = -10^{-4}$, 0, and $10^{-4}$:
 

@@ -32,7 +32,7 @@ The double-slit exercise is adapted from a problem we wrote for PION, based on t
 
 1. Two mutually incoherent point sources illuminate a double slit with plane waves whose directions differ by a small angle $\delta$. Show that the visibility of the total pattern is $|\cos(\pi d \delta/\lambda)|$, and that the fringes first disappear at $\delta = \lambda/2d$.
 2. Derive @eq_visibility by averaging the fringe term of @eq_two_slits over a Gaussian distribution of illumination directions.
-3. Derive @eq_coherent_current and show that the coherent current does not depend on the accelerating voltage. Compute it for each source type in the table of [](#source-types).
+3. Derive @eq_coherent_current and show that the coherent current does not depend on the accelerating voltage. Compute it for each source type in @table_sources.
 4. Derive the relativistic expression for $\Delta\lambda/\lambda$ in terms of $\Delta E/E$, and compute the longitudinal coherence length at 300 kV for $\Delta E$ = 0.5 eV. Compare it with the path difference between the two slits at the tenth fringe.
 ::::
 
@@ -56,7 +56,7 @@ It also lists the accelerating voltage, the exposure time, the slit length, the 
 
 A point source sits a distance $a$ above a biprism wire of radius $r_w$, which deflects electrons toward it by an angle $\alpha$, and a detector a distance $b$ below the wire.
 
-1. Trace a fan of rays through `Biprism` in em-ray-tracer for $a$ = 0.15 m, $b$ = 0.25 m, $r_w$ = 0.25 µm, and deflections from 5 to 30 µrad. Measure the width of the overlap region at the detector and the separation of the two virtual sources, and compare them with geometrical expressions that include the shadow of the wire.
+1. Trace a fan of rays through `Biprism` in `em-ray-tracer` for $a$ = 0.15 m, $b$ = 0.25 m, $r_w$ = 0.25 µm, and deflections from 5 to 30 µrad. Measure the width of the overlap region at the detector and the separation of the two virtual sources, and compare them with geometrical expressions that include the shadow of the wire.
 2. Show that the two rays that reach the same detector point passed the plane of the wire a distance $d_\text{eff} = 2\alpha a b/(a + b)$ apart. Use the double-slit results to write down the fringe spacing at the detector and the visibility for an rms illumination angle $\sigma$ at the wire.
 3. At 200 kV and with $\sigma$ = 0.1 µrad, plot the number of fringes in the overlap region and their visibility against $\alpha$. Which deflection gives the most fringes with a visibility of at least 0.5?
 4. Off-axis electron holography needs many fringes of high visibility. What would you change in the illumination to get more of them, and what does it cost?

@@ -40,23 +40,30 @@ So the focal length, the working distance, and the coefficients $C_s$ and $C_c$ 
 Because the ray equations contain the potential only through such ratios, multiplying every voltage, the beam's included, by the same factor also leaves the rays unchanged, up to relativistic corrections, so the optics of an electrostatic lens depends only on the ratios of its voltages.
 
 Let's check this numerically with the three-electrode einzel lens of @fig_w15_lens, which has the proportions of MEMS wafers, with a bore of radius $R$ = 200 µm and electrodes and spacers 300 µm thick, as in the monochromator of {cite:t}`10.48550/arXiv.2606.09423`.
-We solve it with the [boundary-element solver](#boundary-elements) and trace it with em-ray-tracer.
+We solve it with the [boundary-element solver](#boundary-elements) and trace it with `em-ray-tracer`.
 In its accelerating mode, with the middle electrode 1.94 kV above the outer ones, it focuses a 1 kV parallel beam 800 µm beyond its exit face.
 
 :::{figure} #fig-w15-lens
 :label: fig_w15_lens
-A MEMS einzel lens, with a bore radius of 200 µm and 300 µm thick electrodes and spacers, in its accelerating mode for a 1 kV beam.
-The outer electrodes (gray) are at the potential of the beam, and the middle one (orange) is 1.94 kV above it.
-The thin lines are equipotentials, and the green lines rays of a parallel beam traced with em-ray-tracer.
+A MEMS einzel lens with a 200 µm bore radius and 300 µm thick electrodes and spacers, in its accelerating mode for a 1 kV beam.
+The outer electrodes (gray) are at the beam potential and the middle one (orange) 1.94 kV above it.
+Thin lines are equipotentials, and green lines rays of a parallel beam traced with `em-ray-tracer`.
 :::
 
-Solving and tracing the same lens at three sizes, with the same voltages, gives:
+Solving and tracing the same lens at three sizes, with the same voltages, gives the values in @table_einzel_scaling.
+
+:::{table}
+:label: table_einzel_scaling
+:align: center
 
 | bore radius $R$ | focal length | working distance | $C_s$ | $C_c$ | field between electrodes |
 |---|---|---|---|---|---|
 | 2 mm | 16.1 mm | 8 mm | 222 mm | 17.0 mm | 0.65 kV/mm |
 | 200 µm | 1.61 mm | 800 µm | 22.2 mm | 1.70 mm | 6.5 kV/mm |
 | 20 µm | 161 µm | 80 µm | 2.22 mm | 170 µm | 65 kV/mm |
+
+Focal properties and electrode fields of the einzel lens at three sizes, with the same voltages.
+:::
 
 In units of $R$, the three lenses agree to six digits: $f = 8.04R$, $C_s = 111R$, and $C_c = 8.5R$.
 In the decelerating mode, the middle electrode at 670 V below the beam gives the same working distance with $C_s = 275R$ and $C_c = 25R$, the difference between the modes that we found in [W06](#einzel-modes).
@@ -66,7 +73,7 @@ In the decelerating mode, the middle electrode at 670 V below the beam gives the
 (breakdown-limit)=
 ## The Breakdown Limit
 
-The last column of the table limits how small a lens can be at a given voltage, because the field between electrodes in vacuum must stay below about $10^7$ V/m, our rule of thumb from [W06](#einzel-modes), and {cite:t}`10.48550/arXiv.2606.09423` design for $8 \times 10^6$ V/m.
+The last column of @table_einzel_scaling limits how small a lens can be at a given voltage, because the field between electrodes in vacuum must stay below about $10^7$ V/m, our rule of thumb from [W06](#einzel-modes), and {cite:t}`10.48550/arXiv.2606.09423` design for $8 \times 10^6$ V/m.
 The 2 mm lens is far from this limit, the 200 µm lens close to it, and the 20 µm lens far beyond it.
 For a lens with gap $g$ and a voltage difference $V_m$ across it, the largest voltage is $V_m = E_\mathrm{max}\, g$.
 Since $V_m$ is tied to the beam voltage $V$ by the ratio the lens needs, a lens smaller than
@@ -79,13 +86,12 @@ R_c = \frac{V_m}{1.5\,E_\mathrm{max}}
 (for our gap $g = 1.5R$) can only be used with a beam voltage proportional to its size.
 For the accelerating lens at 1 kV, $V_m$ = 1.94 kV and $R_c$ = 130 µm.
 
-To see what this does to the probe of a microcolumn, let's put the scaled lens into the [probe model](#barth-kruit), with 10 pA from a Schottky source ($B_r = 10^8$ A m$^{-2}$ sr$^{-1}$ V$^{-1}$, $\Delta U$ = 0.5 eV FW50), $C_s$ and $C_c$ from the table scaled to each bore, and the best half-angle at each size, as in @fig_w15_microcolumn.
+To see what this does to the probe of a microcolumn, let's put the scaled lens into the [probe model](#barth-kruit), with 10 pA from a Schottky source ($B_r = 10^8~\mathrm{A\,m^{-2}\,sr^{-1}\,V^{-1}}$, $\Delta U$ = 0.5 eV FW50), $C_s$ and $C_c$ from @table_einzel_scaling scaled to each bore, and the best half-angle at each size, as in @fig_w15_microcolumn.
 
 :::{figure} #fig-w15-microcolumn
 :label: fig_w15_microcolumn
-Left: the smallest probe of a microcolumn whose objective is the lens of @fig_w15_lens scaled to bore radius $R$, for 10 pA from a Schottky source at 1 kV (dashed) and with the field between the electrodes kept below $10^7$ V/m (solid).
-Right: the four [contributions](#probe-contributions) at the best half-angle, with the field limit.
-Left of the dotted line, the beam voltage falls in proportion to $R$.
+Left: smallest probe of a microcolumn with the lens of @fig_w15_lens, scaled to bore radius $R$, as its objective, at 1 kV (dashed) and with the voltage lowered left of the dotted line to keep the field between electrodes below $10^7$ V/m (solid).
+Right: the four [contributions](#probe-contributions) with the field limit.
 :::
 
 At 1 kV and above $R_c$, the probe is a balance of diffraction and chromatic aberration, as for any low-voltage column in [W07](#id-curves).
@@ -123,13 +129,20 @@ NI = \frac{1}{\mu_0}\int B\,dz \propto \frac{1}{s} \cdot s = \text{constant},
 
 the same at every size, while the cross-section of the coil that carries it shrinks as $s^2$.
 For a Glaser field with half-width $a$, $\int B\,dz = \pi a B_0$.
-Setting it to the same focal length as our einzel lens, $f \approx 8a$, at 1 kV, em-ray-tracer gives:
+Setting it to the same focal length as our einzel lens, $f \approx 8a$, at 1 kV, `em-ray-tracer` gives the values in @table_magnetic_scaling.
+
+:::{table}
+:label: table_magnetic_scaling
+:align: center
 
 | half-width $a$ | $B_0$ | $NI$ | current density, coil $10a \times 10a$ |
 |---|---|---|---|
 | 2 mm | 0.031 T | 155 A-turns | 0.4 A/mm² |
 | 200 µm | 0.31 T | 155 A-turns | 39 A/mm² |
 | 20 µm | 3.1 T | 155 A-turns | 3900 A/mm² |
+
+Field, excitation, and coil current density of a Glaser lens with $f \approx 8a$ at 1 kV, at three sizes.
+:::
 
 A coil can carry a few A/mm² continuously, somewhat more with water cooling, and iron pole pieces saturate near 2 T.
 The 2 mm lens is easy, the 200 µm lens already needs ten times the current density a coil can sustain, and the 20 µm lens needs a field beyond saturation as well.

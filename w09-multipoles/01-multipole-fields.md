@@ -23,7 +23,7 @@ By the end of this page, you should be able to:
 :::
 
 (why-multipoles)=
-## What Multipoles Are For
+## Uses of Multipoles
 
 Even a basic SEM needs several kinds of multipoles.
 - **Deflectors** (dipoles) tilt and shift the beam to align it with the lenses, and scan it across the sample.
@@ -59,7 +59,7 @@ E_x + iE_y = -n A_n\bar w^{\,n-1}.
 The field of an $n$-pole grows as $r^{n-1}$ and repeats $n$ times around the axis.
 
 (four-multipoles)=
-## The First Four
+## Dipoles to Octupoles
 
 @fig_w09_multipole_fields shows the equipotentials and the force on an electron, $\mathbf F = e\nabla\Phi$, for the first four multipoles.
 
@@ -83,13 +83,13 @@ Integrating @eq_multipole_field over $L$, with the force $-e\mathbf E$ and the m
 :::
 
 where $\gamma$ is the Lorentz factor and $\hat\Phi$ the relativistic beam potential.
-em-ray-tracer's thin `Multipole(order, power, z)` applies exactly this kick, written as $\Delta w' = -K\bar w^{\,n-1}$ with a complex power $K$.
+`em-ray-tracer`'s thin `Multipole(order, power, z)` applies exactly this kick, written as $\Delta w' = -K\bar w^{\,n-1}$ with a complex power $K$.
 @fig_w09_footprints uses it to show what a round, parallel beam looks like a short distance behind each multipole.
 The dipole shifts it, the quadrupole stretches it into an ellipse, the hexapole bends it into a triangle, and the octupole into a square with drawn-out corners.
 
 :::{figure} #fig-w09-footprints
 :label: fig_w09_footprints
-A round, parallel beam (dotted circle) a short distance behind thin multipoles, traced with em-ray-tracer.
+A round, parallel beam (dotted circle) a short distance behind thin multipoles, traced with `em-ray-tracer`.
 The color of each electron marks how far from the axis it started.
 :::
 
@@ -131,7 +131,7 @@ Right: how much the field along the $x$ axis deviates from its value at the cent
 :::
 
 (combined-multipoles)=
-## Several Multipoles from One Set of Electrodes
+## Combined Multipoles
 
 The eight-electrode deflector follows a general recipe, in which a multipole of order $n$ is made from $2m$ identical electrodes by giving electrode $k$ the voltage that the pure multipole has at its center, $U_k = \cos n(\varphi_k - \theta)$.
 Because the electrodes sample $\cos n\varphi$ at $2m$ points around the circle, the harmonics they make are $n$ and its aliases, $2mj \pm n$ for $j = 1, 2, \ldots$, and nothing else.
@@ -140,7 +140,7 @@ The angle $\theta$ turns the multipole without moving the electrodes, and since 
 Twelve electrodes can do the same with a hexapole added.
 
 (multipole-widget)=
-## Try It
+## Interactive Multipole Fields
 
 The widget drives a set of electrodes in this way and shows the equipotentials, the harmonics, and a round beam after a short multipole.
 

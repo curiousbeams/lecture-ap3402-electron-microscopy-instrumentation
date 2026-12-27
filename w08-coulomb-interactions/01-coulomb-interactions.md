@@ -24,13 +24,20 @@ By the end of this page, you should be able to:
 (electron-spacing)=
 ## Electron Spacing in a Beam
 
-In a beam of current $I$, $I/e$ electrons pass every second, so at speed $v$ they are on average $ev/I$ apart along the axis.
+In a beam of current $I$, $I/e$ electrons pass every second, so at speed $v$ they are on average $ev/I$ apart along the axis, as @table_electron_spacing lists.
+
+:::{table}
+:label: table_electron_spacing
+:align: center
 
 | Beam energy | 10 pA | 1 nA | 100 nA |
 |---|---|---|---|
 | 1 keV | 0.30 m | 3.0 mm | 30 µm |
 | 30 keV | 1.65 m | 16.5 mm | 0.17 mm |
 | 200 keV | 4.25 m | 42.5 mm | 0.43 mm |
+
+Average distance between successive electrons along the axis, $ev/I$, at three beam energies and currents.
+:::
 
 At the currents used for high-resolution imaging, there is rarely more than one electron in the column at a time, and a 10 pA beam in a 200 kV TEM has one electron every 4 m.
 At nanoamperes, and at low beam energies, the electrons are close enough to deflect each other.
@@ -65,7 +72,7 @@ It is different for every electron, so no lens can correct it, and it has two ef
 > Space charge acts as a lens that refocusing corrects, while stochastic interactions add a blur that no lens can remove.
 
 (slice-scaling)=
-## How the Deflection Scales
+## Scaling of the Deflection
 
 To estimate the deflection, take a short slice of the beam, of length $\Delta z$, which an electron crosses in a time $\Delta z/v$.
 A neighbor at distance $d$, offset by $d_r$ from the electron in the transverse direction, pushes it sideways with a force of order $(e^2/4\pi\varepsilon_0)\,d_r/d^3$.
@@ -121,7 +128,7 @@ which follows the smaller one.
 
 The estimates above rest on several approximations: weak collisions, uniform beams, and slices that add up independently.
 They can be checked with a simulation that computes the forces between all the electrons.
-em-ray-tracer cannot do this, because it traces each electron through the fields on its own, stepping along $z$, while interactions need all the electrons at the same moment.
+`em-ray-tracer` cannot do this, because it traces each electron through the fields on its own, stepping along $z$, while interactions need all the electrons at the same moment.
 The course module [`coulomb_mc`](#appendix-coulomb-mc) is a short Monte Carlo simulation of one field-free segment.
 - Electrons enter at random times, at the rate $I/e$. Each one is aimed at a random point of the crossover, with a slope that fills the cone of half-angle $\alpha$ uniformly.
 - All electrons inside the segment push each other by Coulomb's law, and we step all of them forward in time together.
@@ -137,9 +144,9 @@ As with the aberrated probes of [W07](#fw50), the FW50 is the measure that descr
 
 :::{figure} #fig-w08-mc-run
 :label: fig_w08_mc_run
-One simulated run of a 100 nA, 5 kV beam with a half-angle of 10 mrad, through a 50 mm segment with the crossover in the middle.
+One simulated run of a 100 nA, 5 kV beam with a 10 mrad half-angle, through a 50 mm segment with the crossover in the middle.
 Left: displacement in the crossover plane against the initial slope, with the fitted space-charge lens.
-Right: distribution of the distances from the center after refocusing, with half of the FW50 and the RMS radius.
+Right: distances from the center after refocusing, with half the FW50 and the RMS radius.
 :::
 
 @fig_w08_regimes repeats the simulation over two decades of current.

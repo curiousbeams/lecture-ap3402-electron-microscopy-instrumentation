@@ -12,21 +12,21 @@ numbering:
 
 The [previous page](#w11-off-axial-aberrations) gave each of the five third-order aberrations a pattern, but no numbers.
 There are two ways to get those numbers for a real lens, both of which we met in [W05](#w05-spherical-aberration) for spherical aberration alone, either evaluating an integral over the paraxial rays for each coefficient, or tracing many rays through the lens and fitting the aberration polynomial to where they land.
-This page sketches the first and does the second with em-ray-tracer, for a magnetic lens.
+This page sketches the first and does the second with `em-ray-tracer`, for a magnetic lens.
 
 :::{admonition} Learning objectives
 :class: tip
 
 By the end of this page, you should be able to:
 
-1. Fit the third-order aberrations of a round lens to rays traced with em-ray-tracer.
+1. Fit the third-order aberrations of a round lens to rays traced with `em-ray-tracer`.
 2. Determine which aberration limits the image at a given distance from the axis.
 3. Explain how the position of the aperture changes the off-axial aberrations.
 4. Choose a way to correct or avoid each off-axial aberration in a scanning instrument.
 :::
 
 (off-axial-perturbation)=
-## Six Integrals from One Perturbation
+## The Off-Axial Aberration Integrals
 
 In [W05](#aberration-perturbation) we found the spherical aberration of a round lens by perturbation, with @eq_aberration_green.
 The same calculation gives the off-axial aberrations, once we let the paraxial ray start away from the axis.
@@ -40,7 +40,7 @@ u_1(z) = \omega\, h(z) + w\, g(z),
 :::
 
 where the axial ray $h$ leaves the object on the axis with unit slope, and the field ray $g$ leaves it at unit height, parallel to the axis.
-The reader and slides call them $r_a$ (or $r_\alpha$) and $r_b$ (or $r_\gamma$).
+The course reader and slides call them $r_a$ (or $r_\alpha$) and $r_b$ (or $r_\gamma$).
 
 The third-order source $F_3$ of @eq_third_order_ray becomes a sum of cubic terms in $u$, $u'$, and their complex conjugates, such as $|u|^2u$ and $|u'|^2u$.
 We evaluate it on the paraxial ray and insert it into @eq_aberration_green, which gives the deviation at the Gaussian image,
@@ -90,23 +90,26 @@ The `round_lens` basis holds the shift, the magnification, the defocus $C_{10}$,
 Each coefficient times its powers of $\omega$ (in radians) and $w$ (in meters) gives a deviation at the image, in meters.
 Like $C_{30} = |M|\,C_{s,o}$ in @eq_c30_convention, they combine object-side rays with image-side deviations.
 
-:::{table} The third-order aberrations of the Glaser lens, fitted with em-ray-tracer.
-:label: tbl_w11_glaser
+:::{table}
+:label: table_glaser_aberrations
+:align: center
 
 | Aberration | Coefficient | Isotropic (real part) | Anisotropic (imaginary part) |
 |---|---|---|---|
 | spherical | $C_{30}$ | 5.685 m | – |
 | coma | $c_\mathrm{coma}$ | 112.8 | 5.4 |
-| astigmatism | $c_\mathrm{ast}$ | 2222 m$^{-1}$ | 213 m$^{-1}$ |
-| field curvature | $c_\mathrm{curv}$ | 4556 m$^{-1}$ | – |
-| distortion | $c_\mathrm{dist}$ | 45 690 m$^{-2}$ | 2240 m$^{-2}$ |
+| astigmatism | $c_\mathrm{ast}$ | 2222 $\mathrm{m^{-1}}$ | 213 $\mathrm{m^{-1}}$ |
+| field curvature | $c_\mathrm{curv}$ | 4556 $\mathrm{m^{-1}}$ | – |
+| distortion | $c_\mathrm{dist}$ | 45 690 $\mathrm{m^{-2}}$ | 2240 $\mathrm{m^{-2}}$ |
+
+The third-order aberrations of the Glaser lens, fitted with `em-ray-tracer`.
 :::
 
 The anisotropic parts are a few percent of the isotropic ones, so in @fig_w11_field_spots the spots are tilted only slightly.
 
 :::{figure} #fig-w11-field-spots
 :label: fig_w11_field_spots
-Spots of object points 0, 50, 100, 150, and 200 µm from the axis, traced through the Glaser lens with em-ray-tracer (green) and predicted by the fitted coefficients of @tbl_w11_glaser (orange), each centered on its centroid.
+Spots of object points 0, 50, 100, 150, and 200 µm from the axis, traced through the Glaser lens with `em-ray-tracer` (green) and predicted by the fitted coefficients of @table_glaser_aberrations (orange), each centered on its centroid.
 Every cone of rays has four shells out to 1 mrad.
 :::
 
@@ -120,7 +123,7 @@ That gives 540 and 190 nm, and coma adds the rest.
 > To fit off-axial aberrations, trace cones from several object points and fit the `round_lens` basis. The coefficients come out complex for a magnetic lens, and the fit is only as good as the third-order polynomial is over the field and aperture we trace.
 
 (field-budget)=
-## Which Aberration Matters Where
+## Aberrations Across the Field
 
 For a cone of half-angle $\alpha$ from an object point a distance $u_0$ from the axis, the patterns of the previous page have the full widths
 

@@ -29,7 +29,7 @@ By the end of this page, you should be able to:
 (moving-one-electrode)=
 ## Moving One Electrode
 
-In [W12](#parasitic-aberrations), em-ray-tracer shifted or tilted a whole lens, but in a stack each electrode can be off on its own, which moves only part of the field.
+In [W12](#parasitic-aberrations), `em-ray-tracer` shifted or tilted a whole lens, but in a stack each electrode can be off on its own, which moves only part of the field.
 For a small sideways shift $\Delta x$ of one electrode, the change of the potential is, to first order, a dipole field, so near the axis
 
 :::{math}
@@ -49,7 +49,7 @@ a_1(z) = \tfrac12\,\varphi''(z),
 
 a check that the solver passes exactly.
 It also reproduces the exact first-order field of a sphere moved inside another to a few parts in $10^4$.
-em-ray-tracer takes the round and dipole parts together as a `MultipoleFieldLens`, and fits its aberrations as in [W12](#least-squares-fit).
+`em-ray-tracer` takes the round and dipole parts together as a `MultipoleFieldLens`, and fits its aberrations as in [W12](#least-squares-fit).
 
 @fig_w15_shifts shows the dipole strengths for the lens of @fig_w15_lens, with each of its three electrodes moved by 1 µm.
 The entrance and exit electrodes act near their own bores, and the middle one, which carries the voltage, acts over its whole width.
@@ -61,7 +61,11 @@ The shaded bands are the electrodes.
 :::
 
 To see what each shift does, we image a distant source into the focal plane, with the cone at the best half-angle of the previous page, 6.8 mrad, and fit the axial basis of [W12](#parasitic-aberrations).
-Per micrometer of shift, the image moves and axial coma appears:
+Per micrometer of shift, the image moves and axial coma appears, as @table_electrode_shifts lists.
+
+:::{table}
+:label: table_electrode_shifts
+:align: center
 
 | moved | image moves (µm per µm) | $C_{21}$ (µm per µm) | coma blur $\lvert C_{21}\rvert\alpha^2$ (nm per µm) |
 |---|---|---|---|
@@ -69,9 +73,12 @@ Per micrometer of shift, the image moves and axial coma appears:
 | middle electrode | +2.12 | −21.7 | 0.99 |
 | exit electrode | −1.25 | −11.2 | 0.51 |
 | all three | −1.01 | −42.3 | 1.94 |
-| whole lens, em-ray-tracer's `shift` | −1.01 | −42.3 | 1.94 |
+| whole lens, `em-ray-tracer`'s `shift` | −1.01 | −42.3 | 1.94 |
 
-The three electrodes add up to em-ray-tracer's own shift of the whole lens to 0.05%.
+Image displacement and axial coma per micrometer that each electrode, or the whole lens, moves sideways.
+:::
+
+The three electrodes add up to `em-ray-tracer`'s own shift of the whole lens to 0.05%.
 The response is linear, and moving the middle electrode by 3 µm gives three times the coma.
 All three electrodes give coma of the same sign, so moving the whole lens is the worst case for coma, while the image displacements partly cancel.
 The image displacement can be corrected with a deflector, and the coma by tilting the beam onto the [coma-free axis](#coma-free-alignment), if the column has the deflectors to do it.
@@ -95,7 +102,7 @@ T_\mathrm{worst} = \frac{b}{\sum_i S_i}, \qquad T_\mathrm{random} = \frac{b}{\sq
 with $b$ the blur we can afford.
 Adriaans et al. call these the correlated and uncorrelated tolerances.
 For our microcolumn, let's allow each kind of error to blur the probe by half its size.
-At $R$ = 200 µm, the probe of the previous page is 5.0 nm at 6.8 mrad, so $b$ = 2.5 nm, and the coma blurs of the table give
+At $R$ = 200 µm, the probe of the previous page is 5.0 nm at 6.8 mrad, so $b$ = 2.5 nm, and the coma blurs of @table_electrode_shifts give
 
 - **for the 200 µm lens**, $T_\mathrm{worst}$ = 1.3 µm and $T_\mathrm{random}$ = 2.1 µm;
 - **for the 2 mm lens at 1 kV**, with a 15.7 nm probe at 2.2 mrad, $T_\mathrm{worst}$ = 39 µm and $T_\mathrm{random}$ = 63 µm.

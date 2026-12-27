@@ -31,7 +31,7 @@ This is a special case of the Helmholtz–Lagrange relation ([%s](#eq_helmholtz_
 
 :::{note} Notation
 The book writes $u$ and $v$ for the object and image distances and takes the magnification $M_T = v/u$ as positive.
-The course, like the CPO reader, writes $v$ and $b$, and its magnification $M = -b/v$ is negative for a real, inverted image.
+The course, like the course reader, writes $v$ and $b$, and its magnification $M = -b/v$ is negative for a real, inverted image.
 :::
 
 Read more in the book: [Lensmaker's formula, thin lens approximation](https://interactivetextbooks.tudelft.nl/basic-principles-of-biological-electron-microscopy/content/2_essential-background.html#lensmakers-formula-thin-lens-approximation).
@@ -199,7 +199,7 @@ $$
 \phi(\mathbf{r}) = \sigma \int V(x, y, z)\, dz,
 $$
 
-where the interaction constant $\sigma$ depends only on the beam energy: 0.73 mrad V$^{-1}$ Å$^{-1}$ at 200 keV.
+where the interaction constant $\sigma$ depends only on the beam energy: $7.3~\mathrm{mrad\,V^{-1}\,nm^{-1}}$ at 200 keV.
 For small phase shifts, the wave leaving the specimen is $\psi \approx 1 + i\phi$, the **weak phase object** approximation.
 Its intensity is $|1 + i\phi|^2 \approx 1$, so a phase object is invisible in a perfectly focused, aberration-free image.
 

@@ -43,7 +43,7 @@ $M = \begin{pmatrix} A & B \\ C & D \end{pmatrix}$.
 ::::{exercise} A unit-magnification doublet
 :label: ex_w04_doublet
 
-Use em-ray-tracer with two Glaser lenses of $a$ = 2 mm and $k^2 = 0.2$ at 30 kV, with the paraxial solver.
+Use `em-ray-tracer` with two Glaser lenses of $a$ = 2 mm and $k^2 = 0.2$ at 30 kV, with the paraxial solver.
 Overlapping fields are added together.
 
 1. Compute the asymptotic focal length $f$ of a single lens.

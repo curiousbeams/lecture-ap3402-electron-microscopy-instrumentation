@@ -120,7 +120,7 @@ Together, the rays form an envelope, called the caustic, and the beam is narrowe
 
 :::{figure} #fig-w05-caustic
 :label: fig_w05_caustic
-A parallel beam of radius $0.1a$ through a Schiske lens ($k = 0.9$, 1 kV), traced with em-ray-tracer at expansion order 5 up to the paraxial focus, and extended on either side as straight lines.
+A parallel beam of radius $0.1a$ through a Schiske lens ($k = 0.9$, 1 kV), traced with `em-ray-tracer` at expansion order 5 up to the paraxial focus, and extended on either side as straight lines.
 The outer rays cross the axis before the paraxial focus.
 The orange bar marks the narrowest cross-section of the beam.
 :::
@@ -129,9 +129,9 @@ When we form a probe, we move the specimen to this narrowest plane by adjusting 
 We return to this choice in [W07](#probe-contributions), and for waves in [W13](#diffraction-meets-aberration).
 
 (cs-check)=
-## Integral Against Ray Tracing
+## Comparison with Ray Tracing
 
-em-ray-tracer can measure the coefficient directly with `fit_aberrations`, which fits the positions of non-paraxial rays at a plane to a polynomial in their launch slopes.
+`em-ray-tracer` can measure the coefficient directly with `fit_aberrations`, which fits the positions of non-paraxial rays at a plane to a polynomial in their launch slopes.
 Its coefficient `C30` is the term in $\alpha^3$, in the $C_{nm}$ notation we will use from [W12](#notation-crosswalk) on (see the [notation appendix](#notation)).
 Before the fit, it removes the image rotation and inversion, so an uncorrected round lens has a positive `C30`.
 It refers the coefficient to the object-side slope and measures the deviation at the image, so
@@ -145,12 +145,12 @@ C_{30} = |M|\, C_{s,o}, \qquad C_{s,i} = |M|^3\, C_{30}.
 
 :::{figure} #fig-w05-integral-vs-fit
 :label: fig_w05_integral_vs_fit
-Image-side spherical aberration of Glaser (left) and Schiske (right) lenses with the object $20a$ upstream, from the aberration integrals (lines) and from fits to rays traced with em-ray-tracer (dots).
+Image-side spherical aberration of Glaser (left) and Schiske (right) lenses with the object $20a$ upstream, from the aberration integrals (lines) and from fits to rays traced with `em-ray-tracer` (dots).
 :::
 
 For the Glaser lens, @eq_cs_magnetic and the fit agree to within $10^{-5}$ over the whole range.
 For the Schiske lens, @eq_cs_electrostatic agrees to $5 \times 10^{-4}$ at 1 kV.
-The difference is not numerical, since it is $5 \times 10^{-5}$ at 100 V and $5 \times 10^{-3}$ at 10 kV, proportional to the voltage, because the Scherzer integral is non-relativistic and em-ray-tracer is not.
+The difference is not numerical, since it is $5 \times 10^{-5}$ at 100 V and $5 \times 10^{-3}$ at 10 kV, proportional to the voltage, because the Scherzer integral is non-relativistic and `em-ray-tracer` is not.
 
 Both coefficients fall as the lenses get stronger, in part because a stronger lens forms its image closer to its center, where the field acts on a narrower beam.
 For the Glaser lens near $k^2 = 2$, the image-side $C_s$ is about $0.4a$, which is the right order of magnitude for an uncorrected objective lens, with a half-width of a few millimeters and a $C_s$ of about a millimeter.
@@ -205,7 +205,7 @@ Here the notebook traces one ray through the same lens at two beam voltages, $V(
 In [W12](#fitting-chromatic) we fit chromatic aberration directly, from rays with an energy spread.
 For the Glaser lens near $k^2 = 2$, $C_{c,i} \approx 0.66a$, comparable to $C_{s,i}$, as for real objective lenses.
 
-## Fitting with em-ray-tracer
+## Fitting with `em-ray-tracer`
 
 The dots in @fig_w05_integral_vs_fit come from a cone of rays traced at a small angle, so that the third-order term dominates the fifth, and fitted with the axial aberration basis at the paraxial image:
 
