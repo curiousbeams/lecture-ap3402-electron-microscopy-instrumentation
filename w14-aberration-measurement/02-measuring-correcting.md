@@ -28,7 +28,7 @@ By the end of this page, you should be able to:
 
 The magnification of a Ronchigram can be measured, patch by patch, by moving the probe.
 A feature of the film appears where the ray that crosses it lands, at the angle with $\mathbf{s} + \nabla W(\boldsymbol\alpha)$ equal to its position.
-Moving the probe by $\delta\mathbf{s}$ moves every feature on the detector by
+Moving the probe $\delta\mathbf{s}$ moves every feature on the detector by
 
 :::{math}
 :label: eq_ronchigram_shift
@@ -106,6 +106,23 @@ With 10 µm of axial coma, a tilt toward the coma raises $C_{10}$ by 163 nm and 
 :label: fig_w14_tableau
 Zemlin tableaus for the 300 kV objective of [W13](#scherzer-focus) at an underfocus of 300 nm: the diffractogram without tilt (center) and with the illumination tilted by 5 mrad in eight directions (around it, in the direction of the tilt).
 Left: with 10 µm of axial coma along $x$. Right: on the coma-free axis.
+:::
+
+The widget computes a tableau for any axial coma, defocus, and tilt, from the symmetric part of $\chi$ about each tilted beam.
+Its right pad tilts the whole tableau, as the beam-tilt alignment of the microscope does.
+
+:::{anywidget} https://curiousbeams.github.io/em-widgets/observable-notebook.mjs
+{
+  notebook: "https://curiousbeams.github.io/em-widgets/notebooks/zemlin-tableau.html",
+  cells: ["zemlinTableau", "readoutView"],
+}
+:::
+
+:::{tip} Things to try
+1. Start with 10 µm of axial coma. In which direction are the rings of the tilted diffractograms coarsest, and why?
+2. Tilt the beam with the right pad until the tableau is symmetric, and compare the tilt with the coma-free axis of @eq_tilt_induced.
+3. Halve the tilt of the tableau. Is the asymmetry easier or harder to see?
+4. Lower $C_{30}$ to 0.05 mm, as after correction. How far would the beam have to tilt to reach the coma-free axis, and what corrects the coma instead?
 :::
 
 > A Ronchigram measures the Hessian of the wavefront error, patch by patch, and the aberration coefficients follow by a linear fit. In a TEM, tilting the beam shifts the expansion point of $W$, and a tableau of diffractograms is symmetric only on the coma-free axis.

@@ -107,7 +107,10 @@ It works on a smaller grid than the figures, and warns when the rays reach beyon
 5. Set $C_{30}$ to zero, as for a perfectly corrected probe, and find the defocus at which the Ronchigram is flat over the whole aperture.
 :::
 
-Ronchigram.com offers a similar simulator with a training game for aberration correction {cite:p}`10.1017/S1551929522001043`.
+:::{seealso} Ronchigram.com
+[Ronchigram.com](https://ronchigram.com) simulates Ronchigrams in the browser, like the widget above, and adds a training game in which you correct the aberrations by eye from the Ronchigram, as an operator does at the microscope {cite:p}`10.1017/S1551929522001043`.
+A few rounds of it are a good way to learn the signatures of @fig_w14_signatures.
+:::
 
 > A Ronchigram is a shadow image of the specimen, magnified by the inverse of the Hessian of the wavefront error, and the shape of its caustics, where the magnification is infinite, shows which aberrations are present.
 

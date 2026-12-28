@@ -8,7 +8,6 @@ numbering:
 
 The lenses in this course so far have electrodes and pole pieces millimeters to centimeters in size, machined on a lathe.
 Microfabrication offers another route, in which silicon wafers are patterned by lithography, etched through, and stacked with spacers between them, so that a lens becomes a stack of chips with holes a few hundred micrometers across {cite:p}`10.48550/arXiv.2606.09423`.
-Whole columns built this way, **microcolumns**, have been proposed for lithography and inspection, often in arrays {cite:p}`10.1116/1.588666`, and the same technology could bring a monochromator to an ordinary SEM {cite:p}`10.48550/arXiv.2606.09423`.
 This page looks at which properties shrink with the lens and which do not, and the [next page](#w15-tolerances) at how precisely a small lens has to be built.
 
 :::{admonition} Learning objectives
@@ -37,6 +36,7 @@ r_s(z) = s\, r(z/s)
 is a ray of the new one, the old ray scaled by $s$ in both directions.
 The same holds for the [exact ray equation](#exact-ray-equations), and with it for the aberrations of every order.
 So the focal length, the working distance, and the coefficients $C_s$ and $C_c$ are all proportional to $s$, angles and magnifications do not change, and the fields, $E = -\nabla\varphi$, grow as $1/s$.
+
 Because the ray equations contain the potential only through such ratios, multiplying every voltage, the beam's included, by the same factor also leaves the rays unchanged, up to relativistic corrections, so the optics of an electrostatic lens depends only on the ratios of its voltages.
 
 Let's check this numerically with the three-electrode einzel lens of @fig_w15_lens, which has the proportions of MEMS wafers, with a bore of radius $R$ = 200 µm and electrodes and spacers 300 µm thick, as in the monochromator of {cite:t}`10.48550/arXiv.2606.09423`.
@@ -73,7 +73,7 @@ In the decelerating mode, the middle electrode at 670 V below the beam gives the
 (breakdown-limit)=
 ## The Breakdown Limit
 
-The last column of @table_einzel_scaling limits how small a lens can be at a given voltage, because the field between electrodes in vacuum must stay below about $10^7$ V/m, our rule of thumb from [W06](#einzel-modes), and {cite:t}`10.48550/arXiv.2606.09423` design for $8 \times 10^6$ V/m.
+The last column of @table_einzel_scaling limits how small a lens can be at a given voltage, because the field between electrodes in vacuum must stay below about $10^7$ V/m, our rule of thumb from [W06](#einzel-modes).
 The 2 mm lens is far from this limit, the 200 µm lens close to it, and the 20 µm lens far beyond it.
 For a lens with gap $g$ and a voltage difference $V_m$ across it, the largest voltage is $V_m = E_\mathrm{max}\, g$.
 Since $V_m$ is tied to the beam voltage $V$ by the ratio the lens needs, a lens smaller than
@@ -97,8 +97,9 @@ Right: the four [contributions](#probe-contributions) with the field limit.
 At 1 kV and above $R_c$, the probe is a balance of diffraction and chromatic aberration, as for any low-voltage column in [W07](#id-curves).
 The chromatic contribution is proportional to $C_c\alpha$ and diffraction to $1/\alpha$, so the best probe goes as $\sqrt{C_c} \propto \sqrt{R}$, and a lens ten times smaller gives a probe about three times smaller, 15.7 nm at $R$ = 2 mm and 5.0 nm at 200 µm.
 Below $R_c$ the voltage must fall with $R$, so $\Delta E/eV$ grows as $1/R$, which cancels the gain in $C_c$, and diffraction grows as the wavelength does, as $1/\sqrt{V}$.
-The probe grows again, to 6.4 nm at $R$ = 20 µm, where the beam voltage is only 154 V.
-The best microcolumn sits at the [breakdown](wiki:Electrical_breakdown) limit, here at $R \approx 130$ µm with a 4.1 nm probe, and its working distance is then only 0.5 mm.
+The probe is therefore smallest for a lens at the breakdown limit, $R \approx R_c$.
+
+The widget below is the [probe-size widget](#probe-widget) of W07, with the same probe model, so it can try out these lenses one at a time.
 
 :::{anywidget} https://curiousbeams.github.io/em-widgets/observable-notebook.mjs
 {
@@ -148,7 +149,7 @@ A coil can carry a few A/mm² continuously, somewhat more with water cooling, an
 The 2 mm lens is easy, the 200 µm lens already needs ten times the current density a coil can sustain, and the 20 µm lens needs a field beyond saturation as well.
 At higher beam voltages, $NI$ grows as $\sqrt{\Phi_0}$, and the current densities with it.
 
-> An electrostatic lens can be shrunk at fixed voltages, but a magnetic lens needs the same excitation at every size while the space for its coil shrinks as the square of its size, which is why micro- and MEMS optics is electrostatic.
+> An electrostatic lens can be shrunk at fixed voltages, but a magnetic lens needs the same excitation at every size while the space for its coil shrinks as the square of its size, which is one of the reasons why most micro- and MEMS optics designs are electrostatic.
 
 :::{tip} Notebook
 The figures and numbers on this page are made in [](../notebooks/w15-mems-optics.ipynb).

@@ -13,8 +13,7 @@ numbering:
 The [previous page](#w15-scaling) found that a small electrostatic lens has small aberrations, but it also has small parts, and its optics depends on how precisely they are made and placed relative to their size.
 In MEMS fabrication, the shape of each electrode is defined by lithography, much more precisely than the micrometer scale of the lens, and its thickness is that of the wafer, which comes in a few standard values, such as 300 µm and 525 µm.
 Assembly is less precise, because the wafers are made separately and stacked, so each electrode is only as well aligned to the next as the stacking allows.
-{cite:t}`10.48550/arXiv.2606.09423` made it a design requirement that their monochromator could be assembled by passive alignment, with mating features rather than adjustment {cite:p}`10.1109/JMEMS.2003.820289`, accurate to 10 µm.
-This page estimates how large such errors may be for the lens of the previous page, with their method for adding up tolerances.
+This page estimates how large such errors may be for the lens of the previous page, by adding up tolerances {cite:p}`10.48550/arXiv.2606.09423`.
 
 :::{admonition} Learning objectives
 :class: tip
@@ -44,11 +43,9 @@ Moving every electrode at once shifts the whole lens, $\varphi(x - \Delta x, y, 
 
 :::{math}
 :label: eq_whole_lens_shift
-a_1(z) = \tfrac12\,\varphi''(z),
+a_1(z) = \tfrac12\,\varphi''(z).
 :::
 
-a check that the solver passes exactly.
-It also reproduces the exact first-order field of a sphere moved inside another to a few parts in $10^4$.
 `em-ray-tracer` takes the round and dipole parts together as a `MultipoleFieldLens`, and fits its aberrations as in [W12](#least-squares-fit).
 
 @fig_w15_shifts shows the dipole strengths for the lens of @fig_w15_lens, with each of its three electrodes moved by 1 µm.
@@ -67,7 +64,7 @@ Per micrometer of shift, the image moves and axial coma appears, as @table_elect
 :label: table_electrode_shifts
 :align: center
 
-| moved | image moves (µm per µm) | $C_{21}$ (µm per µm) | coma blur $\lvert C_{21}\rvert\alpha^2$ (nm per µm) |
+| moved | shift | $C_{21}$ | coma blur $\lvert C_{21}\rvert\alpha^2$ (nm / µm) |
 |---|---|---|---|
 | entrance electrode | −1.88 | −9.4 | 0.43 |
 | middle electrode | +2.12 | −21.7 | 0.99 |
@@ -123,23 +120,6 @@ By the voltage symmetry of the previous page, changing both voltages by the same
 Deriving the lens voltage from the beam voltage, with a divider, therefore makes the lens nearly immune to drifts of the high voltage.
 
 > Small lenses need tighter mechanical tolerances, in proportion to their size and more, but not tighter voltage tolerances, which are set by the energy spread of the beam.
-
-(designing-for-tolerance)=
-## Designing for Tolerance
-
-{cite:t}`10.48550/arXiv.2606.09423` did this analysis for their MEMS monochromator, a retarding einzel lens with three deflectors immersed in its fields.
-They computed the sensitivity of the whole design to each of its voltages and to shifts and rotations of its electrodes, and combined them as in [](#eq_tolerance_budget).
-Their voltage tolerances, 9 mV correlated and 21 mV uncorrelated, are close to the 19 meV energy resolution of the design, as the previous section leads us to expect.
-Their mechanical tolerances are 53 µm and 73 µm, within reach of passive alignment.
-They are dominated by a shift of the first biased lens electrode, with a tolerance of 75 µm on its own.
-For comparison, they estimate that a monochromator built on a homogeneous deflector needs a rotation tolerance equivalent to about $2 \times 10^{-7}$ m.
-
-Two choices make these tolerances lenient, and the first is to count only what cannot be corrected.
-A misalignment that only moves the beam is undone by deflectors built into the design, so the tolerances are based on the first aberration that no voltage in the design can remove, the diagonal component of two-fold astigmatism.
-The second is the use of short, wide, overlapping fringe fields rather than long homogeneous ones, which they credit for the lenient tolerances.
-Their design also respects the other constraints of MEMS fabrication: electrode thicknesses fixed by the wafers, the deflectors on the thicker wafers to reduce their coma, and fields kept below breakdown.
-
-> In a MEMS design, assembly limits the precision, and a design that corrects the errors it can and is insensitive to the rest relaxes micrometer tolerances to tens of micrometers.
 
 :::{tip} Notebook
 The figures and numbers on this page are made in [](../notebooks/w15-tolerances.ipynb), and the dipole field of a moved electrode by `RingBEM.shift_dipole` in the [course solvers](#appendix-lens-solvers).

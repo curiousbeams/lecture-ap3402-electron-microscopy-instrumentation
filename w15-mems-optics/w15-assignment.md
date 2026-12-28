@@ -43,10 +43,3 @@ It provides the MEMS einzel lens of the lecture at any size, its focal propertie
 3. Move the entrance and exit electrodes by +1 µm and the middle one by −1 µm. What happens to the coma and to the image position?
 ::::
 
-::::{exercise} Tolerance budgets
-:label: ex_w15_budget
-
-1. For independent shifts of the three electrodes in random directions, with the same root-mean-square size $\epsilon$, show that the root-mean-square coma blur is $\epsilon\sqrt{\sum_i S_i^2}$, and derive both tolerances of [](#eq_tolerance_budget).
-2. Compute both shift tolerances at $R$ = 50 µm, 200 µm, and 2 mm, with the best half-angle and probe at each size, and fit $T \propto R^p$ above $R_c$. Explain $p$.
-3. With `focal_plane`, compute how far the focus of the 200 µm lens moves per volt on the middle electrode and per volt of beam voltage, and the two voltage tolerances.
-::::
