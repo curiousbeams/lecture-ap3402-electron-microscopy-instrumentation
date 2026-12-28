@@ -7,8 +7,11 @@ ENV UV_COMPILE_BYTECODE=1
 ENV UV_SYSTEM_PYTHON=1
 
 # install deps (system is safe, already isolated)
+# The CPU torch index also carries common packages at other versions, and uv would otherwise
+# stop at the first index that has a package. Every file is pinned by hash in
+# requirements.txt, so letting uv look at both indexes cannot change what is installed.
 COPY ./requirements.txt .
-RUN uv pip install -r requirements.txt
+RUN uv pip install --index-strategy unsafe-best-match -r requirements.txt
 
 # create user with a home directory for binder
 ARG NB_USER

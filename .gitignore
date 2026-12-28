@@ -6,3 +6,8 @@ _build
 .DS_Store
 
 *.pyc
+
+# solution keys stay private (later a private repo); release selected ones after each deadline
+solutions/
+__pycache__/
+.pytest_cache/

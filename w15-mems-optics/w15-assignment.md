@@ -1,0 +1,45 @@
+---
+title: W15 Assignment
+label: w15-assignment
+numbering:
+  enumerator: W15.%s
+---
+
+:::{attention}
+The groups of two or three are randomly assigned on Brightspace.
+Complete all four exercises and hand in one PDF report per group with your answers, derivations, and figures, and attach the code that produces the figures.
+
+For each coding exercise, explain in the report what your code computes, which numerical parameters you chose and how you checked them, and what limits the accuracy of your result.
+Start from the [starter notebook](../notebooks/w15-assignment-starter.ipynb).
+It provides the MEMS einzel lens of the lecture at any size, its focal properties from `em-ray-tracer`, the [probe model](#barth-kruit), and the lens with one or more electrodes moved sideways.
+
+:::
+
+## Derivations
+
+::::{exercise} Scaling laws
+:label: ex_w15_scaling
+
+1. Scale a magnetic lens by $s$ at a fixed current density in its coil, instead of a fixed $NI$. Show that its field then scales as $s$, and that the focal length of a weak lens grows as $s^{-3}$.
+2. Scale a whole column by $s$, at fixed voltages, current, and angles. How do the trajectory displacements of @eq_td_holtsmark and @eq_td_pencil scale, compared with $C_s$ and $C_c$?
+3. From the voltage symmetry of [](#scale-invariance), show that the shifts of the focus per volt on the middle electrode and per volt of beam voltage obey $V_m\,\partial z_F/\partial V_m = -V_0\,\partial z_F/\partial V_0$, and check this with the numbers of [](#voltage-tolerances).
+::::
+
+## Coding
+
+::::{exercise} A microcolumn
+:label: ex_w15_microcolumn
+
+1. With `lens_properties`, compute the focal length, working distance, $C_s$, and $C_c$ of the accelerating lens at $R$ = 200 µm and at 50 µm, and check that they are proportional to $R$.
+2. Find the voltage of the middle electrode in the decelerating mode that gives the same working distance, and compute the best probe against $R$, with the field limit, for both modes. Which mode gives the smaller probe, and at which bore?
+3. Repeat part 2 for a cold field emitter ($B_r = 10^9~\mathrm{A\,m^{-2}\,sr^{-1}\,V^{-1}}$, $\Delta E$ = 0.3 eV), and for a field limit of $3 \times 10^7$ V/m. Which of the two moves the best bore?
+::::
+
+::::{exercise} Moving electrodes
+:label: ex_w15_shifts
+
+1. With `moved_lens` and `fit_cone`, reproduce @table_electrode_shifts for shifts of 1 µm and 5 µm. Is the response linear, and which other aberration appears?
+2. Compare the sum of the three electrodes with `em-ray-tracer`'s own shift of the whole lens, `round_lens(bem, R, v_middle, shift=(dx, 0.0))`.
+3. Move the entrance and exit electrodes by +1 µm and the middle one by −1 µm. What happens to the coma and to the image position?
+::::
+
