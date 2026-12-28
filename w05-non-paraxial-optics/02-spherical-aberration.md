@@ -19,10 +19,9 @@ This page derives that formula, checks it against traced rays, and does the same
 
 By the end of this page, you should be able to:
 
-1. Derive the aberration integral for the spherical aberration of a round lens by perturbation of the paraxial ray.
+1. Derive the chromatic aberration integrals of a round lens by perturbation of the paraxial ray.
 2. Calculate the spherical and chromatic aberration coefficients of a round lens from its axial field and its axial ray.
 3. Convert aberration coefficients between the object side and the image side of a lens.
-4. Explain which assumption of Scherzer's theorem each kind of aberration corrector breaks.
 :::
 
 (aberration-perturbation)=

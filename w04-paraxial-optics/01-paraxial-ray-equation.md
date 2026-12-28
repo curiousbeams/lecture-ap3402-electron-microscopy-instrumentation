@@ -15,11 +15,10 @@ We keep only terms linear in the distance from the axis $r$ and in the slope $r'
 
 By the end of this page, you should be able to:
 
-1. Derive the paraxial ray equation of a round electrostatic or magnetic lens.
-2. Show with the Picht equation that every round electrostatic lens between two field-free regions converges.
+1. Solve the paraxial ray equation in a uniform accelerating field.
+2. Calculate the focal length of a weak electrostatic lens with the Picht equation.
 3. Determine the image plane and the magnification of a lens from its two fundamental rays.
-4. Derive the Helmholtz–Lagrange relation from the paraxial ray equation.
-5. Distinguish the real and the asymptotic cardinal elements of a lens.
+4. Apply the Helmholtz–Lagrange relation to a lens with different potentials on its two sides.
 :::
 
 (paraxial-electrostatic)=

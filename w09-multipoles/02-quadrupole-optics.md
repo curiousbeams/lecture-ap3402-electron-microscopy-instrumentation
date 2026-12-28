@@ -18,10 +18,9 @@ Here we work out its first-order optics, check it with `em-ray-tracer`, and see 
 
 By the end of this page, you should be able to:
 
-1. Derive the transfer matrices of a quadrupole in the sharp-cut-off model.
-2. Calculate the focal lengths of a quadrupole in its focusing and defocusing planes.
-3. Compare the sharp-cut-off model with a quadrupole traced in `em-ray-tracer`.
-4. Explain why a quadrupole doublet focuses in both planes.
+1. Calculate the focal lengths of a quadrupole in its focusing and defocusing planes with the sharp-cut-off model.
+2. Compare the sharp-cut-off model with a quadrupole traced in `em-ray-tracer`.
+3. Explain why a quadrupole doublet focuses in both planes.
 :::
 
 (quadrupole-ray-equations)=

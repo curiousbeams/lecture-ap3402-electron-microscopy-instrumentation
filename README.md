@@ -59,6 +59,18 @@ The site is part of the curious-beams venue on Curvenote, in the `lectures` coll
 Both use the curiousbeams organization's `CURVENOTE_TOKEN` secret, so they only run for
 branches in this repository, not for pull requests from forks.
 
+Students get the notebooks from Brightspace, as the archive that the landing page's
+"Running the Code" section describes. Make it from the committed files, so the private
+`solutions/` folder and local caches stay out:
+
+```bash
+git archive --format=zip --prefix=ap3402-notebooks/ -o ap3402-notebooks.zip HEAD \
+  notebooks pyproject.toml uv.lock .python-version
+```
+
+Unzipped, `uv run jupyter lab` in `ap3402-notebooks/` installs the locked environment and
+starts JupyterLab.
+
 ## Layout
 
 - `index.md`: the landing page, with the learning objectives, the schedule, and how to run

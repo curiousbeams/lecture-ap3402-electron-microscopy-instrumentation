@@ -15,10 +15,9 @@ On this page we write the field off the axis to higher order, write the exact eq
 
 By the end of this page, you should be able to:
 
-1. Calculate the field of a round lens off the axis to a given expansion order.
-2. Explain the two sources of non-linearity in the exact ray equations, in the field and in the motion.
-3. Trace non-paraxial rays through a lens with `em-ray-tracer` at a chosen expansion order.
-4. Determine the spherical aberration of a lens from the growth of the ray deviation with the aperture angle.
+1. Explain the two sources of non-linearity in the exact ray equations, in the field and in the motion.
+2. Trace non-paraxial rays through a lens with `em-ray-tracer` at a chosen expansion order.
+3. Determine the spherical aberration of a lens from the growth of the ray deviation with the aperture angle.
 :::
 
 (cartesian-expansion)=

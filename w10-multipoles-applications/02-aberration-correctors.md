@@ -20,10 +20,11 @@ This page explains how the two kinds of spherical-aberration correctors in use t
 
 By the end of this page, you should be able to:
 
-1. Explain how a combination of multipoles produces a round third-order term that can cancel spherical aberration.
-2. Derive the round third-order aberration of a thick hexapole.
-3. Calculate the hexapole strength that cancels the spherical aberration of the objective in a Rose corrector.
-4. Assess the residual aberrations of a corrected column with `em-ray-tracer`.
+1. Explain which assumption of Scherzer's theorem each kind of aberration corrector breaks.
+2. Explain how a combination of multipoles produces a round third-order term that can cancel spherical aberration.
+3. Derive the round third-order aberration of a thick hexapole.
+4. Calculate the hexapole strength that cancels the spherical aberration of the objective in a Rose corrector.
+5. Assess the residual aberrations of a corrected column with `em-ray-tracer`.
 :::
 
 (round-from-multipoles)=

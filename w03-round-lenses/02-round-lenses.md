@@ -18,10 +18,9 @@ This page shows how [electrostatic](wiki:Electrostatic_lens) and [magnetic lense
 
 By the end of this page, you should be able to:
 
-1. Explain why round electrodes focus a beam while deflector plates cannot.
+1. Calculate the deflection angle and the pivot point of a parallel-plate deflector.
 2. Explain how a magnetic lens focuses through the rotation of the electrons in its field.
 3. Calculate the focal length and the image rotation of a magnetic lens with Busch's thin-lens formula.
-4. Compare electrostatic and magnetic lenses in terms of their strength, aberrations, and miniaturization.
 :::
 
 (round-lenses)=

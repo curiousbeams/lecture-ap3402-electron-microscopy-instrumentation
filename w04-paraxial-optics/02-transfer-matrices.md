@@ -22,7 +22,6 @@ By the end of this page, you should be able to:
 1. Calculate the transfer matrix of a column of drifts and thin lenses.
 2. Determine the image planes and magnifications of a column from its transfer matrix.
 3. Construct a ray diagram of an electron column with apertures in `em-ray-tracer`.
-4. Explain the reciprocity between TEM and STEM imaging.
 :::
 
 (transfer-matrix)=

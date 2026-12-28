@@ -20,7 +20,6 @@ By the end of this page, you should be able to:
 1. Derive the four off-axial third-order aberrations by expanding spherical aberration around an off-axis chief ray.
 2. Identify the five third-order aberrations of a round lens from their spot patterns.
 3. Explain how a magnetic lens produces anisotropic aberrations.
-4. Convert off-axial aberration coefficients between the notation of the course and that of the slides.
 :::
 
 (shifted-spherical)=

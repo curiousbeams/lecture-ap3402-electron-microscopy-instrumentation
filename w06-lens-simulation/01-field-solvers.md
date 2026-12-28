@@ -17,9 +17,8 @@ On the [next page](#w06-lens-properties) we turn these computed fields into foca
 By the end of this page, you should be able to:
 
 1. Compute the potential of a round electrode geometry with the finite-difference and the boundary-element method.
-2. Assess the accuracy of a computed axial potential and its derivatives against an exact solution.
+2. Assess how a computed axial potential and its derivatives converge as the mesh or the panels are refined.
 3. Explain why noise in a sampled axial potential is amplified in the aberration coefficients.
-4. Calculate the axial field of a magnetic lens with ideal iron pole pieces.
 :::
 
 (simulation-workflow)=

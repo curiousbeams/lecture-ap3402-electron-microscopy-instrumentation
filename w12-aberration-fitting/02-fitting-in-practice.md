@@ -18,7 +18,7 @@ This page checks how reliable those fits are, and then fits a misaligned lens an
 
 By the end of this page, you should be able to:
 
-1. Interpret the uncertainty of a fitted aberration coefficient.
+1. Judge whether a fitted aberration coefficient is significant, from its uncertainty and from fits of higher order.
 2. Choose a bundle of rays and an expansion point that separate the terms of a fit.
 3. Predict parasitic aberrations of a shifted or tilted lens from its off-axial coefficients.
 4. Determine the chromatic aberration of a lens by fitting rays with an energy spread.

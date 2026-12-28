@@ -85,15 +85,16 @@ The weekly topics, each linked to its first page.
 (running-code)=
 ## Running the Code
 
-Each page links to the notebook that computes its figures, and every assignment comes with a starter notebook in the [`notebooks/` folder](https://github.com/curiousbeams/lecture-ap3402-electron-microscopy-instrumentation/tree/main/notebooks) of the repository.
+Each page links to the notebook that computes its figures, and every assignment comes with a starter notebook.
 You can run them in two ways.
 
 - **In the browser.** Click the launch button at the top of a notebook page to start a Jupyter session on the course's dedicated compute, with dependencies installed.
-- **On your own computer.** Clone the [repository](https://github.com/curiousbeams/lecture-ap3402-electron-microscopy-instrumentation) and install the dependencies with [uv](https://docs.astral.sh/uv/):
+- **On your own computer.** Download `ap3402-notebooks.zip` from Brightspace and unzip it.
+  It holds the `notebooks/` folder, with the course modules and data that the notebooks import, and the files that pin the versions of Python and of every dependency.
+  Install [uv](https://docs.astral.sh/uv/getting-started/installation/), and then run, in the unzipped `ap3402-notebooks` folder,
 
   ```bash
-  git clone https://github.com/curiousbeams/lecture-ap3402-electron-microscopy-instrumentation
-  cd lecture-ap3402-electron-microscopy-instrumentation
-  uv sync
   uv run jupyter lab
   ```
+
+  The first run installs Python 3.12 and the dependencies into a `.venv` folder next to the notebooks, which takes a few minutes, and later runs start JupyterLab right away.

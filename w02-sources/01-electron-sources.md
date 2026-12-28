@@ -14,7 +14,7 @@ A scanning microscope needs [current in a small probe](#scanning) to image quick
 
 By the end of this page, you should be able to:
 
-1. Compare thermionic, Schottky, and cold field emission sources in terms of their brightness, energy spread, and virtual source size.
+1. Compare thermionic, Schottky, and cold field emission sources by their reduced brightness.
 2. Explain why lenses and apertures conserve the reduced brightness of a beam, using the phase space of its rays.
 3. Calculate the largest current that a source can deliver into a probe of a given diameter and semi-angle.
 :::

@@ -19,9 +19,9 @@ On this page we recap those steps by taking the fields of the course solvers int
 By the end of this page, you should be able to:
 
 1. Compute the asymptotic focal length and aberration coefficients of a lens from its computed field with `em-ray-tracer`.
-2. Convert asymptotic aberration coefficients to image-side coefficients at a finite magnification.
+2. Design an einzel lens that meets given limits on its aberrations and on the field between its electrodes.
 3. Compare the accelerating and decelerating modes of an einzel lens in terms of their aberrations and voltages.
-4. Assess the course reader's rules of thumb for weak magnetic lenses against traced coefficients.
+4. Explain how the focal length and aberrations of an ideal-iron magnetic lens scale with its excitation and size.
 :::
 
 (computed-fields-in-ert)=

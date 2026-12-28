@@ -18,7 +18,7 @@ By the end of this page, you should be able to:
 1. Calculate the phase error of a lens from its aberration coefficients.
 2. Compute the probe of a lens from its aperture and phase error.
 3. Determine the aperture and defocus that give the smallest probe limited by $C_s$.
-4. Assess when the ray picture describes an aberrated probe.
+4. Compare the size of a computed probe with the sum of its geometric and diffraction contributions.
 :::
 
 (lens-phase)=

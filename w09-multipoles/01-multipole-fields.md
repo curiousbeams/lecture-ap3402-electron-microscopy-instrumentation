@@ -16,7 +16,7 @@ This page works out their fields and how to make them from real electrodes, and 
 
 By the end of this page, you should be able to:
 
-1. Derive the potential and the field of a multipole of order $n$ from Laplace's equation.
+1. Calculate the kick that a thin multipole of order $n$ gives a ray.
 2. Describe the effect of a thin dipole, quadrupole, hexapole, and octupole on a beam.
 3. Calculate the harmonics that a set of electrodes produces from a Fourier analysis.
 4. Design a set of electrodes that produces a given multipole without its lowest unwanted harmonics.

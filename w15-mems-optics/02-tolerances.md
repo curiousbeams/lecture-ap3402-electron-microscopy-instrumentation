@@ -23,7 +23,7 @@ This page estimates how large such errors may be for the lens of the previous pa
 By the end of this page, you should be able to:
 
 1. Calculate the image shift and the axial coma caused by a sideways shift of one electrode in a lens stack.
-2. Calculate the worst-case and the random tolerances of a design from its sensitivities.
+2. Predict the effect of several electrode shifts at once from the sensitivities to each.
 3. Assess how the mechanical and voltage tolerances of an electrostatic lens scale with its size.
 :::
 

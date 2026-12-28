@@ -20,10 +20,9 @@ The [imaging basics appendix](#background-ctf) has the short version, in the not
 
 By the end of this page, you should be able to:
 
-1. Derive the contrast transfer function of a weak phase object.
+1. Explain the contrast of a weak phase object at a given defocus with the phase-contrast transfer function $\sin\chi$.
 2. Calculate the Scherzer defocus and the point resolution of an objective lens from its spherical aberration.
 3. Calculate the temporal and spatial envelopes of the CTF from the energy spread and the illumination angles.
-4. Interpret Thon rings in terms of the defocus, the astigmatism, and the spherical aberration of the objective.
 :::
 
 (weak-phase-object)=
