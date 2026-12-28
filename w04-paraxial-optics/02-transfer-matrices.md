@@ -5,7 +5,7 @@ label: w04-transfer-matrices
 numbering:
   enumerator: W04.%s
   equation:
-    start: 13
+    start: 14
   figure:
     start: 4
 ---

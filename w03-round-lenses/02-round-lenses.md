@@ -5,7 +5,7 @@ label: w03-round-lenses
 numbering:
   enumerator: W03.%s
   equation:
-    start: 11
+    start: 12
   figure:
     start: 3
 ---

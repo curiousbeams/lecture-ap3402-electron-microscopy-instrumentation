@@ -8,7 +8,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "notebooks"))
 from coulomb_mc import fw50_2d, fw50_holtsmark, refocus, simulate_segment  # noqa: E402
 
-SEGMENT = dict(voltage=5e3, length=0.05, alpha=30e-3, crossover=0.5)
+SEGMENT = dict(voltage=5e3, length=0.05, semiangle=30e-3, crossover=0.5)
 
 
 def test_straight_paths_without_interactions():

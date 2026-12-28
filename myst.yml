@@ -36,7 +36,6 @@ project:
     - format: meca
   exclude:
     - README.md
-    - legacy-2026/**
     - solutions/**
     - tests/**
     - notebooks/__pycache__/**

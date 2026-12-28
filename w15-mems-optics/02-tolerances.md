@@ -8,6 +8,8 @@ numbering:
     start: 4
   figure:
     start: 3
+  table:
+    start: 3
 ---
 
 The [previous page](#w15-scaling) found that a small electrostatic lens has small aberrations, but it also has small parts, and its optics depends on how precisely they are made and placed relative to their size.

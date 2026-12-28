@@ -5,9 +5,9 @@ label: w05-spherical-aberration
 numbering:
   enumerator: W05.%s
   equation:
-    start: 5
+    start: 7
   figure:
-    start: 2
+    start: 3
 ---
 
 On the previous page we saw that a round lens images a point to a disk whose radius grows as the cube of the angle, and tracing rays gives the size of that disk for one lens at one setting.

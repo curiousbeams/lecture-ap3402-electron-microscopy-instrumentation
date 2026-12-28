@@ -5,7 +5,7 @@ label: w11-fitting-field-aberrations
 numbering:
   enumerator: W11.%s
   equation:
-    start: 3
+    start: 4
   figure:
     start: 2
 ---
