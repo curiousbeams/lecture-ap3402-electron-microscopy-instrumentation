@@ -77,6 +77,7 @@ At $\beta L = \pi$, $f_x$ is infinite, and a ray that enters parallel to the axi
 
 `em-ray-tracer` describes a multipole field by the strengths of its harmonics along the axis, `MultipoleFieldLens.from_axial_analytical({2: (a2, b2)}, ...)`, and traces rays through it with the full non-paraxial equations.
 In @fig_w09_quadrupole, the skew strength $b_2(z)$ of a magnetic quadrupole is a block of length 20 mm with edges 0.1 mm wide.
+
 On the left, rays that enter parallel to the axis converge in $x$ and diverge in $y$.
 On the right, the focal lengths come from the transfer matrix that `em-ray-tracer` builds by tracing the principal rays, `transfer_map(z_start, z_end, r_interest=...)`.
 They agree with @eq_quad_focal_lengths to three digits over the whole range.
@@ -95,14 +96,25 @@ For a strong one, the shape of the fringe field matters, and the rays have to be
 (quadrupole-doublet)=
 ## Two Quadrupoles
 
-A single quadrupole cannot form a round image, but two can at least focus in both planes.
+A single quadrupole cannot form a round image, but two can focus in both planes.
 Put a quadrupole that focuses in $x$ and one that focuses in $y$, with the same strength, a distance $d$ apart.
 In the thin-lens limit, the combination has the focal length $1/f = 1/f_1 + 1/f_2 - d/(f_1 f_2)$ in each plane, and with $f_2 = -f_1$ this is $1/f = d/f_1^2$ in both planes.
 In the plane where the first quadrupole focuses, a ray reaches the second one closer to the axis, where its defocusing is weaker.
 In the other plane, the ray reaches the second one further out, where its focusing is stronger, so in both planes the focusing outweighs the defocusing.
 This is the principle of strong focusing that keeps the beams of particle accelerators together.
 
-The two planes still focus at different distances and with different magnifications, so a doublet makes a stretched, astigmatic image of a point.
+@fig_w09_doublet traces such a doublet with `em-ray-tracer`: two block quadrupoles with $\beta L = 0.5$, the first focusing in $x$, with their centers 40 mm apart.
+Rays that enter parallel to the axis converge in both planes, and the traced focal lengths in $x$ and $y$ are equal, as the thin-lens estimate says.
+The estimate, $f_1^2/d$, with $f_1$ the focal length of one quadrupole, is 20% short of the traced value when the quadrupoles nearly touch, at $d$ = 25 mm, and within 5% of it beyond 55 mm.
+
+:::{figure} #fig-w09-doublet
+:label: fig_w09_doublet
+A quadrupole doublet traced with `em-ray-tracer`: two block quadrupoles (shaded) with $\beta L = 0.5$, the first focusing in $x$.
+Left: rays entering parallel to the axis in the $x$ and $y$ planes, for centers 40 mm apart, with the two foci (dotted).
+Right: focal lengths in both planes from the traced transfer matrix, which coincide, against the distance between the centers, with the thin-lens estimate.
+:::
+
+The two planes still focus at different distances, here at $z$ = 140 mm in $x$ and 332 mm in $y$, because their principal planes are in different places, so a doublet makes a stretched, astigmatic image of a point.
 Three or four quadrupoles, set up symmetrically, can make the image round, and such quadrupole multiplets, together with octupoles or hexapoles, correct the aberrations of round lenses ([](#w10-aberration-correctors)).
 
 > A quadrupole is a lens that focuses in one plane and defocuses in the other, with a power that grows linearly with its field, and pairs and multiplets of quadrupoles focus in both planes.

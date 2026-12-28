@@ -46,7 +46,7 @@ It provides the objective with an out-of-round defect of @fig_w10_stigmator, a h
 ::::{exercise} A hexapole corrector
 :label: ex_w10_corrector
 
-1. Trace a parallel beam, filled out to 20 µm, through a 40 mm hexapole with $K = 5\times10^5~\mathrm{m^{-2}}$, and show that it becomes a three-pointed star 100 mm further on. Compare it with a thin hexapole of the same $K$.
+1. In the column of @fig_w10_corrector_rays, reverse the polarity of H2, which is the same as turning it by 60°. Show with the cross-section of the beam just above the probe and with the fitted coefficients that the three-fold astigmatism now doubles, while $C_{30}$ does not change.
 2. Repeat the traced points of @fig_w10_hexapole for hexapoles 20 mm and 40 mm long, and show that the spherical aberration of the pair scales as $K^2 L$.
-3. With the Glaser objective of the starter notebook, find $K^*$ from @eq_hexapole_k_star, and compare the geometric FW50 of the probe at its best focus with and without the corrector at 1, 3, and 10 mrad. Above which angle does the fifth-order aberration dominate?
+3. Move the objective of @fig_w10_corrector_rays from 50 mm behind the center of H2 to 100 mm and 200 mm, and find $K^*$ again each time. How do $C_{50}$ and $A_5$ of the corrected column change, and up to which aperture angle does the geometric radius of the probe stay below $0.61\lambda/\alpha$? Real correctors image the center of H2 onto the objective with a second doublet. Why?
 ::::

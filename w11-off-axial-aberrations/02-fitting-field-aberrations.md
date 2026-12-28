@@ -10,8 +10,7 @@ numbering:
     start: 2
 ---
 
-The [previous page](#w11-off-axial-aberrations) gave each of the five third-order aberrations a pattern, but no numbers.
-There are two ways to get those numbers for a real lens, both of which we met in [W05](#w05-spherical-aberration) for spherical aberration alone, either evaluating an integral over the paraxial rays for each coefficient, or tracing many rays through the lens and fitting the aberration polynomial to where they land.
+The coefficients of the [off-axial aberrations](#w11-off-axial-aberrations) of a real lens can be computed in the two ways we used in [W05](#w05-spherical-aberration) for spherical aberration, either by evaluating an integral over the paraxial rays for each coefficient, or by tracing many rays through the lens and fitting the aberration polynomial to where they land.
 This page sketches the first and does the second with `em-ray-tracer`, for a magnetic lens.
 
 :::{admonition} Learning objectives
@@ -31,16 +30,13 @@ By the end of this page, you should be able to:
 In [W05](#aberration-perturbation) we found the spherical aberration of a round lens by perturbation, with @eq_aberration_green.
 The same calculation gives the off-axial aberrations, once we let the paraxial ray start away from the axis.
 
-Let's work in the Larmor frame and combine $x$ and $y$ into $u = x + iy$.
+We'll work in the Larmor frame and combine $x$ and $y$ into $u = x + iy$.
 A paraxial ray that leaves the object point $w$ with slope $\omega$ is a combination of the two [fundamental rays](#fundamental-rays),
 
 :::{math}
 :label: eq_paraxial_off_axis
 u_1(z) = \omega\, h(z) + w\, g(z),
 :::
-
-where the axial ray $h$ leaves the object on the axis with unit slope, and the field ray $g$ leaves it at unit height, parallel to the axis.
-The course reader and slides call them $r_a$ (or $r_\alpha$) and $r_b$ (or $r_\gamma$).
 
 The third-order source $F_3$ of @eq_third_order_ray becomes a sum of cubic terms in $u$, $u'$, and their complex conjugates, such as $|u|^2u$ and $|u'|^2u$.
 We evaluate it on the paraxial ray and insert it into @eq_aberration_green, which gives the deviation at the Gaussian image,
@@ -55,11 +51,10 @@ Its terms are those of @eq_seidel_deviation, and each coefficient is an integral
 Every power of $w$ brings a factor $g$ or $g'$ into the integrand, and every power of $\omega$ a factor $h$ or $h'$.
 With the $h$ in front of $F_3$, the integrand of spherical aberration is a product of four axial rays, as in @eq_cs_definition.
 Coma has three axial rays and one field ray, astigmatism and field curvature two of each, and distortion one axial ray and three field rays.
-The full integrals are long, especially for magnetic lenses, and Hawkes and Kasper's *Principles of Electron Optics* lists them all.
-We do not need them, because, as [W05](#cs-check) showed for spherical aberration, tracing and fitting gives the same numbers.
 
-The slides write the polynomial with the position $u_a = \omega\, h(z_a)$ of the ray in the aperture plane $z_a$, in place of its slope, and the object position $u_0 = w$.
-Comparing the terms, $C_1 = C_{30}/h_a^3$, $C_2 = \bar c_\mathrm{coma}/h_a^2$, $C_3 = 2c_\mathrm{coma}/h_a^2$, $C_4 = c_\mathrm{curv}/h_a$, $C_5 = c_\mathrm{ast}/h_a$, and $C_6 = c_\mathrm{dist}$, with $h_a = h(z_a)$.
+The full integrals are long, especially for magnetic lenses.
+See Hawkes and Kasper's *Principles of Electron Optics* for the full form.
+As we saw in [W05](#cs-check) for spherical aberration, tracing and fitting gives the same numbers.
 
 Our coefficients describe bundles of rays centered on the direction of the axis.
 An aperture away from the lens selects bundles centered on a different chief ray from each object point.
@@ -76,13 +71,18 @@ To fit off-axial aberrations, the rays must vary in both slope and object positi
 We use the axis and eight points on two rings of 25 and 50 µm radius, each with three cones of 16 rays out to 1 mrad:
 
 ```python
-rays = Rays.from_object_points(points, semiangle=1e-3, n_azimuthal=16,
-                               n_shells=3, voltage=10e3)
+rays = Rays.from_object_points(
+  points, semiangle=1e-3, 
+  n_azimuthal=16, n_shells=3, 
+  voltage=10e3
+)
 solver = ODESolver.nonparaxial(3, IntegratorParams.RK4(dz=1e-5))
 tracer = RayTracer.from_models(system, rays, solver=solver)
 basis = AberrationBasis.round_lens(3)
-coefficients = tracer.fit_aberrations(basis, plane="image",
-                                      trace=tracer.trace(), rotation="larmor")
+coefficients = tracer.fit_aberrations(
+  basis, plane="image",
+  trace=tracer.trace(), rotation="larmor"
+)
 ```
 
 The `round_lens` basis holds the shift, the magnification, the defocus $C_{10}$, and the five terms of @eq_seidel_deviation.
@@ -152,16 +152,16 @@ Such a bundle crosses the lens off-center, about as far from the axis as its obj
 An aperture that centers the bundles on rays through the middle of the lens makes the off-axial aberrations far smaller, as @ex_w11_stop_shift shows.
 With a larger aperture angle, spherical aberration grows faster than all the others, so the field over which the image is as good as on the axis grows in proportion to $\alpha$, although that image is itself less sharp.
 
-Each aberration can be dealt with in its own way.
+Each off-axial aberration is dealt with separately:
 
-- **Field curvature** is a defocus that depends on position, so a scanning instrument can refocus the objective as it scans (dynamic focus). @ex_w11_fit shows how much this gains.
+- **Field curvature** is a defocus that depends on position, so a scanning instrument can refocus the objective as it scans (dynamic focus). @ex_w11_fit walks you through this.
 - **Astigmatism** can likewise be corrected by changing the stigmator with the scan position (dynamic stigmation).
 - **Distortion** does not blur, so a scanning instrument can calibrate it out of its scan. In a TEM, it limits how accurately distances can be measured across the image.
-- **Coma** cannot be focused away, and it depends on the direction in which each bundle crosses the lens, which is one reason why the pivot point of a scanning [double deflector](#double-deflection) is chosen with care.
+- **Coma** cannot be focused away, and it depends on the direction in which each bundle crosses the lens, which is why the pivot point of a [double deflector](#double-deflection) is important.
 
 In a multi-beam SEM, the beams pass the objective side by side, at fixed distances from its axis, so the outer beams set how many beams the objective can take and how far apart they can be.
 
-> Spherical aberration limits the image near the axis, and the off-axial aberrations dominate beyond a distance set by the aperture. Field curvature and astigmatism can be refocused and stigmated with the scan, distortion can be calibrated, but coma has to be kept small by design.
+> Spherical aberration limits the image near the axis, and the off-axial aberrations dominate beyond a distance set by the aperture. Field curvature, astigmatism, and distortion can be refocused, stigmated, or calibrated with the scan, but coma has to be kept small by design.
 
 (off-axial-chromatic)=
 ## Chromatic Aberrations off the Axis

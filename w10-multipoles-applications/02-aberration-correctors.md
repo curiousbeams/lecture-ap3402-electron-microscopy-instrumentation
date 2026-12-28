@@ -13,7 +13,7 @@ numbering:
 By [Scherzer's theorem](#scherzer-theorem), a lens that is rotationally symmetric, static, free of space charge, and forms a real image always has positive spherical and chromatic aberration.
 In [W07](#optimum-angle) we saw the consequence, a probe limited by $C_s$ and $C_c$ rather than by the wavelength.
 A corrector gets around the theorem by giving up rotational symmetry, combining multipoles so that their aberrations cancel those of the round lenses.
-This page explains how the two kinds of spherical-aberration correctors in use today work, and checks one of them with `em-ray-tracer`.
+This page explains how the two kinds of spherical-aberration correctors in use today work.
 
 :::{admonition} Learning objectives
 :class: tip
@@ -82,12 +82,42 @@ K^* = \sqrt{\frac{3C_s}{2Lh^4}}.
 
 Haider and colleagues built it into a 200 kV TEM, the first transmission microscope with corrected spherical aberration [@Haider_1998; @Haider_1998b].
 
+@fig_w10_corrector_rays traces such a column with `em-ray-tracer`, at 200 kV.
+A thin collimator makes the beam parallel in the first hexapole, and two thin lenses of focal length 50 mm, spaced 100 mm apart, make the $-1$ transfer through an intermediate crossover.
+The objective is a strong Glaser lens with $h$ = 2.49 mm and $C_s$ = 1.48 mm, and the probe lies inside its field, as the specimen does in a real objective.
+The hexapoles are 40 mm long, traced as `MultipoleFieldLens` fields, at the strength $K^* = 37\,800~\mathrm{m^{-2}}$ of @eq_hexapole_k_star.
+This leaves a $C_{30}$ of $-4.5$ µm, because the soft edges of the hexapoles make their round term 0.3% larger than @eq_hexapole_pair_c30, and a strength 0.15% lower cancels it.
+
+The cross-sections of the beam in @fig_w10_corrector_rays show the three-fold astigmatism of H1.
+Where the beam is wide, the three-fold displacement hardly changes its shape, but near the intermediate crossover, where the round beam is small, it turns the beam into a triangle (b).
+With H1 alone, the triangle appears again just above the probe (c), while with both hexapoles the beam there is round (d).
+
+:::{figure} #fig-w10-corrector-rays
+:label: fig_w10_corrector_rays
+A Rose corrector traced with `em-ray-tracer` at 200 kV: a thin collimator (C) and transfer doublet (TL1, TL2), two 40 mm hexapoles (shaded) at $K^*$, and a strong Glaser objective (OL).
+Top: a fan of rays in the $x$–$z$ plane, from the source to the probe.
+Bottom: the cross-section of the beam at the planes marked on top, for rings of rays at 10, 20, and 30 mrad, with the ray launched along $x$ at 30 mrad as a dot.
+Planes (c) and (d) lie 48 µm above the probe, with H1 alone and with both hexapoles.
+:::
+
+@fig_w10_corrector_probe compares the probes of the column.
+The radius of the objective alone grows as $\alpha^3$, and H1 alone adds a three-fold astigmatism of 0.59 mm, which grows as $\alpha^2$ and is far larger.
+With both hexapoles, $A_2$ and $C_{30}$ cancel, and what remains grows as $\alpha^5$.
+The geometric radius overtakes the diffraction radius $0.61\lambda/\alpha$ at about 6 mrad for the objective alone and at about 17 mrad with the corrector, so the corrected probe can use an aperture three times larger, with a diffraction disk three times smaller.
+
+:::{figure} #fig-w10-corrector-probe
+:label: fig_w10_corrector_probe
+RMS radius at the Gaussian image of rings of rays in the column of @fig_w10_corrector_rays, against their angle, for the objective alone, with H1 alone, and with both hexapoles, and the diffraction radius at 200 kV.
+:::
+
+In the corrected column, the fifth-order spherical aberration $C_{50}$ grows from 1.6 mm to 56 mm, and a six-fold astigmatism $A_5$ of 2.3 mm appears, a residual typical of hexapole correctors.
+In a corrected microscope, it is these fifth-order aberrations, and the stability of the many power supplies, that set the new limit on the aperture angle.
+
 (hexapole-check)=
 ## Checking the Corrector with `em-ray-tracer`
 
-In @fig_w10_hexapole we build the column from thin lenses, which have no aberrations of their own, and two 40 mm hexapoles traced as `MultipoleFieldLens` fields.
-A collimator makes the beam parallel in the first hexapole, two lenses of focal length 50 mm, spaced 100 mm apart, make the $-1$ transfer, and an objective with $h$ = 20 mm focuses the probe.
-Over three decades of $K$, the traced $C_{30}$ of the pair follows @eq_hexapole_pair_c30 to better than 1%.
+To check @eq_hexapole_pair_c30 on its own, @fig_w10_hexapole replaces the Glaser objective by a thin lens with $h$ = 20 mm, so that every aberration comes from the hexapoles, and fits the aberrations at the probe over three decades of $K$.
+The traced $C_{30}$ of the pair follows @eq_hexapole_pair_c30 to better than 1%.
 The first hexapole alone has $A_2 = Kh^3$, and the pair cancels it to about one part in $10^{10}$ at small strengths.
 
 :::{figure} #fig-w10-hexapole
@@ -95,11 +125,6 @@ The first hexapole alone has $A_2 = Kh^3$, and the pair cancels it to about one 
 Aberrations at the probe of a hexapole corrector traced with `em-ray-tracer`, against the integrated strength of each hexapole.
 The spherical aberration of the pair follows @eq_hexapole_pair_c30, and the three-fold astigmatism of one hexapole follows $Kh^3$, while the pair cancels it.
 :::
-
-Replacing the thin objective by a Glaser lens with $f$ = 8.46 mm and $C_s$ = 166 mm, @eq_hexapole_k_star gives $K^* = 34\,900~\mathrm{m^{-2}}$.
-At that strength, the traced column has $C_{30}$ = 3.4 µm, a correction to two parts in $10^5$.
-The fifth-order spherical aberration $C_{50}$ grows in the process, from 3.9 m to 60 m.
-In a corrected microscope, it is the fifth-order aberrations, and the stability of the many power supplies, that set the new limit on the aperture angle.
 
 (chromatic-correction)=
 ## Chromatic Aberration
@@ -110,5 +135,5 @@ Such correctors exist, but they are rarer and more complicated than spherical-ab
 > Combinations of multipoles can correct what round lenses cannot, and a pair of thick hexapoles, separated by a $-1$ transfer, leaves only a round, negative spherical aberration that cancels the objective's.
 
 :::{tip} Notebook
-The figure on this page is made in [](../notebooks/w10-correctors.ipynb).
+The figures on this page are made in [](../notebooks/w10-correctors.ipynb).
 :::

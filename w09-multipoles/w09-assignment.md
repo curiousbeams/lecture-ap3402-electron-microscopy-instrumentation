@@ -21,7 +21,7 @@ It provides a Fourier analysis of a wall potential, the power of a thin multipol
 :label: ex_w09_fields
 
 1. A round, parallel beam of radius $r_b$ passes a thin quadrupole, $\Delta w' = -K\bar w$ with real $K$. Show that a distance $\ell$ behind it the beam is an ellipse with semi-axes $r_b|1 \pm K\ell|$. What does a thin hexapole, $\Delta w' = -K\bar w^2$, make of the edge of the beam?
-2. Four electrodes without gaps, each covering a quarter of the wall, are driven as a quadrupole at $\pm U$. Use @eq_electrode_harmonics to find their harmonics, and show that the first unwanted one has a third of the quadrupole's strength at the wall. How strong is it, relative to the quadrupole, at half the bore?
+2. Four electrodes without gaps, each covering a quarter of the wall, are driven as a quadrupole at $\pm U$. Use @eq_electrode_harmonics to find their harmonics, and show that the first unwanted one has a third of the quadrupole's strength at the bore wall. How strong is it, relative to the quadrupole, at half the bore?
 3. Derive @eq_quad_beta from @eq_thin_multipole, and evaluate $\beta L$ and the focal lengths in both planes for $\phi_2$ = 50 V, $a$ = 2 mm, and $L$ = 10 mm, in a 20 kV beam. Is the weak-lens formula good enough here?
 ::::
 
@@ -41,7 +41,7 @@ Use eight electrodes of equal width, centered at $\varphi_k = (k - \tfrac12)\,45
 :label: ex_w09_quadrupole
 
 1. Reproduce the right panel of @fig_w09_quadrupole with the block quadrupole of the starter notebook, and find the $\beta L$ at which a Gaussian profile with the same $\int b_2\,dz$ changes the focal length in $x$ by more than 5%.
-2. Build a doublet of two opposite block quadrupoles, each 20 mm long and 30 mm apart, and compare its focal lengths from the traced transfer matrix with the thin-lens estimate $1/f = d/f_1^2$.
+2. Add a third quadrupole to the doublet of @fig_w09_doublet to make a symmetric triplet that focuses, defocuses, and focuses in $x$. Find the strength of the middle quadrupole at which a parallel beam comes to a single focus in both planes. Are the focal lengths in $x$ and $y$ then equal?
 3. Find the pole-tip field $B_p = |b_2|\,a$ of a magnetic quadrupole with $a$ = 5 mm and $L$ = 20 mm that has $f_x$ = 0.2 m at 200 kV, and the peak field of a Glaser lens with $a$ = 10 mm and the same focal length. Which needs the larger field, and why?
 ::::
 

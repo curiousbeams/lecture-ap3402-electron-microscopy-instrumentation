@@ -199,3 +199,55 @@ def code(source: str, width: int = WIDTH) -> ipywidgets.HTML:
         f'<div style="font-size:11px; line-height:1.35">{body}</div>',
         layout=ipywidgets.Layout(width=f"{width}px"),
     )
+
+
+# Inverse CIECAM02 under colorspacious's sRGB viewing conditions, as in the em-widgets kit
+# (kit/color.js, checked there against colorspacious 1.1.2), so the figures and the widgets
+# colour a complex wave the same way: amplitude as lightness, phase as hue.
+_CAM = dict(c=0.69, N_c=1.0, F_L=0.27313053667320736, n=0.2, z=1.9272135954999579,
+            N_bb=1.0003040045593807, N_cb=1.0003040045593807, A_w=25.515986669780446,
+            D_RGB=np.array([1.0444367755899502, 0.9715728131498355, 0.9332914123252806]))
+_M_CAT02 = np.array([[0.7328, 0.4296, -0.1624], [-0.7036, 1.6975, 0.0061], [0.003, 0.0136, 0.9834]])
+_M_HPE = np.array([[0.38971, 0.68898, -0.07868], [-0.22981, 1.1834, 0.04641], [0.0, 0.0, 1.0]])
+_M_XYZ_TO_LINEAR = np.array([[3.2406, -1.5372, -0.4986], [-0.9689, 1.8758, 0.0415], [0.0557, -0.204, 1.057]])
+_M_AB = np.array([[460, 451, 288], [460, -891, -261], [460, -220, -6300]]) / 1403
+
+
+def jch_to_srgb(J, C, h):
+    """CIECAM02 lightness J (0-100), chroma C and hue h (degrees) to sRGB, unclipped, shape (..., 3)."""
+    J, C, h = np.broadcast_arrays(*(np.asarray(v, float) for v in (J, C, h)))
+    k = _CAM
+    with np.errstate(divide="ignore", invalid="ignore"):
+        t = (C / (np.sqrt(J / 100) * (1.64 - 0.29 ** k["n"]) ** 0.73)) ** (1 / 0.9)
+        hr = np.radians(h)
+        e_t = 0.25 * (np.cos(hr + 2) + 3.8)
+        A = k["A_w"] * (J / 100) ** (1 / (k["c"] * k["z"]))
+        p1 = (50000 / 13) * k["N_c"] * k["N_cb"] * e_t / t
+        p2 = A / k["N_bb"] + 0.305
+        p3 = 21 / 20
+        s, co = np.sin(hr), np.cos(hr)
+        num = p2 * (2 + p3) * (460 / 1403)
+        d2, d3 = (2 + p3) * (220 / 1403), -27 / 1403 + p3 * (6300 / 1403)
+        use_sin = np.abs(s) >= np.abs(co)
+        b_s = num / (p1 / s + d2 * (co / s) + d3)
+        a_c = num / (p1 / co + d2 + d3 * (s / co))
+        a = np.where(use_sin, b_s * co / s, a_c)
+        b = np.where(use_sin, b_s, a_c * s / co)
+    a, b = np.nan_to_num(a), np.nan_to_num(b)  # zero chroma: t = 0, p1 infinite
+    rgb_a = np.stack([p2, a, b], axis=-1) @ _M_AB.T
+    d = rgb_a - 0.1
+    rgb_p = np.sign(d) * (100 / k["F_L"]) * (27.13 * np.abs(d) / (400 - np.abs(d))) ** (1 / 0.42)
+    rgb = rgb_p @ (_M_CAT02 @ np.linalg.inv(_M_HPE)).T / k["D_RGB"]
+    linear = (rgb @ np.linalg.inv(_M_CAT02).T / 100) @ _M_XYZ_TO_LINEAR.T
+    out = np.where(linear <= 0.0031308, 12.92 * linear, 1.055 * np.abs(linear) ** (1 / 2.4) - 0.055)
+    return np.where((J > 0)[..., None], out, 0.0)
+
+
+def complex_rgb(z, vmax=None):
+    """A complex array as an RGB image, as the em-widgets draw it: the amplitude, scaled to vmax
+    (default its maximum), sets the lightness and the phase the hue, at a chroma tied to the
+    lightness, so equal steps of phase look equally different."""
+    amplitude = np.abs(z) / (np.abs(z).max() if vmax is None else vmax)
+    J = np.clip(amplitude, 0, 1) * 61.5
+    C = np.minimum(98 * J / 123, 110)
+    return np.clip(jch_to_srgb(J, C, np.degrees(np.angle(z)) + 180), 0, 1)

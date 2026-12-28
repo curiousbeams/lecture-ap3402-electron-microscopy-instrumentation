@@ -91,9 +91,39 @@ Here $d_\mathrm{zero}$ is the period of the first zero of $\sin\chi$, the finest
 It is usually quoted as the point resolution, often with the prefactor 0.66.
 In the units of @eq_chi_reduced, Scherzer focus is $D = -\sqrt{1.5}$, where $\chi$ dips to $-3\pi/4$ before it turns up again.
 
-Let's apply this to a real lens, a Glaser field with a half-width of 1.8 mm and a peak of 2.1 T, with the specimen 1.8 mm in front of its center, which is close to the objective of an uncorrected 300 kV microscope.
-We trace it with `em-ray-tracer`, with rays at three energies, and fit `AberrationBasis.axial(5, chromatic=1)`.
-Referred to the specimen, it has $C_{30}$ = 1.92 mm and $C_c$ = 1.88 mm.
+Let's apply this to a Glaser field with a half-width of 1.8 mm and a peak of 2.1 T, with the specimen 1.8 mm in front of its center, which is close to the objective of an uncorrected 300 kV microscope.
+We trace it with `em-ray-tracer`, with rays at three energies, fit `AberrationBasis.axial(5, chromatic=1)`, and divide by $|M|$ to refer the coefficients to the specimen:
+
+```python
+V = 300e3
+lens = RoundFieldLens.glaser(B0=2.1, a=1.8e-3, z=1.8e-3)
+z_image, M = OpticalSystem.from_components(lens).gaussian_image(0.0, voltage=V)
+system = OpticalSystem.from_components(lens, Plane(z=float(z_image), name="image"))
+
+cone = Rays.from_cone(5e-3, n_azimuthal=16, n_shells=4, voltage=V)
+state = cone.state.repeat(3, 1)
+state[:, 4] = torch.tensor([-1e-5, 0.0, 1e-5]).repeat_interleave(cone.num_rays)  # delta
+
+tracer = RayTracer.from_models(
+    system, Rays.from_state(state, voltage=V),
+    solver=ODESolver.nonparaxial(5, IntegratorParams.RK4(dz=1e-5)),
+)
+fit = tracer.fit_aberrations(
+    AberrationBasis.axial(5, chromatic=1), plane="image", rotation="larmor"
+)
+kappa = lorentz_factor(V) / (1 + V / (2 * REST_ENERGY_EV))  # from W05
+m = abs(complex(M))
+cs = float(fit["C30"]) / m
+cc = abs(float(fit["C10_d1"])) / m / kappa
+print(f"Cs = {cs * 1e3:.2f} mm, Cc = {cc * 1e3:.2f} mm")
+```
+
+which prints
+
+```text
+Cs = 1.92 mm, Cc = 1.88 mm
+```
+
 Its Scherzer focus is an underfocus of 75 nm, and the first zero of $\sin\chi$ is at 0.222 nm, as @eq_scherzer predicts.
 
 (partial-coherence)=
@@ -158,7 +188,7 @@ The widget shows the CTF and its envelopes along $k_x$, and the damped $\sin^2\c
 
 :::{tip} Things to try
 1. Start from Scherzer focus and turn it off. Change the defocus and watch the first zero and the number of Thon rings. Which defocus shows large details best?
-2. Reduce the energy spread from 0.7 eV, a Schottky source, to 0.3 eV, a cold field emitter. How much does the information limit improve, and why only by the square root?
+2. Reduce the energy spread from 0.7 eV, a Schottky source, to 0.3 eV, a cold field emitter. How much does the information limit improve?
 3. Make the illumination spread larger. Why does the spatial envelope cut harder at large defocus, while the temporal envelope does not?
 4. Add astigmatism and find the angle of the long axis of the elliptical rings. How does it relate to $\phi_{12}$?
 5. Set $C_{30}$ to a few micrometers, as after correction. Where is Scherzer focus now, and what limits the resolution?

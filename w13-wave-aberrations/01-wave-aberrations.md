@@ -6,8 +6,8 @@ numbering:
   enumerator: W13.%s
 ---
 
-So far we have traced rays and added diffraction by hand, as in [W07](#probe-contributions), where the probe got a diffraction disc of $0.54\lambda/\alpha$ next to its aberration blur and a rule to combine the two.
-For the smallest probes, diffraction and aberrations are equally large, and the rule only approximates how a wave behaves.
+So far we have traced geometric rays and added the effects of diffraction manually in the probe contributions ([W07](#probe-contributions)).
+For small probes, diffraction and aberration effects are equally large, and the rule only approximates how a wave behaves.
 This page treats the electron as a wave and shows what aberrations do to a focused probe, and the [next page](#w13-contrast-transfer) what they do to the image of a thin specimen.
 
 :::{admonition} Learning objectives
@@ -16,16 +16,17 @@ This page treats the electron as a wave and shows what aberrations do to a focus
 By the end of this page, you should be able to:
 
 1. Calculate the phase error of a lens from its aberration coefficients.
-2. Compute the probe of a lens from its aperture and phase error by a Fourier transform.
-3. Determine the aperture and defocus that give the smallest probe limited by spherical aberration.
+2. Compute the probe of a lens from its aperture and phase error.
+3. Determine the aperture and defocus that give the smallest probe limited by $C_s$.
 4. Assess when the ray picture describes an aberrated probe.
 :::
 
 (lens-phase)=
-## The Lens as a Phase Plate
+## Wavefront Error and Phase
 
 An ideal lens focuses a plane wave to a point because every path from the wave to the focus has the same length.
 A path through the lens at a distance $r$ from the axis is longer, by $r^2/2f$, than the path along the axis, and the lens delays the wave near the axis by exactly that amount.
+
 In a real lens the delay is not quite right, and what is left over is the **wavefront error** $W$, a length, which depends on the angle $\boldsymbol\alpha = \alpha(\cos\phi, \sin\phi)$ at which that part of the wave leaves the lens toward the focus.
 
 Rays are the normals of the wavefronts, so a tilted wavefront sends its rays to a different place.
@@ -62,7 +63,7 @@ Defocus and spherical aberration keep the probe round, while the others give it 
 
 :::{figure} #fig-w13-terms
 :label: fig_w13_terms
-The phase factor $e^{-i\chi}$ inside a 20 mrad aperture at 300 kV (top, hue for phase) and the intensity of the probe it forms (bottom, 1.2 nm across), for one aberration at a time.
+The phase factor $e^{-i\chi}$ inside a 20 mrad aperture at 300 kV (top, hue for phase, in the colors of the widget below) and the intensity of the probe it forms (bottom, 1.2 nm across), for one aberration at a time.
 Each coefficient is set so that $\chi = 2\pi$ at the edge of the aperture, with $\phi_{nm} = 0$.
 :::
 
@@ -78,7 +79,7 @@ In the aperture, each spatial frequency $\mathbf{k}$ is one plane wave, and the 
 :::
 
 where the aperture function $A(\mathbf{k})$ is 1 for $\lambda k \le \alpha$ and 0 outside.
-Without aberrations the probe is an Airy disc, with half of its current within a diameter of $0.535\,\lambda/\alpha$, which is the 0.54 of @eq_diffraction_fw50.
+Without aberrations the probe is an Airy disc, with half of its current within a diameter of $0.535\,\lambda/\alpha$, @eq_diffraction_fw50.
 
 The widget computes @eq_probe_wave on a grid, for a 300 kV probe and an aberration-corrected lens, so the coefficients are small: nanometers of defocus and astigmatism, and micrometers of coma and spherical aberration.
 
@@ -100,7 +101,7 @@ The widget computes @eq_probe_wave on a grid, for a 300 kV probe and an aberrati
 (diffraction-meets-aberration)=
 ## Diffraction and Spherical Aberration
 
-For a round lens with only defocus and spherical aberration, a change of scale makes every lens look the same.
+For a round lens with only defocus and spherical aberration, [non-dimensionalization](wiki:Nondimensionalization) makes every lens look the same.
 Measure the angles in units of $\alpha_0 = (\lambda/C_{30})^{1/4}$ and the lengths in units of $d_0 = (C_{30}\lambda^3)^{1/4}$.
 With $x = \alpha/\alpha_0$, @eq_chi_abtem becomes
 
@@ -116,18 +117,15 @@ For a round probe, the Fourier transform of @eq_probe_wave becomes a one-dimensi
 :::{figure} #fig-w13-probe
 :label: fig_w13_probe
 Left: FW50 of a probe limited by spherical aberration, at its best defocus, against the aperture in the units of @eq_chi_reduced, from the wave calculation (green) and from the [W07](#probe-contributions) contributions combined by @eq_barth_kruit.
+Above $1.6\,\alpha_0$ the wave curve rises in steps, one for each ring of the probe that crosses the 50 % line.
 Right: intensity at the best focus for three apertures, relative to the peak of the best probe.
 :::
 
 @fig_w13_probe shows three results of the wave calculation.
-- **The smallest probe.** The smallest FW50 is $0.447\, d_0$, at $\alpha = 1.35\,\alpha_0$ and $C_{10} = -0.88\sqrt{C_{30}\lambda}$, an underfocus.
-  The rule of @eq_barth_kruit gives $0.472\, d_0$ at $1.23\,\alpha_0$, so it gets the best probe right to 6 %.
-  For the 30 kV SEM of [W07](#probe-contributions), with $C_s$ = 5 mm, that is a probe of 0.51 nm at 8.2 mrad, against 0.54 nm at 7.5 mrad from the rule.
-- **A quarter of a wavelength.** At the best probe, $\chi$ varies by $0.43\pi$ across the aperture, so the wavefront error varies by about $\lambda/4.6$.
-  This is Rayleigh's quarter-wave rule, by which a wavefront that is flat to a quarter of a wavelength focuses almost as well as a perfect one.
-- **A jump in the FW50.** Just above the best aperture, the wave gives an FW50 up to 21 % smaller than the rule, because its sharp central peak stays narrow.
-  At $1.6\,\alpha_0$ the peak no longer holds half of the current, and the FW50 jumps out to the ring around it (right panel), 29 % above the rule.
-  Beyond that, rings cross the 50 % line one after another, and the curve rises in steps toward the ray limit $0.18\, C_{30}\alpha^3$.
+
+- **The smallest probe** has an FW50 of $0.447\, d_0$, at $\alpha = 1.34\,\alpha_0$ and an underfocus $C_{10} = -0.87\sqrt{C_{30}\lambda}$, within 6 % of the $0.472\, d_0$ at $1.23\,\alpha_0$ of @eq_barth_kruit. For the 30 kV SEM of [W07](#probe-contributions), with $C_s$ = 5 mm, that is 0.51 nm at 8.2 mrad.
+- **A quarter of a wavelength.** At the best probe, the wavefront error varies by about $\lambda/4.6$ across the aperture, close to Rayleigh's quarter-wave rule.
+- **Steps in the FW50.** Just above the best aperture, the sharp central peak keeps the FW50 up to 21 % below the rule. At $1.6\,\alpha_0$ the peak no longer holds half of the current, and the FW50 jumps out to the ring around it (right panel), and then steps up ring by ring toward the ray limit $0.18\, C_{30}\alpha^3$.
 
 The FW50 is a single number for a probe that has a core and a halo, and near the optimum it does not show which of the two dominates.
 For imaging, the core makes the resolution and the halo adds a background, so a probe slightly above the best FW50 aperture can still give sharper images.
@@ -135,12 +133,15 @@ For imaging, the core makes the resolution and the halo adds a background, so a 
 (rays-and-waves)=
 ## Rays and Waves
 
-With @eq_ray_from_wavefront, we can also find where the rays of the same lens land.
-@fig_w13_rays_waves compares the current inside a circle for the wave and for rays from the same $\chi$, at the same focus.
-For a small aperture the rays all land within about a tenth of $d_0$, while the wave is the Airy disc, so the ray picture does not describe the probe.
-Near the best aperture they come close but miss the sharp core, with 0.58 against $0.45\, d_0$.
-At three times $\alpha_0$, $\chi$ varies by several waves across the aperture, and rays and wave agree to within 3%.
-Where the phase changes quickly, each small patch of the aperture behaves like a plane wave going one way, which is a ray.
+The rays of the earlier weeks and the wave of this page start from the same $\chi$.
+By @eq_ray_from_wavefront, a ray that leaves the aperture at $x$ lands, in the units of @eq_chi_reduced, at the radius $\rho = Dx + x^3$.
+@fig_w13_rays_waves compares the two descriptions of the same probe, at the best focus of the wave, by the fraction of the current inside a circle of radius $\rho$.
+
+- At $0.7\,\alpha_0$, the rays all land within $0.08\, d_0$, but the wave is spread over an Airy disc with an FW50 of $0.77\, d_0$. Diffraction sets the size, and the rays miss it.
+- At the best aperture, the two give similar sizes, but the rays miss the sharp core of the wave, with an FW50 of 0.58 against $0.45\, d_0$.
+- At $3\,\alpha_0$, $\chi$ changes by several times $2\pi$ across the aperture, and the two agree to within 3 %.
+
+Rays describe a probe when its phase changes by many radians across the aperture, because each small patch of the aperture then sends a nearly plane wave in one direction, which is a ray.
 The Ronchigram, the shadow image that a strongly aberrated probe casts, can therefore be read with rays ([](#w14-ronchigrams)).
 
 :::{figure} #fig-w13-rays-waves

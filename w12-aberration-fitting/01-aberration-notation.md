@@ -32,10 +32,8 @@ The reason is that all the ray deviations of a lens derive from one scalar funct
 \Delta w = 2\,\frac{\partial\chi}{\partial\bar\omega} = \frac{\partial\chi}{\partial x'} + i\,\frac{\partial\chi}{\partial y'} .
 :::
 
-The deviation at the image is the gradient of $\chi$ with respect to the slope, like a force that is the gradient of a potential.
-In wave optics, $\chi$ is the phase error of the wave ([](#lens-phase)).
-Here it is enough that rays are the normals of the wavefronts, so the field of deviations must be a gradient.
-A free polynomial in $\omega$, $\bar\omega$, $w$, and $\bar w$ would have more coefficients than a gradient can, and fitting $\chi$ instead builds in the ties between them.
+The deviations form a gradient because rays are the normals of the wavefronts, whose phase error in wave optics is $\chi$ ([](#lens-phase)).
+A gradient has fewer free coefficients than a general polynomial in $\omega$, $\bar\omega$, $w$, and $\bar w$, so fitting $\chi$ builds in ties such as the one between the two coma terms.
 
 (four-index-notation)=
 ## The Four-Index Notation
@@ -64,10 +62,10 @@ The four indices of a term give its order and its symmetry in the aperture and a
 
 - **Order.** The deviation has order $n = j + k + l + m - 1$ in the slope and the object point together.
 - **Symmetry in the aperture.** The pattern of a cone of rays repeats $|j - k|$ times around it: once for coma, twice for astigmatism, three times for three-fold astigmatism.
-- **Growth across the field.** The term grows as the distance of the object point from the axis to the power $l + m$. Terms with $l = m = 0$, the axial aberrations, are the same for every object point.
+- **Growth across the field.** The term grows as the distance of the object point from the axis to the power $l + m$. Terms with $l = m = 0$ are the axial aberrations.
 - **Turning across the field.** As the object point goes once around the axis, the pattern turns $l - m$ times.
 - **Round lenses.** Turning both $\omega$ and $w$ by an angle $\phi$ multiplies $f$ by $e^{i[(j-k)+(l-m)]\phi}$. A round lens can only have terms that are unchanged by this, so $(j - k) + (l - m) = 0$.
-- **Real terms.** When $j = k$ and $l = m$, the monomial is real, and only the real part of $c$ counts. Spherical aberration, defocus, and field curvature have no anisotropic part for this reason.
+- **Real terms.** When $j = k$ and $l = m$, the monomial is real, and only the real part of $c$ counts. Spherical aberration, defocus, and field curvature have no anisotropic part.
 
 A term and its partner with the indices swapped in pairs, $k\,j\,m\,l$, describe the same aberration with the conjugate coefficient, so a basis keeps only one of each pair, and @fig_w12_terms shows ten of them.
 
@@ -91,13 +89,12 @@ C_{nm}\, e^{i m \phi_{nm}} = (n + 1)\, c_{jk00} ,
 :::
 
 and @table_aberration_names lists the terms we use most.
-We checked every factor in the notebook by fitting the same rays in both notations, and they agree to all printed digits.
 
 :::{table}
 :label: table_aberration_names
 :align: center
 
-| Aberration | $j\,k\,l\,m$ | `em-ray-tracer`, `full` | `em-ray-tracer`, named | Conversion |
+| Aberration | $j\,k\,l\,m$ | `em-ray-tracer` (`full`) | `em-ray-tracer` (named) | Conversion |
 |---|---|---|---|---|
 | defocus | 1 1 0 0 | `o11w00` | `C10` | $C_{10} = 2c_{1100}$ |
 | two-fold astigmatism | 0 2 0 0 | `o02w00` | `C12` | $C_{12}e^{2i\phi_{12}} = 2c_{0200}$ |
@@ -115,12 +112,12 @@ The last column converts the four-index coefficient.
 
 The [notation appendix](#notation) collects these with the other conventions of the course.
 
-> Every aberration is a term of one function, $\chi$, and four indices say what it does: its order, how it repeats around the aperture, how it grows and turns across the field, and whether a round lens may have it.
+> The ray deviations are the gradient of one aberration function $\chi$. A term $c_{jklm}$ of $\chi$ has order $j + k + l + m - 1$, repeats $|j - k|$ times around the aperture, grows across the field as the distance to the power $l + m$, and appears in a round lens only if $(j - k) + (l - m) = 0$.
 
 (aberration-terms-widget)=
 ## Interactive Aberration Terms
 
-The widget draws the pattern of any one term.
+The widget below draws the same grid of object points as the one in [W11](#aberration-spots-widget), but where that one mixes the five aberrations a round lens allows, this one draws any single term $j\,k\,l\,m$ of @eq_four_index_term, including those that rotational symmetry forbids.
 
 :::{anywidget} https://curiousbeams.github.io/em-widgets/observable-notebook.mjs
 {

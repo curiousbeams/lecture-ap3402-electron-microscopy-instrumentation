@@ -15,8 +15,8 @@ The [next page](#w10-aberration-correctors) covers the multipoles that correct s
 By the end of this page, you should be able to:
 
 1. Calculate the deflection angle and the energy dispersion of electrostatic and magnetic deflectors.
-2. Determine the kicks of a double deflector that tilt the beam about a given pivot point.
-3. Correct the two-fold astigmatism of a lens with a stigmator, using the optimizer of `em-ray-tracer`.
+2. Determine the double deflector kicks that tilt the beam about a given pivot point.
+3. Correct the two-fold astigmatism of a lens with a stigmator, using `em-ray-tracer`.
 :::
 
 (deflection-angle)=
@@ -35,8 +35,25 @@ Fast scanning at low energies is therefore usually done electrostatically, and d
 
 Both kinds deflect slower electrons more, and for a relative energy deviation $\delta = \Delta E/E$, the deflection changes by $-\delta\,\alpha$ for an electrostatic deflector and by $-\delta\,\alpha/2$ for a magnetic one, at low energies.
 A deflected beam with an energy spread is therefore smeared out along the deflection.
+
 A [Wien filter](wiki:Wien_filter) puts both fields in the same place, set so that their deflections cancel at the nominal energy.
 Their dispersions do not cancel, so the filter disperses the beam by energy while letting the nominal energy through undeflected.
+
+The widget below deflects electrons of three energies with an electric field, a magnetic field, or both crossed as a Wien filter, and plots the deflection against the energy for each of the three.
+
+:::{anywidget} https://curiousbeams.github.io/em-widgets/observable-notebook.mjs
+{
+  notebook: "https://curiousbeams.github.io/em-widgets/notebooks/wien-dispersion.html",
+  cells: ["wienDispersion", "readoutView"],
+}
+:::
+
+:::{tip} Things to try
+1. Compare the electric and the magnetic field at the same deflection. Which one fans the beam out more, and by how much?
+2. Cross the two fields as a Wien filter. What happens to the electron at the nominal energy, and to the slower and faster ones?
+3. Move $B$ away from the Wien condition. Which electrons now pass straight through?
+4. Raise the beam energy at a fixed $\Delta E$. How does the dispersion per eV change, and where in a column would a Wien filter separate energies best?
+:::
 
 (double-deflection)=
 ## Tilting about a Pivot Point
@@ -69,7 +86,7 @@ Right: two deflectors with the pivot in the objective.
 ## Astigmatism and Stigmators
 
 A lens whose bore is slightly elliptical, or whose pole pieces are slightly magnetized in one direction, is a round lens plus a weak quadrupole.
-That quadrupole focuses one plane a little more strongly than the other, so a point is imaged into two short lines at right angles, one at each of two foci, with a round disc of least confusion between them.
+That quadrupole focuses one plane a little more strongly than the other, so a point is imaged into two short lines at right angles, one at each of two foci, with a round disk of least confusion between them.
 This is two-fold astigmatism, $A_1$, or $C_{12}$ in the notation of the [notation appendix](#notation).
 For a good objective, the astigmatism from machining is of order a micrometer, which is far too much for atomic resolution.
 
@@ -82,9 +99,27 @@ Their two strengths set the real and imaginary parts of the correction.
 
 `em-ray-tracer` can do the stigmation for us, as in @fig_w10_stigmator, where a Glaser objective images a point, and a weak thin quadrupole above it represents the out-of-round bore.
 At the image, this adds $|C_{12}|$ = 192 µm, referred to the object side, and 57 µm on the image side.
-The top row shows the line foci and the round disc between them.
+The top row shows the line foci and the round disk between them.
 A second thin quadrupole, the stigmator, starts almost switched off.
-We mark its power and orientation as learnable with `.learn("power", "orientation")` and let `RayTracer.optimize` minimize `AberrationTarget("C12")`, the fitted $|C_{12}|^2$ at the image.
+We mark its power and orientation as learnable with `.learn("power", "orientation")` and let `RayTracer.optimize` minimize `AberrationTarget("C12")`, the fitted $|C_{12}|^2$ at the image, with `B0`, `a`, and `z_image` those of the Glaser lens:
+
+```{code} python
+stigmator = Quadrupole(0.1, z=-20 * a, orientation=0.0, name="stigmator").learn("power", "orientation")
+column = OpticalSystem.from_components(
+    Quadrupole(2.0, z=-12 * a, orientation=math.radians(30), name="defect"),
+    stigmator,
+    RoundFieldLens.glaser(B0=B0, a=a, z=0.0, extent=6.0, name="OL"),
+    Plane(z=z_image, name="image"),
+)
+rays = Rays.from_cone(semiangle=0.2 * mrad, n_azimuthal=16, n_shells=3, z=-30 * a, voltage=30e3)
+tracer = RayTracer.from_models(column, rays, solver=ODESolver.nonparaxial(3, IntegratorParams.RK4(dz=a / 100)))
+tracer.optimize(
+    AberrationTarget("C12", basis=AberrationBasis.axial(order=3), plane="image"),
+    num_iters=3,
+    optimizer_params=OptimizerParams.LBFGS(),
+)
+```
+
 One step of the LBFGS optimizer brings $|C_{12}|$ below $10^{-11}$ m, and the bottom row shows the stigmated beam focusing to a point.
 
 :::{figure} #fig-w10-stigmator
