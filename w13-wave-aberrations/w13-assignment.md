@@ -20,7 +20,7 @@ It provides the aberration function in abTEM's notation, round probes by a Hanke
 ::::{exercise} The wavefront and its rays
 :label: ex_w13_wavefront
 
-1. Show that the path from a point at a distance $r$ from the axis of a thin lens to its focus is longer than the axial path by about $r^2/2f$. What phase must an ideal lens add to a plane wave?
+1. Show that the path from a point on a converging spherical wave to a point a distance $\Delta z$ beyond its focus depends on the angle $\alpha$ of the ray as $-\Delta z\,\alpha^2/2$, to second order. Which term of @eq_chi_abtem is this?
 2. For spherical aberration alone, write the wavefront error $W(\alpha)$ from @eq_chi_abtem and @eq_chi_from_w, and show that @eq_ray_from_wavefront gives the ray deviation $C_{30}\alpha^3$ of [W05](#aberration-perturbation).
 3. Rayleigh's rule requires that $\chi$ vary by no more than $\pi/2$ across the aperture. For an aperture $x$ in the units of @eq_chi_reduced, find the defocus $D$ that makes the peak-to-valley variation of $\chi$ smallest, and the largest aperture that meets the rule.
 ::::

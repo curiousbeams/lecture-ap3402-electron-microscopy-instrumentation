@@ -20,8 +20,8 @@ It provides a Fourier analysis of a wall potential, the power of a thin multipol
 ::::{exercise} Multipole fields
 :label: ex_w09_fields
 
-1. Show that $r^n\cos n\varphi$ and $r^n\sin n\varphi$ solve Laplace's equation in the plane, and derive @eq_multipole_complex and @eq_multipole_field.
-2. Show that $2m$ equally spaced, identical electrodes with voltages $U_k = \cos n\varphi_k$ produce only the harmonics $n$ and $2mj \pm n$. Which multipoles can eight electrodes make, and why can four not make a quadrupole turned by 45°?
+1. A round, parallel beam of radius $r_b$ passes a thin quadrupole, $\Delta w' = -K\bar w$ with real $K$. Show that a distance $\ell$ behind it the beam is an ellipse with semi-axes $r_b|1 \pm K\ell|$. What does a thin hexapole, $\Delta w' = -K\bar w^2$, make of the edge of the beam?
+2. Four electrodes without gaps, each covering a quarter of the wall, are driven as a quadrupole at $\pm U$. Use @eq_electrode_harmonics to find their harmonics, and show that the first unwanted one has a third of the quadrupole's strength at the wall. How strong is it, relative to the quadrupole, at half the bore?
 3. Derive @eq_quad_beta from @eq_thin_multipole, and evaluate $\beta L$ and the focal lengths in both planes for $\phi_2$ = 50 V, $a$ = 2 mm, and $L$ = 10 mm, in a 20 kV beam. Is the weak-lens formula good enough here?
 ::::
 

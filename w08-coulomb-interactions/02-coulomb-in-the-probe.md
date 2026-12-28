@@ -7,11 +7,11 @@ numbering:
   equation:
     start: 6
   figure:
-    start: 3
+    start: 5
 ---
 
-On the [previous page](#w08-coulomb-interactions) we found how much a stream of electrons blurs itself in one segment of a column.
-Here we add that blur to the [probe-size model](#barth-kruit), find the current at which it matters, and list the rules that designers follow to keep it small.
+On the [previous page](#w08-coulomb-interactions) we found how much a beam of electrons blurs itself in one segment of a column.
+Here we add that blur to the [probe-size model](#barth-kruit), find the current at which it matters most, and list the rules of thumb that keep it small.
 
 :::{admonition} Learning objectives
 :class: tip
@@ -62,6 +62,7 @@ It depends on the current but not on the angle at the probe, so at a given curre
 @fig_w08_probe shows the current against the probe size at the best angle, with $d_{ee}$ from the estimates of @eq_td_combined.
 Up to about 1 nA, the interactions make no difference.
 At 10 nA with the whole column at 1 kV, the first segment has blurred the source from 30 nm to an effective size of about 270 nm, and the probe grows from 25 nm to 80 nm.
+
 The best angle grows too, from 12 to 30 mrad, because a larger angle means a smaller magnification of the blurred source, at the cost of more aberration.
 With the column at 10 kV and the beam decelerated to 1 keV only in the objective, the probe at 10 nA is 27 nm.
 
@@ -83,19 +84,18 @@ The scaling of @eq_td_holtsmark and @eq_td_pencil, and examples like the one abo
 - **Remove unwanted current early.** The gun emits far more than the probe needs, and an aperture close to the source removes the rest before it travels down the column.
 - **Avoid unnecessary crossovers**, and keep the beam angle large where there is one. In the Holtsmark regime, the displacement falls as $\alpha^{-4/3}$.
 
-These rules conflict with others, since a shorter column leaves less room for detectors and deflectors, and a larger angle means larger aberrations.
-
 (multi-beam)=
 ## Multi-Beam Instruments
 
-An SEM that must image a large area quickly needs current, and both the brightness of the source and the Coulomb interactions limit how much current one beam can carry into a small probe.
-A way around both limits is to use many beams, since a Schottky source emits into a much wider cone than a single probe uses.
+An SEM that must image a large area quickly needs high current, and both the brightness of the source and the Coulomb interactions limit how much current one beam can carry into a small probe.
+A way around both limits is to use multiple beams, since a Schottky source emits into a much wider cone than a single probe uses.
+
 The multi-beam SEM developed in Delft cuts that cone into a 14 by 14 array of beamlets and focuses all 196 of them onto the sample side by side [@Mohammadi-Gheidari_2010; @Mohammadi-Gheidari_2011].
 Each beam carries only a small current, so its own interactions are small, and since they grow as $I^{2/3}$ in the Holtsmark regime and as $I^3$ in the pencil-beam regime, splitting the current over $N$ beams reduces them per beam by at least $N^{2/3}$.
 The total current, and so the imaging speed, grows with the number of beams.
 Where the beams share a crossover, though, electrons from different beams meet, and the interactions there have to be checked.
 
-> Coulomb interactions grow with the current, the length of the column, and the inverse of the beam energy, so a column for large currents is designed with a high beam energy, a short length, and a wide beam, or with the current split over many beams.
+> Coulomb interactions grow with the current, the length of the column, and the inverse of the beam energy, so a column for large currents needs a high beam energy, a short length, and a wide beam, or the current split over many beams.
 
 :::{tip} Notebook
 The figure on this page is made in [](../notebooks/w08-coulomb-in-the-probe.ipynb).

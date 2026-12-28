@@ -20,9 +20,9 @@ It provides the MEMS einzel lens of the lecture at any size, its focal propertie
 ::::{exercise} Scaling laws
 :label: ex_w15_scaling
 
-1. Show that if $r(z)$ solves the electrostatic paraxial ray equation [](#eq_paraxial_electrostatic) for $\varphi(z)$, then $s\,r(z/s)$ solves it for $\varphi(z/s)$, and that multiplying $\varphi$ by a constant changes nothing. How do $f$, $C_s$, $C_c$, and the largest field change in each case?
-2. For a magnetic lens, show from [](#eq_paraxial_magnetic) that the field must scale as $1/s$ at a fixed beam voltage, and that $NI$ does not change.
-3. With the field between the electrodes limited to $E_\mathrm{max}$, find how each of the four [contributions](#probe-contributions) scales with $R$ at a fixed half-angle, above and below $R_c$ of [](#eq_breakdown_radius), and explain the two slopes in @fig_w15_microcolumn.
+1. Scale a magnetic lens by $s$ at a fixed current density in its coil, instead of a fixed $NI$. Show that its field then scales as $s$, and that the focal length of a weak lens grows as $s^{-3}$.
+2. Scale a whole column by $s$, at fixed voltages, current, and angles. How do the trajectory displacements of @eq_td_holtsmark and @eq_td_pencil scale, compared with $C_s$ and $C_c$?
+3. From the voltage symmetry of [](#scale-invariance), show that the shifts of the focus per volt on the middle electrode and per volt of beam voltage obey $V_m\,\partial z_F/\partial V_m = -V_0\,\partial z_F/\partial V_0$, and check this with the numbers of [](#voltage-tolerances).
 ::::
 
 ## Coding

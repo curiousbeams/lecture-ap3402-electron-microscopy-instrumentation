@@ -31,7 +31,7 @@ It provides the Glaser lens of @table_glaser_aberrations, an electrostatic Schis
 An aperture selects, from each object point $w$, a bundle of rays centered on a chief ray with slope $\omega_c = -w/d$, aimed at the point a distance $d$ from the object on the axis.
 The rays in the bundle have slopes $\omega = \omega_c + \omega_a$.
 
-1. For a lens with spherical aberration $C_{30}$ only, expand the deviation in powers of $\omega_a$, and find the coefficients of coma, astigmatism, field curvature, and distortion of the bundles.
+1. Substitute $\omega = \omega_a - w/d$ into @eq_seidel_deviation and collect the terms of first order in $w$ and second order in $\omega_a$, to find the coma of the bundles from $C_{30}$, $c_\mathrm{coma}$, and $d$.
 2. For the Glaser lens of @table_glaser_aberrations, where must the aperture be for the bundles to have no isotropic coma? Can the anisotropic coma be removed in the same way?
 3. Which aberrations are left for bundles through that point? Why does a thin lens with its aperture in the lens have no distortion?
 ::::

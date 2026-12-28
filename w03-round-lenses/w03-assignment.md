@@ -30,8 +30,8 @@ The plates have a uniform transverse field $E$ between them and none outside.
 ::::{exercise} Higher orders of the near-axis expansion
 :label: ex_w03_expansion
 
-1. From the recursion for $a_n(z)$ in [](#analytical-expansion), write out $\Phi(r, z)$ up to $r^8$, and check the coefficient $-1/2304$ of the $r^6$ term.
-2. Derive $B_z(r, z)$ and $B_r(r, z)$ of @eq_near_axis_magnetic from the magnetic scalar potential, up to $r^4$ and $r^3$.
+1. A slit lens has a potential $\Phi(x, z)$ that does not depend on $y$. Write it as a series in $x$, find the recursion for its coefficients, and explain why its $x^2$ term is twice the $r^2$ term of a round lens with the same $\varphi(z)$.
+2. Without the scalar potential, apply $\nabla\cdot\mathbf{B} = 0$ to a thin disk of radius $r$ and thickness $dz$ on the axis, and show that $B_r \approx -\tfrac{r}{2}B'(z)$ near the axis.
 3. For the Glaser field @eq_glaser at its center, how large are the $r^4$ and $r^6$ terms of $B_z$ at $r = a/4$, relative to the $r^2$ term? When is truncating after $r^2$ justified?
 ::::
 

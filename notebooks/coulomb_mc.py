@@ -18,6 +18,9 @@ electrons outside the segment. All quantities are SI, energies in eV.
 
 ``fw50_holtsmark`` and ``fw50_pencil`` are the analytic estimates for the same segment in the two
 limiting regimes (reader, eqs. 6-8 and 6-9), and ``fw50_segment`` combines them.
+
+``em_ray_tracer.coulomb`` runs the same simulation, with the same arguments, in torch and on any
+device, and the course notebooks use it. This NumPy version is kept because it is shorter to read.
 """
 
 import math
@@ -31,11 +34,11 @@ EPS0 = 8.8541878128e-12  # vacuum permittivity [F/m]
 K_COULOMB = E**2 / (4 * math.pi * EPS0 * M_E)  # e^2 / (4 pi eps0 m) [m^3 s^-2]
 
 
-def simulate_segment(current, voltage, length, alpha, crossover=0.5, crossover_radius=0.5e-6,
+def simulate_segment(current, voltage, length, semiangle, crossover=0.5, crossover_radius=0.5e-6,
                      steps=1000, runs=1, seed=0):
     """Trace a stream of interacting electrons through a field-free beam segment.
 
-    current, voltage, length, alpha: the beam current [A], beam energy [eV], segment length [m],
+    current, voltage, length, semiangle: the beam current [A], beam energy [eV], segment length [m],
     and half-angle of the beam [rad]. crossover: the position S_c of the crossover as a fraction
     of the length (0 at the entrance, 1 at the exit). steps: time steps per run (a run lasts three
     transit times). runs: independent runs, with their electrons pooled.
@@ -58,7 +61,7 @@ def simulate_segment(current, voltage, length, alpha, crossover=0.5, crossover_r
         n = rng.poisson(current / E * 4 * transit)
         t_in = rng.uniform(-transit, 3 * transit, n)
         start = crossover_radius * _uniform_disc(rng, n)
-        slope = alpha * _uniform_disc(rng, n)
+        slope = semiangle * _uniform_disc(rng, n)
         # positions at t = 0 on the unperturbed paths (z < 0: not entered yet)
         z = -v * t_in
         pos = torch.as_tensor(np.column_stack([start + (z - z_c)[:, None] * slope, z]))
@@ -127,23 +130,23 @@ def fw50_1d(values):
     return 2 * np.median(np.abs(values - np.median(values)))
 
 
-def fw50_holtsmark(current, voltage, length, alpha, crossover=0.5):
+def fw50_holtsmark(current, voltage, length, semiangle, crossover=0.5):
     """FW50 trajectory displacement of a segment in the Holtsmark regime (reader eq. 6-8) [m]."""
     s = crossover ** (2 / 3) + (1 - crossover) ** (2 / 3)
     return (0.172 * M_E ** (1 / 3) / EPS0 * s * current ** (2 / 3) * length ** (2 / 3)
-            / (voltage ** (4 / 3) * alpha ** (4 / 3)))
+            / (voltage ** (4 / 3) * semiangle ** (4 / 3)))
 
 
-def fw50_pencil(current, voltage, length, alpha, crossover=0.5):
+def fw50_pencil(current, voltage, length, semiangle, crossover=0.5):
     """FW50 trajectory displacement of a segment in the pencil-beam regime (reader eq. 6-9) [m]."""
     s = crossover**3 + (1 - crossover) ** 3
-    return 0.145 * M_E**1.5 / (E**3.5 * EPS0) * s * current**3 * alpha * length**3 / voltage**2.5
+    return 0.145 * M_E**1.5 / (E**3.5 * EPS0) * s * current**3 * semiangle * length**3 / voltage**2.5
 
 
-def fw50_segment(current, voltage, length, alpha, crossover=0.5):
+def fw50_segment(current, voltage, length, semiangle, crossover=0.5):
     """Both regimes combined: the smaller of the two estimates dominates (reader eq. 6-7) [m]."""
-    h = fw50_holtsmark(current, voltage, length, alpha, crossover)
-    p = fw50_pencil(current, voltage, length, alpha, crossover)
+    h = fw50_holtsmark(current, voltage, length, semiangle, crossover)
+    p = fw50_pencil(current, voltage, length, semiangle, crossover)
     return (h ** (-6 / 7) + p ** (-6 / 7)) ** (-7 / 6)
 
 

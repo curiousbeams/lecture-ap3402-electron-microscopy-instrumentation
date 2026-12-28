@@ -20,8 +20,8 @@ Start from the [starter notebook](../notebooks/w05-assignment-starter.ipynb), wh
 :label: ex_w05_exact_equations
 
 1. For a purely magnetic lens at expansion order 1, expand $w$ in @eq_exact_ray to second order in the slopes, and write down the third-order terms of the $x$ equation. These terms bend the order-1 rays of @fig_w05_traces.
-2. Argue from symmetry that a round lens has no second-order aberrations.
-3. A ray with image-side angle $\alpha$ crosses the axis $C_{s,i}\alpha^2$ before the Gaussian image. For a bundle with angles up to $\alpha_\mathrm{max}$, show that the bundle is narrowest three quarters of the way from the Gaussian image to the plane where its outermost rays cross the axis, with a quarter of its radius at the Gaussian image.
+2. A ray with image-side angle $\alpha$ crosses the axis $C_{s,i}\alpha^2$ before the Gaussian image. For a bundle with angles up to $\alpha_\mathrm{max}$, show that the bundle is narrowest three quarters of the way from the Gaussian image to the plane where its outermost rays cross the axis, with a quarter of its radius at the Gaussian image.
+3. In a plane a distance $\Delta$ beyond the Gaussian image, the same ray lands at $\Delta\,\alpha + C_{s,i}\alpha^3$. For a cone filled uniformly in solid angle, find the $\Delta$ that minimizes the RMS radius, and the RMS radius there. Is it the plane of part 2?
 ::::
 
 ::::{exercise} Chromatic aberration

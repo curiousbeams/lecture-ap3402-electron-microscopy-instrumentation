@@ -20,9 +20,9 @@ It provides Ronchigrams in the wave and the ray picture, the measurement of aber
 ::::{exercise} Caustics
 :label: ex_w14_caustics
 
-1. For defocus and spherical aberration, derive @eq_ring_magnifications and the radii of the two rings of infinite magnification, and show that the azimuthal ring is $\sqrt3$ times larger than the radial one.
+1. In a corrected probe, $C_{30} = 0$ and the fifth-order $C_{50}$ remains. Repeat @eq_ring_magnifications for defocus and $C_{50}$, and find the ratio of the radii of the azimuthal and radial rings.
 2. For defocus and two-fold astigmatism, show that $\mathsf{H}$ is the same at every angle and find $\det\mathsf{H}$. What does the Ronchigram look like when $|C_{12}| > |C_{10}|$?
-3. Derive @eq_tilt_induced by expanding $W(\omega + \tau)$, with $W = \tfrac12 C_{10}|\omega|^2 + \tfrac12\mathrm{Re}(\bar C_{12}\omega^2) + \tfrac13\mathrm{Re}(\bar C_{21}\omega|\omega|^2) + \tfrac14 C_{30}|\omega|^4$, and show that on the coma-free axis the long axis of the induced astigmatism follows the tilt.
+3. Expand $W(\omega + \tau)$ as for @eq_tilt_induced, now with three-fold astigmatism, $W = \tfrac13\mathrm{Re}(\bar C_{23}\omega^3)$, and show that a tilt $\tau$ adds $2C_{23}\bar\tau$ to the two-fold astigmatism. Which way does this astigmatism turn as the tilt goes once around?
 ::::
 
 ## Coding

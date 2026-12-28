@@ -21,7 +21,7 @@ It provides the Glaser and Schiske lenses of [W11](#w11-fitting-field-aberration
 :label: ex_w12_notation
 
 1. Use @eq_four_index_deviation to write out the deviations of the terms $0\,2\,0\,0$, $1\,2\,0\,0$, and $0\,2\,2\,0$, and show that $1\,2\,1\,0$ gives the coma of @eq_seidel_deviation.
-2. Show that when $\omega$ and $w$ both turn by $\phi$, the two parts of the deviation of a term turn by $(1 \pm \nu)\phi$, with $\nu = (j - k) + (l - m)$, and derive the rule for the terms that rotational symmetry allows.
+2. A system with $N$-fold symmetry, such as a single hexapole with $N = 3$, is unchanged only by turns of $2\pi/N$. Show that it allows the terms with $(j - k) + (l - m)$ a multiple of $N$, and list the axial terms up to third order that a three-fold system allows.
 3. A TEM objective has $C_{30}$ = 1.2 mm, $C_{12}$ = 5 nm at $\phi_{12}$ = 30°, and $C_{21}$ = 200 nm at $\phi_{21}$ = 120°. Write each as a complex four-index coefficient.
 ::::
 

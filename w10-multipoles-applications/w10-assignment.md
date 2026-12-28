@@ -20,7 +20,7 @@ It provides the objective with an out-of-round defect of @fig_w10_stigmator, a h
 ::::{exercise} Deflectors
 :label: ex_w10_deflection
 
-1. Derive both deflection angles of @eq_deflection_angle, and @eq_double_deflection.
+1. Derive the magnetic deflection angle of @eq_deflection_angle and the kicks of @eq_double_deflection. Which kicks shift the beam by $s$ at $z_p$ without tilting it?
 2. Show that at low beam energies, a relative energy deviation $\delta$ changes the deflection by $-\delta\alpha$ in an electrostatic deflector and by $-\delta\alpha/2$ in a magnetic one. How large is the deflection of such an electron in a Wien filter?
 3. An SEM at 5 keV scans a field 100 µm wide with an objective of focal length 10 mm, with the sample in its back focal plane. Which tilts are needed, and how far from the axis does the beam pass the objective if a single deflector 100 mm above it scans?
 ::::
@@ -29,8 +29,8 @@ It provides the objective with an out-of-round defect of @fig_w10_stigmator, a h
 :label: ex_w10_hexapole_theory
 
 1. For each of the quadrupole–octupole corrector, the hexapole corrector, the electron mirror, time-dependent fields, and a charged foil on the axis, name the assumption of [Scherzer's theorem](#scherzer-theorem) that it breaks.
-2. Derive @eq_thick_hexapole by solving $w'' = -(K/L)\bar w^2$ for a ray that enters parallel to the axis, to second order in $K$.
-3. Show that when one hexapole is imaged onto an identical one with magnification $-1$, their three-fold terms cancel and their round terms add. Leave out the terms in which the displacement inside the first hexapole acts in the second.
+2. Continue the derivation of @eq_thick_hexapole to find the round term in the position of the ray at the exit. At which depth in the hexapole does the round kick appear to act?
+3. Rose's design images the first hexapole onto the second with magnification $-1$. Show that a transfer with magnification $+1$, with the second hexapole at the opposite polarity, also cancels the three-fold terms. Do the round terms still add? Leave out the terms in which the displacement inside the first hexapole acts in the second.
 ::::
 
 ## Coding

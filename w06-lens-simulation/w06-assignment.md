@@ -19,8 +19,8 @@ Start from the [starter notebook](../notebooks/w06-assignment-starter.ipynb), wh
 ::::{exercise} Stencils and rings
 :label: ex_w06_stencils
 
-1. Derive @eq_fd_stencil from the axisymmetric Laplace equation with central differences, and show with Taylor expansions that its error at each node is of order $h^2$.
-2. Derive the axis stencil @eq_fd_axis, using that $\Phi$ is even in $r$, so that $(1/r)\,\partial\Phi/\partial r \to \partial^2\Phi/\partial r^2$ on the axis.
+1. Show with Taylor expansions that @eq_fd_stencil approximates the axisymmetric Laplace equation with an error of order $h^2$ at each node.
+2. Derive both stencils again by finite volumes: apply Gauss's theorem to a ring cell with walls at $r_{i\pm1/2}$ and $z_{j\pm1/2}$, and to a disk of radius $h/2$ on the axis. Do you get @eq_fd_stencil and @eq_fd_axis?
 3. Show that @eq_ring_potential reduces on the axis to the Coulomb potential of a ring of radius $a$ and charge $q$, and verify @eq_bem_derivatives for $n = 1$ and $n = 2$.
 ::::
 

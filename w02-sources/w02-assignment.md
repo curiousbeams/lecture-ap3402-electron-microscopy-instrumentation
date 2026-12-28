@@ -21,7 +21,7 @@ The double-slit exercise is adapted from a problem we wrote for PION 2026, based
 ::::{exercise} Brightness
 :label: ex_w02_brightness
 
-1. Show that an aperture and a thin lens leave the brightness @eq_brightness unchanged, and that a field that accelerates the beam leaves $B/\hat\Phi$ unchanged.
+1. A thermionic cathode at temperature $T$ emits a current density $j$, with the transverse velocities of a two-dimensional Maxwell distribution. Show that after acceleration to $\Phi$ the brightness on the axis is $B = je\Phi/\pi kT$, and compare $B_r$ for tungsten at 2700 K and 3 A/cm² with @table_sources.
 2. A Schottky emitter has an angular current density $dI/d\Omega$ = 0.2 mA/sr and a uniformly bright virtual source of 20 nm diameter, seen from an extractor at 5 kV. Compute $B$ at the extractor and $B_r$.
 3. Use @eq_probe_current to find the largest current this source can put into a 1 nm probe at 10 mrad, at 200 kV and at 1 kV. Why can a lens that collects a larger solid angle at the source not raise it?
 ::::
@@ -29,8 +29,8 @@ The double-slit exercise is adapted from a problem we wrote for PION 2026, based
 ::::{exercise} Coherence
 :label: ex_w02_coherence
 
-1. Derive @eq_visibility by averaging the fringe term of @eq_two_slits over a Gaussian distribution of illumination directions.
-2. Derive @eq_coherent_current, show that the coherent current does not depend on the beam voltage, and compute it for each source in @table_sources.
+1. Average the fringe term of @eq_two_slits over illumination directions spread uniformly between $-\theta$ and $\theta$ in the plane of the slits. At which slit distance do the fringes first vanish, and how does it compare with $\ell_c$ for the same rms angle?
+2. Repeat the estimate of @eq_coherent_current with the coherent area a disk whose radius is the slit distance at which $V = 1/2$, and the solid angle the cone that holds half of the current of the Gaussian distribution of directions. By what factor does $I_c$ change, and does it still not depend on the beam voltage?
 3. Express $\Delta\lambda/\lambda$ in terms of $\Delta E/E$, relativistically, and compute the longitudinal coherence length at 300 kV for $\Delta E$ = 0.5 eV. Compare it with the path difference at the tenth fringe.
 ::::
 

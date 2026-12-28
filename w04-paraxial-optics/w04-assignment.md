@@ -21,9 +21,9 @@ Start from the [starter notebook](../notebooks/w04-assignment-starter.ipynb).
 
 Consider a system with transfer matrix $M = \begin{pmatrix} A & B \\ C & D \end{pmatrix}$.
 
-1. Show that imaging, in which the height at the image does not depend on the slope at the object, requires $B = 0$, with the magnification $A$. Why does $A = 1$ for a thin lens not mean that it images at unit magnification?
-2. Multiply out the matrix from an object a distance $v$ in front of a thin lens to a plane a distance $b$ behind it, and derive the lens equation @eq_lens_equation and $M = -b/v$.
-3. Show that $AD - BC = 1$ for any sequence of drifts and thin lenses. What does this mean for the product of the lateral and angular magnifications?
+1. Multiply out the matrix from an object a distance $v$ in front of a thin lens to a plane a distance $b$ behind it, and use $B = 0$ to derive the lens equation @eq_lens_equation and $M = -b/v$.
+2. Show that any system with $AD - BC = 1$ and $C \neq 0$ acts as a thin lens of focal length $-1/C$ between two drifts, and find their lengths from $A$, $C$, and $D$. Where are the principal planes?
+3. Derive the transfer matrix of a region of length $L$ with a uniform accelerating field, from $\varphi_1$ to $\varphi_2$ (non-relativistic, and without the fields at its ends), and check that its determinant agrees with @eq_wronskian.
 ::::
 
 ::::{exercise} Weak lenses and immersion lenses
