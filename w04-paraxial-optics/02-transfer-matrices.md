@@ -12,7 +12,7 @@ numbering:
 
 Because the paraxial ray equation is linear, every element of a column maps the position and slope of a ray linearly onto new ones, so each element is a matrix, and a whole column is a product of matrices.
 Ray diagrams built this way show where the beam converges, where crossovers and images form, and how apertures limit the angles and the current.
-We use them to model a scanning electron microscope with two condenser lenses, an objective lens, and two apertures.
+On this page, we use them to model a scanning electron microscope with two condenser lenses, an objective lens, and two apertures.
 
 :::{admonition} Learning objectives
 :class: tip
@@ -75,16 +75,24 @@ Apertures play a different role from lenses and drifts, because instead of trans
 
 In a ray diagram, apertures clip the bundle, and they set the beam current and the angles that reach the specimen rather than any focusing.
 
+`em-ray-tracer` does not delete the rays that an aperture stops, but clears a flag, `alive`, that travels with the rays, so that every array keeps one row per ray from the source to the specimen.
+Each ray also carries a `weight`, its share of the beam current, and the transmitted current is the sum of the weights of the rays that are still alive.
+
+With a hard edge, as above, that sum jumps each time the edge passes a ray, so the current is a staircase in the radius $R$, whose derivative is zero between the steps.
+Gradient-based optimization ([](#ert-optimization)) cannot find a radius from a staircase, so `em-ray-tracer` also has soft apertures.
+With `edge_width` $w > 0$, a ray in the band $R \pm w/2$ keeps a fraction of its weight that falls smoothly from 1 at the inner edge of the band to 0 at the outer edge, which makes the current a smooth function of $R$.
+A soft edge blurs the aperture over $w$, so it is used only while the radius is optimized, and a hard edge once it is fixed ([](#ert-apertures)).
+
 ### Beyond Two Dimensions
 
 A magnetic lens rotates the image, which mixes $x$ and $y$, so a full description needs a $4\times 4$ matrix acting on $(x, x', y, y')$.
-`em-ray-tracer` goes one step further and uses $6\times 6$ matrices acting on $(x, x', y, y', \delta, 1)$, where $\delta$ is the relative energy deviation of the ray.
+In fact, `em-ray-tracer` uses $6\times 6$ matrices acting on $(x, x', y, y', \delta, 1)$, where $\delta$ is the relative energy deviation of the ray.
 The constant 1 in the last entry makes a deflector a matrix too, because a deflection by $\alpha_x$ adds $\alpha_x$ to $x'$ whatever the ray, which is an entry in the last column.
 For a round system without deflectors, the top-left $2\times 2$ block is the matrix of @eq_transfer_matrix_rays.
 
 ## A Scanning Electron Microscope
 
-@table_sem_column defines each element by its axial position and its focal length or aperture radius.
+@table_sem_column defines each element of a simple two-condenser SEM column by its axial position and its focal length or aperture radius.
 
 :::{table}
 :label: table_sem_column
@@ -119,11 +127,9 @@ rays = Rays.from_fan(semiangle=0.15, num_rays=41)  # a fan in the x-z plane, fro
 
 tracer = RayTracer.from_models(system, rays, z_end=1.5)  # thin elements: transfer matrices
 trace = tracer.trace(record=True)
-trace.transmission("specimen")          # the fraction of the rays that reach the specimen
+trace.transmission("specimen")          # the fraction of the current that reaches the specimen
 system.transfer_map(0.0, 1.5).matrix    # the 6 x 6 system matrix
 ```
-
-An aperture does not delete the rays it stops, but marks them in a mask, `alive`, that travels with the rays, so that every array keeps one row per ray from source to specimen.
 
 :::{figure} #fig-w04-sem-column
 :label: fig_w04_sem_column
@@ -138,7 +144,7 @@ That demagnification matters for the [probe size](#probe-contributions), because
 (column-widget)=
 ## Interactive Electron Columns
 
-The widget below drives an SEM or an S/TEM column from one table of components, like the one above.
+The widget below draws an SEM or an S/TEM ray diagram from one table of components, like the one above.
 
 :::{anywidget} https://curiousbeams.github.io/em-widgets/observable-notebook.mjs
 {
@@ -146,6 +152,8 @@ The widget below drives an SEM or an S/TEM column from one table of components, 
   cells: ["electronColumn", "readoutView"],
 }
 :::
+
+The S/TEM ray diagrams of the widget are adapted from the [TEM Ray Diagrams](https://www.epfl.ch/labs/lsme/tem-ray-diagrams/) of EPFL, © 2025 Duncan T.L. Alexander, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 Things to try:
 
@@ -157,8 +165,20 @@ Things to try:
 (reciprocity)=
 ### Reciprocity
 
-Reverse every ray in a TEM column and swap the source for the detector, and you get a STEM column.
-This principle of [reciprocity](wiki:Helmholtz_reciprocity) means that a bright-field STEM image recorded with a small on-axis detector contains the same information as a TEM image taken with parallel illumination.
+By the principle of [reciprocity](wiki:Helmholtz_reciprocity), an electron that travels from a source to a detector would follow the same path backward if the two were swapped.
+Reversing every ray of a TEM column, and swapping its source for its detector, therefore gives a STEM column:
+
+- a point of the TEM camera becomes the point source of the STEM;
+- the objective aperture of the TEM becomes the aperture that sets the convergence angle of the STEM probe;
+- each direction of the parallel TEM illumination becomes a point in the bright-field disk of the STEM detector plane.
+
+A TEM image taken with parallel illumination along the axis therefore corresponds to a bright-field STEM image recorded with a small detector on the axis.
+Tilting the TEM illumination corresponds to moving that small detector off the axis, within the bright-field disk.
+
+In the widget below, the STEM column on the right is computed from the TEM column on the left by exchanging its ends.
+The thick ray is one ray followed through both columns.
+In the TEM, it crosses the center of the specimen at the illumination angle.
+In the STEM, it is traced from the source with the slope at which the TEM ray reaches the camera, reversed.
 
 :::{anywidget} https://curiousbeams.github.io/em-widgets/observable-notebook.mjs
 {
@@ -169,8 +189,8 @@ This principle of [reciprocity](wiki:Helmholtz_reciprocity) means that a bright-
 
 Things to try:
 
-1. **Read the STEM column upward** with the toggle, so that the two columns line up plane for plane. Which plane of the STEM column corresponds to the source of the TEM column?
-2. **Change the beam direction.** A tilted parallel beam in the TEM corresponds to which part of the bright-field disc in the STEM detector plane?
+1. **Read the STEM column upward** with the toggle, so that the two columns line up plane for plane. How closely does the thick ray of the STEM retrace the thick ray of the TEM, and in which direction does each one travel?
+2. **Change the beam direction.** Where does the thick ray reach the STEM detector plane, and how does that point move as the TEM illumination tilts further?
 3. **Use the preset modes** of the electron-column widget above to switch between TEM imaging and diffraction, and predict which STEM detector plane each one corresponds to.
 
 :::{tip} Notebook

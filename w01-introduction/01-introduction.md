@@ -106,6 +106,8 @@ The widget below shows the ray paths through an SEM and an S/TEM column.
 }
 :::
 
+The S/TEM ray diagrams of the widget are adapted from the [TEM Ray Diagrams](https://www.epfl.ch/labs/lsme/tem-ray-diagrams/) of EPFL, © 2025 Duncan T.L. Alexander, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
 :::{tip} Things to try
 1. Switch between the SEM and the S/TEM column, and name each component from the source to the detector. Which ones do both columns have?
 2. In the S/TEM column, compare the *TEM imaging* and *BF STEM* presets. In which one does a parallel beam reach the sample, and in which one a focused probe?

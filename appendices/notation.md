@@ -1,14 +1,15 @@
 ---
-title: Notation
+title: "Appendix B: Notation"
+short_title: "B: Notation"
 label: appendix-notation
 numbering:
-  enumerator: A.%s
+  enumerator: B.%s
 ---
 
 (notation)=
 ## Symbols
 
-Electron optics has several notations in use, and the course reader, the slides, textbooks, and codes do not always agree.
+Electron optics has several notations in use, and the course reader, the slides, textbooks, and codes are not always consistent.
 @table_symbols lists the symbols used on this site, what they correspond to elsewhere, and how they appear in `em-ray-tracer`.
 
 :::{table}
@@ -38,8 +39,6 @@ Electron optics has several notations in use, and the course reader, the slides,
 Symbols used on this site, their names elsewhere, and their counterparts in `em-ray-tracer`.
 :::
 
-`em-ray-tracer` works in SI units throughout, in meters, volts, and tesla, with the ray state $(x, x', y, y', \delta)$.
-
 (notation-axial-aberrations)=
 ## Axial Aberrations
 
@@ -47,9 +46,10 @@ From [W12](#notation-crosswalk) on, we write the axial aberrations in the polar 
 Here $n$ is the order of the ray deviation in the angle and $m$ is the number of times the aberration repeats around the axis.
 For an object-side slope $\boldsymbol{\alpha} = \alpha(\cos\phi, \sin\phi)$, the aberration function is
 
-$$
+:::{math}
+:label: eq_notation_chi_slope
 \chi(\boldsymbol{\alpha}) = \sum_{n,m} \frac{1}{n+1}\, C_{nm}\, \alpha^{n+1} \cos\big(m(\phi - \phi_{nm})\big),
-$$
+:::
 
 and the ray deviation at the image is its gradient with respect to $\boldsymbol{\alpha}$.
 @table_axial_notation names the terms up to third order and the fifth-order spherical aberration.
@@ -80,7 +80,10 @@ abTEM's `defocus` is $\Delta f = -C_{10}$, so a positive defocus is an underfocu
 In [](#w11-off-axial-aberrations), the third-order deviation at the image of a round lens, for a ray with object-side slope $\omega = x' + iy'$ from the object point $w = x + iy$, is written as
 
 $$
-\Delta w = C_{30}|\omega|^2\omega + 2c_\mathrm{coma}|\omega|^2 w + \bar c_\mathrm{coma}\,\omega^2\bar w + c_\mathrm{ast}\,\bar\omega w^2 + c_\mathrm{curv}|w|^2\omega + c_\mathrm{dist}|w|^2 w .
+\begin{aligned}
+\Delta w = C_{30}|\omega|^2\omega &+ 2c_\mathrm{coma}|\omega|^2 w + \bar c_\mathrm{coma}\,\omega^2\bar w \\
+&+ c_\mathrm{ast}\,\bar\omega w^2 + c_\mathrm{curv}|w|^2\omega + c_\mathrm{dist}|w|^2 w .
+\end{aligned}
 $$
 
 The slides write the same polynomial with the position $u_a = \omega\, h_a$ of the ray in the aperture, where $h_a$ is the axial ray there, and the object position $u_0 = w$.
@@ -110,6 +113,7 @@ With `rotation="larmor"`, the coefficients refer to the Larmor frame of the lens
 
 [W12](#four-index-notation) writes every term of the aberration function as $\mathrm{Re}[c_{jklm}\,\omega^j\bar\omega^k w^l\bar w^m]$, the notation of the GPT code, which `em-ray-tracer`'s `AberrationBasis.full` names `o{j}{k}w{l}{m}`.
 The order is $j + k + l + m - 1$, the pattern repeats $|j - k|$ times around a cone of rays, and rotational symmetry allows only terms with $(j - k) + (l - m) = 0$.
+
 For axial terms, $C_{nm} e^{im\phi_{nm}} = (n + 1)\, c_{jk00}$ with $n = j + k - 1$ and $m = |k - j|$, and @table_aberration_names converts the others.
 Chromatic terms, the same terms times $\delta^c$, are named with the suffix `_d{c}` in `em-ray-tracer`.
 
@@ -119,9 +123,15 @@ Chromatic terms, the same terms times $\delta^c$, are named with the suffix `_d{
 From [W13](#w13-wave-aberrations) on, the [aberration function](#aberration-function), a length, is the wavefront error $W$, and $\chi = 2\pi W/\lambda$ is the phase it puts on the wave.
 With the spatial frequency $k = \alpha/\lambda$, this is abTEM's
 
-$$
+:::{math}
+:label: eq_notation_chi_wave
 \chi(k, \phi) = \frac{2\pi}{\lambda} \sum_{n,m} \frac{1}{n+1}\, C_{nm}\, (\lambda k)^{n+1} \cos m(\phi - \phi_{nm}).
-$$
+:::
+
+The sum is the aberration function @eq_notation_chi_slope at the angle $\alpha = \lambda k$, with the same coefficients $C_{nm}$ and angles $\phi_{nm}$.
+The two differ in what they describe.
+@eq_notation_chi_slope is the length $W$, whose gradient gives the deviation of a ray, and @eq_notation_chi_wave is the phase $2\pi W/\lambda$ that the same wavefront error puts on the wave at the spatial frequency $k$.
+Both must use the slopes at the same plane, which for a probe is the specimen, on the image side of the lens ([](#object-image-side)).
 
 @table_wave_notation lists the symbols that go with it, and their names in abTEM and in Jacob and Arjen's book.
 

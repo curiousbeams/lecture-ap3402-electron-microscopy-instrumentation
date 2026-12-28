@@ -1,8 +1,9 @@
 ---
-title: Imaging Basics
+title: "Appendix A: Imaging Basics"
+short_title: "A: Imaging Basics"
 label: appendix-background
 numbering:
-  enumerator: B.%s
+  enumerator: A.%s
 ---
 
 (background)=

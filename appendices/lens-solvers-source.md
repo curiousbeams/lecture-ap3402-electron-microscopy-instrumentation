@@ -1,7 +1,9 @@
 ---
-title: Lens Solver Source Code
-short_title: Lens Solvers
+title: "Appendix D: Lens Solver Source Code"
+short_title: "D: Lens Solvers"
 label: appendix-lens-solvers
+numbering:
+  enumerator: D.%s
 ---
 
 The course field solvers in [`notebooks/lens_solvers.py`](../notebooks/lens_solvers.py): the exact two-tube series, a finite-difference solver on an $(r, z)$ grid, and a ring-charge boundary-element solver, with the first-order field of an electrode moved sideways ([W15](#moving-one-electrode)).

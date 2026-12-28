@@ -1,7 +1,9 @@
 ---
-title: Coulomb Monte Carlo Source Code
-short_title: Coulomb Monte Carlo
+title: "Appendix E: Coulomb Monte Carlo Source Code"
+short_title: "E: Coulomb Monte Carlo"
 label: appendix-coulomb-mc
+numbering:
+  enumerator: E.%s
 ---
 
 The course Monte Carlo simulation of stochastic Coulomb interactions in [`notebooks/coulomb_mc.py`](../notebooks/coulomb_mc.py), used in [](#coulomb-simulation).

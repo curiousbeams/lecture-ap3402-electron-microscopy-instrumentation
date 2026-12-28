@@ -29,13 +29,12 @@ $M = \begin{pmatrix} A & B \\ C & D \end{pmatrix}$.
 4. Show that $AD - BC = 1$ for any sequence of drifts and thin lenses. What does this mean for the product of the lateral and angular magnifications?
 ::::
 
-::::{exercise} Two consequences of the paraxial equation
+::::{exercise} Weak lenses and immersion lenses
 :label: ex_w04_picht
 
-1. Fill in the algebra of [](#paraxial-always-positive): substitute $r = R\,\varphi^{-1/4}$ into @eq_paraxial_electrostatic and derive the Picht equation @eq_picht.
-2. Use the Picht equation to argue that an electrostatic lens between two field-free regions is converging, and explain why the argument fails for a lens that accelerates the beam from one potential to another (an immersion lens).
-3. Derive the Helmholtz–Lagrange relation @eq_helmholtz_lagrange from @eq_wronskian.
-4. A Schottky source has a virtual source of 20 nm diameter, seen at a semi-angle of 5 mrad at the 5 kV extractor potential. The beam is then accelerated to 200 kV and the source is demagnified onto the specimen to a spot of 2 nm. What is the semi-angle at the specimen?
+1. In a weak einzel lens, $R$ barely changes inside the field. Integrate @eq_picht once across the field to show that $1/f \approx \tfrac{3}{16}\int (\varphi'/\varphi)^2\, dz$.
+2. Apply the first form of @eq_wronskian to a ray that enters parallel to the axis and one that leaves parallel to it, and show that an immersion lens has $f_i/f_o = \sqrt{\hat\varphi_i/\hat\varphi_o}$.
+3. A Schottky source has a virtual source of 20 nm diameter at a semi-angle of 5 mrad and 5 kV. The beam is accelerated to 200 kV, and the source is imaged onto the specimen as a 2 nm spot. What is the semi-angle at the specimen?
 ::::
 
 ## Coding
@@ -50,18 +49,17 @@ Overlapping fields are added together.
 2. Place the second lens a distance $d$ (center to center) behind the first. Find the $d$ for which the doublet is afocal: a ray that enters parallel to the axis leaves parallel to it ($C = 0$). Compare it with the thin-lens answer $d = 2f$ and explain the difference.
 3. Show numerically that, at this separation, the magnification between any object plane and its (asymptotic) image is $-1$, for objects 10, 20, and 40 mm in front of the center of the first lens. Where are the images?
 4. What is the total image rotation? Reverse the field of the second lens ($B_0 \to -B_0$) and repeat. Which result changes, and which would you expect not to? If the focusing changes too, explain why.
-5. In this arrangement, the plane halfway between the lenses is the back focal plane of the first lens. For a crystalline specimen in the object plane, what forms there, and how does [](wiki:Friedel's_law) show up in it?
 ::::
 
 ::::{exercise} S/TEM ray diagrams
 :label: ex_w04_stem_diagrams
 
 The [EPFL TEM ray diagrams](https://www.epfl.ch/labs/lsme/tem-ray-diagrams/) (© 2025 Duncan T.L. Alexander, CC BY 4.0) show a column with three condenser lenses, a twin objective lens, and intermediate and projector lenses.
+The S/TEM column of the [electron-column widget](#column-widget) draws the same diagrams, and this exercise reproduces them with `em-ray-tracer`.
 
 1. Build the column from `ThinLens`, `Aperture`, and `Plane` elements, reading positions and focal lengths off the diagrams, and trace ray diagrams for:
    - TEM bright-field imaging;
    - TEM selected-area diffraction;
    - STEM with a bright-field detector.
 2. For each mode, list which lenses you changed, and use `system.transfer_map` to confirm that the planes you expect to be conjugate are conjugate ($B = 0$).
-3. Explain how [](wiki:Helmholtz_reciprocity) relates TEM bright-field imaging to STEM bright-field imaging. What does an off-axis bright-field STEM detector correspond to in TEM?
 ::::

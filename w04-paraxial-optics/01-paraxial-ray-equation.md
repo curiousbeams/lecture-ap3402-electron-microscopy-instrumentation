@@ -55,6 +55,7 @@ The $\varphi'$ term changes the slope even where there is no radial force, becau
 
 This section shows that every round electrostatic lens between two field-free regions converges, whatever the signs of its voltages, including the einzel lens of [W03](#electrostatic-lenses) in both its decelerating and its accelerating mode.
 With the $r'$ term in @eq_paraxial_electrostatic, the sign of the focusing is not obvious, so we first remove that term.
+
 Any linear equation $r'' + p\, r' + q\, r = 0$ loses its first-derivative term if we write $r = R \exp\left(-\tfrac{1}{2}\int p\, dz\right)$, which turns it into
 
 $$
@@ -83,12 +84,13 @@ Dividing by $m v_z^2$ as before, and doing the same for $y$, gives two coupled e
 
 :::{math}
 :label: eq_paraxial_magnetic_lab
-x'' = -\frac{\eta}{\sqrt{\Phi_0}}\left(B\, y' + \tfrac{1}{2} B'\, y\right), \qquad
-y'' = \frac{\eta}{\sqrt{\Phi_0}}\left(B\, x' + \tfrac{1}{2} B'\, x\right),
-\qquad \eta = \sqrt{\frac{e}{2m}},
+\begin{aligned}
+x'' &= -\frac{\eta}{\sqrt{\Phi_0}}\left(B\, y' + \tfrac{1}{2} B'\, y\right), \\
+y'' &= \frac{\eta}{\sqrt{\Phi_0}}\left(B\, x' + \tfrac{1}{2} B'\, x\right),
+\end{aligned}
 :::
 
-where $\Phi_0$ is the beam potential, which a magnetic field does not change.
+where $\eta = \sqrt{e/2m}$ and $\Phi_0$ is the beam potential, which a magnetic field does not change.
 The magnetic force mixes $x$ and $y$, so the electron does not stay in a plane through the axis.
 Since the field turns the electron about the axis, we write its transverse position as a complex number, $u = x + iy$, in which a rotation by an angle $\theta$ is a multiplication by $e^{i\theta}$.
 Adding $i$ times the $y$ equation to the $x$ equation combines the two into one:
