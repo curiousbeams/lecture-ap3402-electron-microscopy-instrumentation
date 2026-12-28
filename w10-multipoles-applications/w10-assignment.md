@@ -40,7 +40,7 @@ It provides the objective with an out-of-round defect of @fig_w10_stigmator, a h
 
 1. Reproduce @fig_w10_stigmator with the starter notebook.
 2. Replace the stigmator by two thin quadrupoles at 0° and 45°, with only their powers learnable, as in an eight-pole stigmator, and plot both powers against the orientation of the defect from 0° to 90°. Explain the curves.
-3. Put the stigmator at $-30a$, $-20a$, and $-5a$, and relate the power it needs to the heights of the rays there.
+3. Put the stigmator at $-20a$ and $-5a$, and relate the power it needs to the heights of the rays there. Why can it not correct anything at $-30a$?
 ::::
 
 ::::{exercise} A hexapole corrector
@@ -48,5 +48,5 @@ It provides the objective with an out-of-round defect of @fig_w10_stigmator, a h
 
 1. In the column of @fig_w10_corrector_rays, reverse the polarity of H2, which is the same as turning it by 60°. Show with the cross-section of the beam just above the probe and with the fitted coefficients that the three-fold astigmatism now doubles, while $C_{30}$ does not change.
 2. Repeat the traced points of @fig_w10_hexapole for hexapoles 20 mm and 40 mm long, and show that the spherical aberration of the pair scales as $K^2 L$.
-3. Move the objective of @fig_w10_corrector_rays from 50 mm behind the center of H2 to 100 mm and 200 mm, and find $K^*$ again each time. How do $C_{50}$ and $A_5$ of the corrected column change, and up to which aperture angle does the geometric radius of the probe stay below $0.61\lambda/\alpha$? Real correctors image the center of H2 onto the objective with a second doublet. Why?
+3. Move the objective of @fig_w10_corrector_rays from 50 mm behind the center of H2 to 200 mm, and find $K^*$ again. How do $C_{50}$ and $A_5$ of the corrected column change, and up to which aperture angle does the RMS radius of a ring of rays at $\alpha$, as in @fig_w10_corrector_probe, stay below $0.61\lambda/\alpha$? Real correctors image the center of H2 onto the objective with a second doublet. Why?
 ::::

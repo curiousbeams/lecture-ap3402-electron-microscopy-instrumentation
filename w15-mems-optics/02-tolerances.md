@@ -77,7 +77,7 @@ Per micrometer of shift, the image moves and axial coma appears, as @table_elect
 Image displacement and axial coma per micrometer that each electrode, or the whole lens, moves sideways.
 :::
 
-The three electrodes add up to `em-ray-tracer`'s own shift of the whole lens to 0.05%.
+The three electrodes add up to `em-ray-tracer`'s own shift of the whole lens to 0.1%.
 The response is linear, and moving the middle electrode by 3 µm gives three times the coma.
 All three electrodes give coma of the same sign, so moving the whole lens is the worst case for coma, while the image displacements partly cancel.
 The image displacement can be corrected with a deflector, and the coma by tilting the beam onto the [coma-free axis](#coma-free-alignment), if the column has the deflectors to do it.

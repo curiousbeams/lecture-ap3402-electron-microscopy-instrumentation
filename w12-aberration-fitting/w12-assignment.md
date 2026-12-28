@@ -32,7 +32,7 @@ It provides the Glaser and Schiske lenses of [W11](#w11-fitting-field-aberration
 
 1. Fit `AberrationBasis.full(3)` to the Glaser lens with the `rings` bundle of [W11](#fitting-field-aberrations). Which terms can the bundle not separate, and why?
 2. Fit the `sunflower` bundle about its mean and about the axis. Which terms appear only about the mean? Estimate the spurious axial coma from the coma coefficient of W11 and the distance of the centroid from the axis.
-3. Reproduce @fig_w12_leakage and add a seventh-order basis. Up to which aperture does each fit give $C_{30}$ to 0.1%?
+3. Reproduce @fig_w12_leakage and add a seventh-order basis. The starter's solver is of third order, so trace these rays with `ODESolver.nonparaxial(7)`, which keeps the terms the seventh-order basis fits. Up to which aperture does each fit give $C_{30}$ to 0.1%?
 ::::
 
 ::::{exercise} A misaligned objective

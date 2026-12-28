@@ -40,9 +40,9 @@ Use eight electrodes of equal width, centered at $\varphi_k = (k - \tfrac12)\,45
 ::::{exercise} Quadrupole optics
 :label: ex_w09_quadrupole
 
-1. Reproduce the right panel of @fig_w09_quadrupole with the block quadrupole of the starter notebook, and find the $\beta L$ at which a Gaussian profile with the same $\int b_2\,dz$ changes the focal length in $x$ by more than 5%.
+1. Reproduce the right panel of @fig_w09_quadrupole with the block quadrupole of the starter notebook, and find the $\beta L$ at which a Gaussian profile with the same $\int b_2\,dz$ and a full width at half maximum equal to $L$ changes the focal length in $x$ by more than 5%.
 2. Add a third quadrupole to the doublet of @fig_w09_doublet to make a symmetric triplet that focuses, defocuses, and focuses in $x$. Find the strength of the middle quadrupole at which a parallel beam comes to a single focus in both planes. Are the focal lengths in $x$ and $y$ then equal?
-3. Find the pole-tip field $B_p = |b_2|\,a$ of a magnetic quadrupole with $a$ = 5 mm and $L$ = 20 mm that has $f_x$ = 0.2 m at 200 kV, and the peak field of a Glaser lens with $a$ = 10 mm and the same focal length. Which needs the larger field, and why?
+3. Find the pole-tip field $B_p = 2|b_2|\,a$ (the field of the scalar potential $b_2 r^2 \sin 2\theta$ at the bore radius) of a magnetic quadrupole with $a$ = 5 mm and $L$ = 20 mm that has $f_x$ = 0.2 m at 200 kV, and the peak field of a Glaser lens with $a$ = 10 mm and the same focal length. Which needs the larger field, and why?
 ::::
 
 ::::{exercise} Stray multipoles and misalignment

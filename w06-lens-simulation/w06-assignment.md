@@ -10,7 +10,7 @@ The groups of two or three are randomly assigned on Brightspace.
 Complete all four exercises and hand in one PDF report per group with your answers, derivations, and figures, and attach the code that produces the figures.
 
 For each coding exercise, explain in the report what your code computes, which numerical parameters you chose and how you checked them, and what limits the accuracy of your result.
-Start from the [starter notebook](../notebooks/w06-assignment-starter.ipynb), which builds the electrodes and pole pieces used below and provides the parallel-beam tracing helpers of the [W06 pages](#w06-lens-properties).
+Start from the [starter notebook](../notebooks/w06-assignment-starter.ipynb), which builds the electrodes used below and provides the parallel-beam tracing helpers of the [W06 pages](#w06-lens-properties).
 
 :::
 
@@ -40,7 +40,7 @@ Start from the [starter notebook](../notebooks/w06-assignment-starter.ipynb), wh
 Take the einzel lens of [W03](#fem-fields) (bore radius 2 mm, plates 1 mm thick and 3 mm apart, middle plate at −8 kV, 10 kV beam).
 
 1. Solve it with `FDGrid` at $h$ = 0.1, 0.05, and 0.025 mm and with `RingBEM` at 20, 40, and 80 panels per side, and compare $\varphi''(0)$ and $\varphi''''(0)$. Which solver converges faster, and why?
-2. Round the finite-difference axial potential at $h$ = 0.05 mm to 0.01 V and to 1 V, pass each to `RoundFieldLens.from_axial_samples`, and compare the $C_{s,\infty}$ fitted as in @fig_w06_cs_fit with the boundary-element value.
+2. Round the finite-difference axial potential at $h$ = 0.05 mm to 0.01 V and to 1 V. For each, compute $\varphi''''(0)$ from the samples by finite differences, and the $C_{s,\infty}$ fitted as in @fig_w06_cs_fit after passing them to `RoundFieldLens.from_axial_samples`, and compare both with the boundary-element values. Why is one of them far more sensitive to the rounding than the other?
 3. For a 1 keV beam, find the middle-plate voltage of each mode that gives $f$ = 20 mm, and compare their $C_{s,\infty}$ and $C_{c,\infty}$. Which mode would you choose?
 ::::
 
@@ -49,9 +49,10 @@ Take the einzel lens of [W03](#fem-fields) (bore radius 2 mm, plates 1 mm thick 
 :label: ex_w06_design
 
 Design a three-plate einzel lens for a 1 keV beam with $C_{s,\infty}$ below 5 mm and $C_{c,\infty}$ below 2 mm, with at most 10 kV/mm between neighboring electrodes.
-You may change the bore radius, the plate thickness, the gap, and the middle-plate voltage.
+Keep the shape of the plates fixed, $R/2$ thick with gaps of $1.5R$ for a bore radius $R$, and keep the starter's outer radius of the plates and its grounded can, which lie far outside the bore.
+You may change $R$ and the middle-plate voltage.
 
-1. Show that scaling every dimension by $s$ at fixed voltages multiplies $f$, $C_{s,\infty}$, and $C_{c,\infty}$ by $s$ and divides the field between the plates by $s$, and use this to reduce the search to the shape and the voltage ratio.
-2. Find a design that meets the specification. Report its dimensions, voltages, $f$, $C_{s,\infty}$, $C_{c,\infty}$, and field, and plot its equipotentials.
+1. Show that scaling every dimension by $s$ at fixed voltages multiplies $f$, $C_{s,\infty}$, and $C_{c,\infty}$ by $s$ and divides the field between the plates by $s$. Why does this hold only approximately here?
+2. At $R$ = 1 mm, compute $C_{s,\infty}$, $C_{c,\infty}$, and the field for a range of middle-plate voltages in both modes, and use part 1 to choose $R$ and the voltage. Trace your design at its real size to check that it meets the specification, report its dimensions, voltages, $f$, $C_{s,\infty}$, $C_{c,\infty}$, and field, and plot its equipotentials.
 3. Trace a uniformly filled parallel beam at $\alpha$ = 20 mrad through your lens, and find the plane where its RMS radius is smallest. Compare it with [W05](#through-focus).
 ::::

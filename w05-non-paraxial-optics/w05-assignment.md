@@ -28,7 +28,7 @@ Start from the [starter notebook](../notebooks/w05-assignment-starter.ipynb), wh
 :label: ex_w05_chromatic
 
 1. Electrons with the relative energy deviation $\delta = \Delta E/E$ cross a magnetic lens, so their relativistic potential is $\hat\Phi_0(1 + \kappa\delta)$. Show that, to first order in $\delta$, their deviation from the reference ray obeys the paraxial equation with the source term $\kappa\delta\, \eta^2 B^2 r / 4\hat\Phi_0$, and use @eq_aberration_green to derive @eq_cc_magnetic.
-2. For an electrostatic lens (non-relativistic), show that the source term is $\delta\left(\varphi' r' / 2\varphi + \varphi'' r / 4\varphi\right)$, and integrate by parts once to arrive at @eq_cc_electrostatic. Why do the boundary terms vanish?
+2. For an electrostatic lens (non-relativistic), an electron with the relative energy deviation $\delta$ moves in the potential $\varphi + \delta\varphi_o$, with $\varphi_o$ the potential at the object. Show that the source term is $\delta\,(\varphi_o/\varphi)\left(\varphi' r' / 2\varphi + \varphi'' r / 4\varphi\right)$, and integrate by parts once to arrive at @eq_cc_electrostatic. Why do the boundary terms vanish?
 3. An objective lens has $C_s = C_c = 1.2$ mm, and the source has an energy spread of 0.7 eV. At which semi-angle is the blur $C_s \alpha^3$ equal to $C_c\, \alpha\, \kappa\,\Delta E / E$, at 200 kV and at 1 kV? Which aberration limits a low-voltage SEM?
 ::::
 

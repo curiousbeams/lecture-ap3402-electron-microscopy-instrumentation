@@ -43,7 +43,7 @@ Use `em-ray-tracer` with two Glaser lenses of $a$ = 2 mm and $k^2 = 0.2$ at 30 k
 Overlapping fields are added together.
 
 1. Find the center-to-center distance $d$ at which the doublet is afocal ($C = 0$), and compare it with the thin-lens answer $2f$, where $f$ is the asymptotic focal length of one lens.
-2. Show that at this $d$, objects 10, 20, and 40 mm in front of the first lens are imaged with the magnification $-1$. Where are the images?
+2. Show that at this $d$, objects 10, 20, and 40 mm in front of the first lens are imaged with the magnification $-1$. Where are the images? Find them from the transfer matrix, because `gaussian_image` returns the last real crossing of the axial ray, which for a virtual image is the intermediate image between the lenses.
 3. What is the total image rotation? Reverse the field of the second lens, and explain what changes.
 ::::
 

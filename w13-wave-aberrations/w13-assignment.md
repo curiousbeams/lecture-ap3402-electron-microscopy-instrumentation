@@ -39,7 +39,7 @@ It provides the aberration function in abTEM's notation, round probes by a Hanke
 :label: ex_w13_ctf
 
 1. Show that at the Scherzer focus of @eq_scherzer, $\chi$ dips to $-3\pi/4$, and find the first zero of $\sin\chi$, which gives the 0.64 of @eq_scherzer.
-2. Use `image_of` to image three Gaussian "atoms", phase bumps of 0.05 rad and 0.05 nm wide, through the objective of the starter at its Scherzer focus and at an overfocus of the same size. Explain with $\sin\chi$ why the atoms are dark in one image and bright in the other.
+2. Use `image_of` to image three Gaussian "atoms", phase bumps of 0.05 rad with a standard deviation of 0.1 nm, 0.8 nm apart in a row, through the objective of the starter at its Scherzer focus and at an overfocus of the same size. Explain with $\sin\chi$ why the atoms are dark in one image and bright in the other.
 3. Repeat part 2 at an underfocus of 500 nm. Why are the atoms now surrounded by rings?
 ::::
 

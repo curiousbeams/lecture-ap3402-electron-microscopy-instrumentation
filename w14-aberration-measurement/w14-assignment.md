@@ -30,8 +30,8 @@ It provides Ronchigrams in the wave and the ray picture, the measurement of aber
 ::::{exercise} Reading a Ronchigram
 :label: ex_w14_reading
 
-1. Reproduce @fig_w14_shadow with `Ronchigram`, and determine $C_{30}$ from the radius of the radial ring at underfoci of 60, 100, and 150 nm, as Lin and Cowley did. How accurately can you read the ring?
-2. For the objective of [W13](#scherzer-focus), with $C_{30}$ = 1.92 mm, choose an aperture and a grid for which the rays stay inside the field at an underfocus of 2 µm. Compare the flat center of the Ronchigram with the best aperture of [W13](#diffraction-meets-aberration), 7.6 mrad.
+1. Reproduce @fig_w14_shadow with `Ronchigram`. At underfoci of 60, 100, and 150 nm, read the radius of the radial ring by eye from the wave Ronchigram, without the caustics drawn, and determine $C_{30}$ from it, as Lin and Cowley did. Compare your readings with the caustics of the ray picture. To within how many mrad can you read the ring, and how large is the resulting error in $C_{30}$?
+2. For the objective of [W13](#scherzer-focus), with $C_{30}$ = 1.92 mm, choose an aperture and a grid for which the rays stay inside the field at an underfocus of 2 µm. Then move toward focus, and compare the flat center of the Ronchigram at the best focus of [W13](#diffraction-meets-aberration), $C_{10}$ = −54 nm, with the best aperture there, 7.6 mrad.
 3. For each panel of @fig_w14_signatures, change $\phi_{nm}$ and describe how the caustic follows it.
 ::::
 
@@ -46,7 +46,7 @@ It provides Ronchigrams in the wave and the ray picture, the measurement of aber
 ::::{exercise} Coma-free alignment
 :label: ex_w14_coma_free
 
-1. Use `diffractogram` to make a Zemlin tableau for the objective with 10 µm of axial coma, as in @fig_w14_tableau, and find the beam tilt about which opposite diffractograms are identical. Compare it with $-C_{21}/3C_{30}$.
+1. Use `diffractogram` to make a Zemlin tableau for the objective with 10 µm of axial coma, as in @fig_w14_tableau, and find the beam tilt about which opposite diffractograms are identical. To measure how far they differ, scan the tilt along the coma and take the mean squared difference of opposite diffractograms, relative to their mean. Compare the tilt with $-C_{21}/3C_{30}$.
 2. Tilt the objective lens by 1 mrad with `fit_objective(tilt=(1 * mrad, 0.0))`. Which beam tilt makes it coma-free again?
 3. Why does a fixed beam tilt cancel axial coma, but not two-fold or three-fold astigmatism? Use @eq_tilt_induced.
 ::::
