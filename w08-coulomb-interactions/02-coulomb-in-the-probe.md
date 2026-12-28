@@ -36,14 +36,14 @@ That diameter is then added in quadrature to the probe size of @eq_barth_kruit:
 d_p = \left[\left(\left(d_A^4 + d_S^4\right)^{1.3/4} + d_I^{1.3}\right)^{2/1.3} + d_C^2 + d_{ee}^2\right]^{1/2}.
 :::
 
-The Boersch effect enters through $\Delta U$ in the chromatic term $d_C$.
+The Boersch effect enters through $\Delta E$ in the chromatic term $d_C$.
 Part of it is already included in the energy spread quoted for a source, because close to the tip the electrons are slow and crowded, and in Schottky sources the Boersch effect can be the largest contribution to the energy spread [@Bronsgeest_2007].
 Any crossover further down the column adds to it.
 
 (low-voltage-sem)=
 ## A Low-Voltage SEM
 
-Let's take the 1 keV SEM of [W07](#id-curves): a Schottky source with $B_r = 10^8~\mathrm{A\,m^{-2}\,sr^{-1}\,V^{-1}}$, a virtual source of $d_v$ = 30 nm, and $\Delta U$ = 0.5 eV, and an objective with $C_s = C_c$ = 5 mm.
+Let's take the 1 keV SEM of [W07](#id-curves): a Schottky source with $B_r = 10^8~\mathrm{A\,m^{-2}\,sr^{-1}\,V^{-1}}$, a virtual source of $d_v$ = 30 nm, and $\Delta E$ = 0.5 eV, and an objective with $C_s = C_c$ = 5 mm.
 We model the column as two field-free segments.
 
 - **From the source to the objective**, 250 mm at the column potential $V_c$. Its crossover is the source itself, at the entrance ($S_c = 0$), and its displacement is magnified onto the probe with the source, by $M = d_I/d_v$.
@@ -96,3 +96,7 @@ The total current, and so the imaging speed, grows with the number of beams.
 Where the beams share a crossover, though, electrons from different beams meet, and the interactions there have to be checked.
 
 > Coulomb interactions grow with the current, the length of the column, and the inverse of the beam energy, so a column for large currents is designed with a high beam energy, a short length, and a wide beam, or with the current split over many beams.
+
+:::{tip} Notebook
+The figure on this page is made in [](../notebooks/w08-coulomb-in-the-probe.ipynb).
+:::

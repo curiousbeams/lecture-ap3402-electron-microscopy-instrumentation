@@ -117,8 +117,6 @@ At equal potentials on both sides, the Helmholtz–Lagrange relation ([%s](#eq_h
 For a lens that demagnifies ten times, the image-side coefficient is $10^4$ times smaller than the object-side one, even though they describe the same disk.
 When we quote the $C_s$ of an objective lens, we refer it to the specimen side, where the angles are large, which is the image side when the lens forms a probe, and the object side when it forms an image.
 
-<!-- NOTE: how does this relate to the wave picture like in abTEM? Say if someone wanted to take a number from em-ray-tracer and simulate it with abtem. -->
-
 (through-focus)=
 ### Through Focus
 
@@ -130,21 +128,17 @@ Together, the rays form an envelope, called the [caustic](wiki:Caustic_(optics))
 A parallel beam of radius $0.1a$ through a Schiske lens ($k = 0.9$, 1 kV), traced with `em-ray-tracer` at expansion order 5 up to the paraxial focus, and extended on either side as straight lines.
 The outer rays cross the axis before the paraxial focus.
 The orange bar marks the narrowest cross-section of the beam.
-
-<!-- NOTE: why does this take so long to compute? Oh I see, the notebook needs to run all the preceding cells too. Perhaps we need one notebook per page? This would lead to many more files though.. how many widgets does this affect?-->
 :::
 
 When an operator forms a probe on the microscope, they move the specimen to this narrowest plane by adjusting the defocus.
-<!-- NOTE: is this a good place to introduce Scherzer defocus? or further down? -->
 
 (cs-check)=
 ## Comparison with Ray Tracing
 
 `em-ray-tracer` can measure the coefficient directly with `fit_aberrations`, which fits the positions of non-paraxial rays at a plane to a polynomial in their launch slopes.
 Its coefficient `C30` is the term in $\alpha^3$, in the $C_{nm}$ notation of the [notation appendix](#notation).
-<!-- NOTE: I guess this answers the abtem notation question? -->
 Before the fit, it removes the image rotation and inversion, so an uncorrected round lens has a positive `C30`.
-It refers the coefficient to the object-side slope and measures the deviation at the image, so
+The coefficient is referred to the object-side slope, and the deviation is measured at the image, so
 
 :::{math}
 :label: eq_c30_convention
@@ -153,6 +147,10 @@ C_{30} = |M|\, C_{s,o}, \qquad C_{s,i} = |M|^3\, C_{30}.
 
 `AberrationCoefficients.rescaled(slope_scale=1/abs(M))` does this conversion for every coefficient at once.
 
+Wave-optical codes, such as [abTEM](https://abtem.readthedocs.io), describe a probe by its aberrations at the specimen, so a coefficient from `em-ray-tracer` must first be referred to the specimen side.
+For a probe-forming lens, that is the image side, and $C_{s,i} = |M|^3 C_{30}$ is what abTEM takes as its `C30`, in ångström.
+[Appendix B](#notation-wave-aberrations) relates the two pictures and lists the other conventions, such as abTEM's defocus $\Delta f = -C_{10}$.
+
 :::{figure} #fig-w05-integral-vs-fit
 :label: fig_w05_integral_vs_fit
 Image-side spherical aberration of Glaser (left) and Schiske (right) lenses with the object $20a$ upstream, from the aberration integrals (lines) and from fits to rays traced with `em-ray-tracer` (dots).
@@ -160,7 +158,7 @@ Image-side spherical aberration of Glaser (left) and Schiske (right) lenses with
 
 For the Glaser lens, @eq_cs_magnetic and the fit agree to within $10^{-5}$ over the whole range.
 For the Schiske lens, @eq_cs_electrostatic agrees to $5 \times 10^{-4}$ at 1 kV.
-The difference is not numerical, since it is $5 \times 10^{-5}$ at 100 V and $5 \times 10^{-3}$ at 10 kV, proportional to the voltage, because `em-ray-tracer` is relativistis, while the Scherzer integral is not.
+The difference is not numerical, since it is $5 \times 10^{-5}$ at 100 V and $5 \times 10^{-3}$ at 10 kV, proportional to the voltage, because `em-ray-tracer` is relativistic, while the Scherzer integral is not.
 
 Both coefficients fall as the lenses get stronger, in part because a stronger lens forms its image closer to its center, where the field acts on a narrower beam.
 For the Glaser lens near $k^2 = 2$, the image-side $C_s$ is about $0.4a$, which is the right order of magnitude for an uncorrected objective lens, with a half-width of a few millimeters and a $C_s$ of about a millimeter.
@@ -169,10 +167,24 @@ For the Glaser lens near $k^2 = 2$, the image-side $C_s$ is about $0.4a$, which 
 ## Scherzer's Theorem
 
 In @eq_cs_magnetic, the term in $BB''$ can be negative, which suggests looking for a field profile that makes $C_s$ vanish, but Scherzer showed that no such profile exists {cite:p}`10.1007/BF01349606`.
-After further integrations by parts, the integrands of @eq_cs_magnetic and @eq_cs_electrostatic can be written as sums of squares, so they are positive for every field.
-The same holds for the chromatic aberration coefficient below.
+For the magnetic integral, let's write $\beta = qB^2/4$, the coefficient of the paraxial equation $h'' + \beta h = 0$.
+Since $\beta'' = q(B'^2 + BB'')/2$, the term in $BB''$ is $-(\beta''/4)\, h^4 + (q/8)\, B'^2 h^4$.
+Integrating $-(\beta''/4)\, h^4$ by parts turns it into $\beta' h^3 h'$, with no boundary terms, because $\beta' = 0$ outside the field and $h = 0$ at the object and at the image.
+The integrand of @eq_cs_magnetic is then
 
-<!-- TODO: We should probably show Scherzer's sum of squres form. -->
+$$
+\frac{h'^4}{2} + \beta h^2 h'^2 + \beta' h^3 h' + \frac{q}{8} B'^2 h^4 + \frac{\beta^2 h^4}{2},
+$$
+
+and since $\beta' = qBB'/2$, its terms group into two squares:
+
+:::{math}
+:label: eq_cs_squares
+C_{s,o} = \int_{z_o}^{z_i} \left[\frac{1}{2}\left(h'^2 - \frac{qB^2}{4}\, h^2\right)^2 + \frac{q}{8}\left(\frac{d}{dz}\big(B h^2\big)\right)^2\right] dz.
+:::
+
+Both squares are positive, and the first cannot vanish everywhere, because $h'^2 = 1$ and $h = 0$ at the object, so $C_s > 0$ for every magnetic field.
+The integrand of @eq_cs_electrostatic can be written as a sum of squares in the same way, and those of the chromatic aberration coefficients below are positive as they stand.
 
 > **Scherzer's theorem:** A lens that is rotationally symmetric, static, free of space charge, and forms a real image always has positive spherical and chromatic aberration.
 
@@ -213,7 +225,8 @@ Referred to the image-side angle, $C_{c,i} = M^2 C_{c,o}$.
 
 > Chromatic aberration grows linearly with the angle and relative energy spread, while spherical aberration grows with the cube of the angle, so at small angles chromatic aberration limits low-voltage microscopes, where $\Delta E/E$ is large.
 
-Here the notebook traces one ray through the same lens at two beam voltages, $V(1 \pm \delta)$, and compares the separation at the image with @eq_cc_magnetic and @eq_cc_electrostatic, which agree with it to within $5 \times 10^{-5}$.
+`em-ray-tracer` describes the energy of each ray by the relative deviation $\delta = \Delta E/E$, the last column of its state, and a ray with $\delta \neq 0$ is traced through the potential $\varphi + \delta\,\Phi_0$.
+The notebook traces two rays with $\delta = \pm 10^{-5}$ through the same lens, and compares their separation at the image with @eq_cc_magnetic and @eq_cc_electrostatic, which agree with it to within $5 \times 10^{-5}$.
 For the Glaser lens near $k^2 = 2$, $C_{c,i} \approx 0.66a$, comparable to $C_{s,i}$, as for real objective lenses.
 
 ## Fitting with `em-ray-tracer`
@@ -233,8 +246,20 @@ Cs_image = abs(M) ** 3 * C30            # or coefficients.rescaled(slope_scale=1
 ```
 
 The integrals in @eq_cs_magnetic and @eq_cs_electrostatic need only the paraxial axial ray $h$, which we get from `ODESolver.paraxial` as in [W04](#fundamental-rays), and the axial field derivatives from `lens.axial_derivative(n, z)`.
+For magnetic lenses, `em_ray_tracer.theory.cs_integral` evaluates @eq_cs_magnetic for an axial field given as a function, and integrates the axial ray together with it:
 
-<!-- TODO: we now have an em_ray_tracer.theory module with some of these integrals right? Perhaps worth pointing out? Do we have a module that accepts the fundamental rays and computes coefficients from integrals? Perhaps worth adding if not? -->
+```{code} python
+from em_ray_tracer.theory import cs_integral
+
+def field(n, z):   # the n-th derivative of B on the axis, as the lens traces it
+    with torch.no_grad():
+        return float(lens.axial_derivative(n, torch.as_tensor(z, dtype=torch.float64))["magnetic"])
+
+cs = cs_integral(field, voltage=200e3, z_obj=z_object, z_max=20 * a)
+cs["Cs_object"], cs["Cs_image"], cs["M"], cs["z_img"]
+```
+
+`em-ray-tracer` has no such function for electrostatic lenses or for $C_c$, so the notebook evaluates those integrals itself.
 
 :::{tip} Notebook
 The figures on this page are made in [](../notebooks/w05-spherical-aberration.ipynb).

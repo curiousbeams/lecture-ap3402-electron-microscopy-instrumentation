@@ -108,3 +108,7 @@ Neither corrector changes $C_c$, and correcting it needs elements whose focusing
 Such correctors exist, but they are rarer and more complicated than spherical-aberration correctors.
 
 > Combinations of multipoles can correct what round lenses cannot, and a pair of thick hexapoles, separated by a $-1$ transfer, leaves only a round, negative spherical aberration that cancels the objective's.
+
+:::{tip} Notebook
+The figure on this page is made in [](../notebooks/w10-correctors.ipynb).
+:::

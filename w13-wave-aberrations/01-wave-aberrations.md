@@ -135,7 +135,7 @@ For imaging, the core makes the resolution and the halo adds a background, so a 
 (rays-and-waves)=
 ## Rays and Waves
 
-@eq_ray_from_wavefront also tells us where the rays of the same lens land.
+With @eq_ray_from_wavefront, we can also find where the rays of the same lens land.
 @fig_w13_rays_waves compares the current inside a circle for the wave and for rays from the same $\chi$, at the same focus.
 For a small aperture the rays all land within about a tenth of $d_0$, while the wave is the Airy disc, so the ray picture does not describe the probe.
 Near the best aperture they come close but miss the sharp core, with 0.58 against $0.45\, d_0$.

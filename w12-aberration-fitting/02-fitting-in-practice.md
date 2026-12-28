@@ -63,7 +63,7 @@ Through the factors of @table_aberration_names, those 7 agree with the `round_le
 
 **Truncation.**
 @fig_w12_leakage fits an on-axis cone at the Gaussian image with third- and fifth-order bases, as the aperture opens.
-The third-order fit drifts, and at 14 mrad its $C_{30}$ is 1.9 % too large and it reports a defocus of $-5.2$ µm, while the fifth-order fit keeps $C_{30}$ constant to $2\times10^{-4}$ and its defocus below 30 nm.
+The third-order fit drifts, and at 14 mrad its $C_{30}$ is 1.9 % too large and its defocus is $-5.2$ µm, while the fifth-order fit keeps $C_{30}$ constant to $2\times10^{-4}$ and its defocus below 30 nm.
 The fifth-order spherical aberration has leaked into the terms that were fitted.
 The error bars of the third-order fit stay about 20 times smaller than the bias, so the spurious defocus looks significant at 19 uncertainties.
 

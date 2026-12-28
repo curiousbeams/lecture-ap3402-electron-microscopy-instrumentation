@@ -33,7 +33,7 @@ The first is @eq_deflector_angle with the relativistic correction, and the secon
 Electrostatic deflection weakens in proportion to the beam energy, magnetic deflection only with its square root.
 Fast scanning at low energies is therefore usually done electrostatically, and deflection at high energies magnetically.
 
-Both kinds deflect slower electrons more, and for a relative energy deviation $\delta = \Delta U/U$, the deflection changes by $-\delta\,\alpha$ for an electrostatic deflector and by $-\delta\,\alpha/2$ for a magnetic one, at low energies.
+Both kinds deflect slower electrons more, and for a relative energy deviation $\delta = \Delta E/E$, the deflection changes by $-\delta\,\alpha$ for an electrostatic deflector and by $-\delta\,\alpha/2$ for a magnetic one, at low energies.
 A deflected beam with an energy spread is therefore smeared out along the deflection.
 A [Wien filter](wiki:Wien_filter) puts both fields in the same place, set so that their deflections cancel at the nominal energy.
 Their dispersions do not cancel, so the filter disperses the beam by energy while letting the nominal energy through undeflected.
@@ -98,3 +98,7 @@ On a microscope, the operator does the same by eye, adjusting the two stigmator 
 Astigmatism can also be measured from the image, and then corrected automatically ([](#ronchigram-measurement)).
 
 > A deflector tilts the beam, and a pair of them sets the point about which it tilts, while a stigmator is a quadrupole of adjustable strength and orientation that cancels the astigmatism of an imperfect lens.
+
+:::{tip} Notebook
+The figures on this page are made in [](../notebooks/w10-deflectors-stigmators.ipynb).
+:::

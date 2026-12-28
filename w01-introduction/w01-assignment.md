@@ -17,29 +17,25 @@ Start from the [starter notebook](../notebooks/w01-assignment-starter.ipynb), an
 ::::{exercise} The electron wavelength
 :label: ex_w01_wavelength
 
-1. Starting from $E^2 = p^2c^2 + m^2c^4$ with $E = mc^2 + e\Phi_0$, derive @eq_wavelength.
-2. Show that $\lambda \approx 1.226\ \text{nm} / \sqrt{\hat\Phi_0 / \text{V}}$.
-3. Compute the relative error of the non-relativistic wavelength at 30, 200, and 300 kV.
-4. How long does an electron at 300 kV take to travel down a 2 m column? Compare this with the time between successive electrons in a beam of 1 nA.
+1. Starting from $E^2 = p^2c^2 + m^2c^4$ with $E = mc^2 + e\Phi_0$, derive @eq_wavelength, and show that $\lambda \approx 1.226\ \text{nm} / \sqrt{\hat\Phi_0 / \text{V}}$.
+2. Compute the relative error of the non-relativistic wavelength at 30, 200, and 300 kV.
+3. How long does a 300 kV electron take to travel down a 2 m column? Compare this with the time between electrons in a 1 nA beam.
 ::::
 
 ::::{exercise} Imaging time in an SEM
 :label: ex_w01_dwell
 
-An SEM images a feature that changes the secondary-electron signal by 10%.
-For a secondary electron yield of 0.25, i.e. on average 0.25 secondary electrons are detected per incident electron, answer the following:
+An SEM images a feature that changes the secondary-electron signal by 10%, and 0.25 secondary electrons are detected per incident electron.
 
-1. A feature is visible when its contrast exceeds five times the noise, and the noise in a pixel that detects $N$ electrons is $\sqrt{N}$. How many electrons must be detected per pixel, and how many must arrive?
-2. What is the dwell time at a probe current of 100 pA, and how long does a 1024 × 1024 image take?
-3. What probe current would you need to image an area of (100 µm)² at 1 nm per pixel in one hour?
-4. Give two reasons why increasing the probe current of a single beam makes it harder to keep the probe small. How does a multi-beam SEM get around this?
+1. The feature is visible when its contrast exceeds five times the noise $\sqrt{N}$ of a pixel that detects $N$ electrons. How many electrons must arrive per pixel?
+2. What is the dwell time at 100 pA, and how long does a 1024 × 1024 image take? Which current would image (100 µm)² at 1 nm per pixel in one hour?
+3. Why is a small probe harder to keep at a larger current, and how does a multi-beam SEM get around this?
 ::::
 
 ::::{exercise} Microscopes and their limits
 :label: ex_w01_limits
 
-1. Describe how a TEM, an SEM, and a STEM form an image: how the specimen is illuminated, which electrons are detected, and whether the pixels are recorded all at once or one probe position at a time. Which of the three can image a bulk specimen, and why?
-2. Use @eq_abbe with $n = 1$ to estimate the semi-angle at which a 200 kV electron microscope would resolve 0.2 nm. Explain why electron lenses are used at such small angles, while the objective of a light microscope accepts light at up to about 1 rad.
-3. In @fig_w01_probe_size, identify the contribution that limits the probe at small semi-angles and those that limit it at large semi-angles. Explain, from how each contribution scales with $\alpha$, why there is an optimum angle.
-4. At the optimum of @fig_w01_probe_size, chromatic aberration is larger than spherical aberration. Would you expect the same at 30 kV, with the same lenses and source? Answer from how the contributions scale with the beam energy and with $\alpha$, without computing the curves.
+1. How do a TEM, an SEM, and a STEM illuminate the specimen and record an image? Which of them can image a bulk specimen, and why?
+2. Use @eq_abbe with $n = 1$ to estimate the semi-angle at which a 200 kV microscope resolves 0.2 nm, and explain why electron lenses work at such small angles.
+3. In @fig_w01_probe_size, which contributions limit the probe at small and at large semi-angles, and why is there an optimum? Would chromatic aberration still dominate at 30 kV?
 ::::

@@ -142,5 +142,5 @@ Their design also respects the other constraints of MEMS fabrication: electrode 
 > In a MEMS design, assembly limits the precision, and a design that corrects the errors it can and is insensitive to the rest relaxes micrometer tolerances to tens of micrometers.
 
 :::{tip} Notebook
-The figures and numbers on this page are made in [](../notebooks/w15-mems-optics.ipynb), and the dipole field of a moved electrode by `RingBEM.shift_dipole` in the [course solvers](#appendix-lens-solvers).
+The figures and numbers on this page are made in [](../notebooks/w15-tolerances.ipynb), and the dipole field of a moved electrode by `RingBEM.shift_dipole` in the [course solvers](#appendix-lens-solvers).
 :::

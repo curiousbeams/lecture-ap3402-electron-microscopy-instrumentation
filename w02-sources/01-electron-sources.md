@@ -95,7 +95,7 @@ Only two effects change it: Coulomb interactions between electrons ([W08](#two-e
 (probe-current)=
 ### Current in a Probe
 
-Conservation of brightness tells us how much current a source can put into a probe of diameter $d$ formed with a semi-angle $\alpha$.
+Conservation of brightness sets how much current a source can put into a probe of diameter $d$ formed with a semi-angle $\alpha$.
 With $A = \pi d^2/4$ and $\Omega = \pi\alpha^2$,
 
 :::{math}

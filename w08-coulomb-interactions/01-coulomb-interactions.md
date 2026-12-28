@@ -165,5 +165,5 @@ The dots are simulations, the lines on the left the estimates of @eq_td_holtsmar
 > The estimates show that a higher beam energy, a shorter segment, and a wider beam all reduce the interactions, and a simulation gives the numbers.
 
 :::{tip} Notebook
-The figures on this page and the next are made in [](../notebooks/w08-coulomb-interactions.ipynb).
+The figures on this page are made in [](../notebooks/w08-coulomb-interactions.ipynb).
 :::

@@ -86,7 +86,7 @@ R_c = \frac{V_m}{1.5\,E_\mathrm{max}}
 (for our gap $g = 1.5R$) can only be used with a beam voltage proportional to its size.
 For the accelerating lens at 1 kV, $V_m$ = 1.94 kV and $R_c$ = 130 µm.
 
-To see what this does to the probe of a microcolumn, let's put the scaled lens into the [probe model](#barth-kruit), with 10 pA from a Schottky source ($B_r = 10^8~\mathrm{A\,m^{-2}\,sr^{-1}\,V^{-1}}$, $\Delta U$ = 0.5 eV FW50), $C_s$ and $C_c$ from @table_einzel_scaling scaled to each bore, and the best half-angle at each size, as in @fig_w15_microcolumn.
+To see what this does to the probe of a microcolumn, let's put the scaled lens into the [probe model](#barth-kruit), with 10 pA from a Schottky source ($B_r = 10^8~\mathrm{A\,m^{-2}\,sr^{-1}\,V^{-1}}$, $\Delta E$ = 0.5 eV FW50), $C_s$ and $C_c$ from @table_einzel_scaling scaled to each bore, and the best half-angle at each size, as in @fig_w15_microcolumn.
 
 :::{figure} #fig-w15-microcolumn
 :label: fig_w15_microcolumn
@@ -96,7 +96,7 @@ Right: the four [contributions](#probe-contributions) with the field limit.
 
 At 1 kV and above $R_c$, the probe is a balance of diffraction and chromatic aberration, as for any low-voltage column in [W07](#id-curves).
 The chromatic contribution is proportional to $C_c\alpha$ and diffraction to $1/\alpha$, so the best probe goes as $\sqrt{C_c} \propto \sqrt{R}$, and a lens ten times smaller gives a probe about three times smaller, 15.7 nm at $R$ = 2 mm and 5.0 nm at 200 µm.
-Below $R_c$ the voltage must fall with $R$, so $\Delta U/V$ grows as $1/R$, which cancels the gain in $C_c$, and diffraction grows as the wavelength does, as $1/\sqrt{V}$.
+Below $R_c$ the voltage must fall with $R$, so $\Delta E/eV$ grows as $1/R$, which cancels the gain in $C_c$, and diffraction grows as the wavelength does, as $1/\sqrt{V}$.
 The probe grows again, to 6.4 nm at $R$ = 20 µm, where the beam voltage is only 154 V.
 The best microcolumn sits at the [breakdown](wiki:Electrical_breakdown) limit, here at $R \approx 130$ µm with a 4.1 nm probe, and its working distance is then only 0.5 mm.
 
@@ -151,5 +151,5 @@ At higher beam voltages, $NI$ grows as $\sqrt{\Phi_0}$, and the current densitie
 > An electrostatic lens can be shrunk at fixed voltages, but a magnetic lens needs the same excitation at every size while the space for its coil shrinks as the square of its size, which is why micro- and MEMS optics is electrostatic.
 
 :::{tip} Notebook
-The figures and numbers on this page and the next are made in [](../notebooks/w15-mems-optics.ipynb).
+The figures and numbers on this page are made in [](../notebooks/w15-mems-optics.ipynb).
 :::

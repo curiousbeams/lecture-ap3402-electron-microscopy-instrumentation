@@ -222,5 +222,5 @@ Here `w` is the position $x + iy$ of each ray as a complex number, not the facto
 For @fig_w05_traces, `Rays.from_state` launches rays at five angles on either side of the axis instead, and `record=True` keeps their state at every step in `trace.trajectory`, which the notebook turns into the Larmor frame with @eq_larmor_angle_preview.
 
 :::{tip} Notebook
-The figures on this page and the next are made in [](../notebooks/w05-spherical-aberration.ipynb).
+The figures on this page are made in [](../notebooks/w05-non-paraxial-rays.ipynb).
 :::

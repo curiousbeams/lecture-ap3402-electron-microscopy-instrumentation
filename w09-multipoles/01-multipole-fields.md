@@ -153,7 +153,7 @@ The widget drives a set of electrodes in this way and shows the equipotentials, 
 
 :::{tip} Things to try
 1. Make a dipole with two electrodes, then with six and with eight. Which harmonic comes first, and how strong is it at the edge of a beam that fills half the bore?
-2. Ask four electrodes for a hexapole. What do you get, and why?
+2. Make a hexapole with four electrodes. What do you get, and why?
 3. Make a quadrupole with four electrodes and widen the beam to 0.9 of the bore. Where does the distortion of the beam come from? Compare with twelve electrodes.
 4. Turn a quadrupole on four electrodes by 45°, then on eight. Why do stigmators have eight poles?
 5. On eight electrodes, add a quadrupole to a dipole. Which harmonics does each of them bring?

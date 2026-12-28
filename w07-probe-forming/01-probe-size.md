@@ -6,9 +6,10 @@ numbering:
   enumerator: W07.%s
 ---
 
-Scanning electron microscopes, scanning transmission electron microscopes, electron-beam lithography systems, and focused-beam deposition tools all focus the electrons from a source into a small spot on a target, the probe, and two numbers describe how well they do it, the size of the probe and the current in it.
+SEMs, STEMs, electron-beam lithography (EBL) systems, and focused electron-beam induced deposition (FEBID) tools all focus the electrons from a source into a small spot on a target, the probe. 
+The size of this probe and the current in it control the performance of these tools.
 The probe size depends on the brightness and energy spread of the source ([W02](#w02-electron-sources)), the demagnification of the lens system ([W04](#transfer-matrix)), and the aberrations of the final lens ([W05](#w05-spherical-aberration) and [W06](#w06-lens-properties)).
-This page works out how they combine into a probe size, and the [next page](#w07-probe-current) how much current a probe of a given size can carry.
+This page works out how they combine into an effective probe size, and the [next page](#w07-probe-current) how much current a probe of a given size can carry.
 
 :::{admonition} Learning objectives
 :class: tip
@@ -24,14 +25,14 @@ By the end of this page, you should be able to:
 (probe-column)=
 ## A Probe-Forming Column
 
-A probe-forming column has three parts.
+A probe-forming column has three main parts.
 
-- **The source**, with its reduced brightness $B_r$, the size $d_v$ of its virtual source, and the energy spread $\Delta U$ of its electrons.
-- **The condenser lenses**, which image the source onto the target with a magnification $M$, usually much smaller than one. Changing their strength changes $M$ and, at a fixed angle, the current.
-- **The final lens**, the objective, with an aperture that limits the half-angle $\alpha$ of the beam at the target. Its aberration coefficients $C_s$ and $C_c$, referred to the target side, set the blur.
+- **The source**, with its reduced brightness $B_r$, virtual source size $d_v$, and the energy spread $\Delta E$ of its electrons.
+- **The condenser lenses**, which image the source onto the target with a magnification $M$. Changing their strength changes $M$ and, at a fixed angle, the current.
+- **The final objective lens**, with an aperture that limits the half-angle $\alpha$ of the beam at the target. Its aberration coefficients $C_s$ and $C_c$, referred to the target side, set the blur.
 
 In the [electron-column widget](#microscope-types) we can build such a column and follow the rays through it.
-Here we only need the three properties of the source, $M$ and $\alpha$, and the two coefficients.
+Here we only need the properties of the source, $M$ and $\alpha$, and the $C_s$ and $C_c$ coefficients.
 
 (fw50)=
 ## Definitions of Probe Size
@@ -48,7 +49,7 @@ The probe is the image of the source, blurred by diffraction and by the aberrati
 
 **The source image.**
 The source is imaged with magnification $M$ to a size $d_I = M d_v$.
-Rather than tracking $M$, we can use the conservation of brightness, by which, from @eq_probe_current, a probe of diameter $d_I$ and half-angle $\alpha$ carries the current $I = (\pi^2/4) B_r \hat\Phi d_I^2\alpha^2$, so
+Rather than tracking $M$, we can use the conservation of brightness, by which a probe of diameter $d_I$ and half-angle $\alpha$ carries the current $I = (\pi^2/4) B_r \hat\Phi d_I^2\alpha^2$ @eq_probe_current, so
 
 :::{math}
 :label: eq_source_image
@@ -56,7 +57,7 @@ d_I = \frac{2}{\pi}\sqrt{\frac{I}{B_r\hat\Phi}}\,\frac{1}{\alpha},
 :::
 
 with $\hat\Phi$ the relativistic beam potential at the target.
-At a given current, a larger angle allows a smaller source image, and this is the only contribution that carries current, while the others only blur.
+At a given current, a larger angle allows a smaller source image, and this is the only contribution that involves current.
 
 **Diffraction.**
 An aperture of half-angle $\alpha$ focuses a wave into an [Airy pattern](wiki:Airy_disk).
@@ -68,8 +69,8 @@ d_A = 0.54\,\frac{\lambda}{\alpha}.
 :::
 
 **Spherical aberration.**
-In [W05](#through-focus) we found that the narrowest cross-section of a spherically aberrated bundle, the disc of least confusion, has a diameter of $0.5\, C_s\alpha^3$, set by the outermost rays.
-Half of the current fits into a much smaller circle, at a slightly different focus:
+In [W05](#through-focus) we found that the narrowest cross-section of a spherically aberrated bundle, the disk of least confusion, has a diameter of $0.5\, C_s\alpha^3$, set by the outermost rays.
+Half of the current fits into a much smaller circle:
 
 :::{math}
 :label: eq_spherical_fw50
@@ -77,20 +78,20 @@ d_S = 0.18\, C_s\alpha^3.
 :::
 
 **Chromatic aberration.**
-Electrons with less energy are focused closer to the lens, and for an energy distribution whose FW50 width is $\Delta U$, at beam energy $U = eV$,
+Electrons with less energy are focused closer to the lens, and for an energy distribution whose FW50 width is $\Delta E$, at beam energy $E = eV$,
 
 :::{math}
 :label: eq_chromatic_fw50
-d_C = 0.6\, C_c\, \frac{\Delta U}{U}\, \alpha.
+d_C = 0.6\, C_c\, \frac{\Delta E}{E}\, \alpha.
 :::
 
-For a Gaussian energy distribution, the FWHM is 1.75 times its FW50, and the prefactor becomes 0.34 if $\Delta U$ is the FWHM.
-At high voltage, $\Delta U/U$ should be read as $\Delta\hat\Phi/\hat\Phi$, which is slightly larger ([W05](#chromatic-aberration)).
+For a Gaussian energy distribution, the FWHM is 1.75 times its FW50, and the prefactor becomes 0.34 if $\Delta E$ is the FWHM.
+At high voltage, $\Delta E/E$ should be read as $\Delta\hat\Phi/\hat\Phi = \kappa\,\Delta E/E$, which is slightly larger ([W05](#chromatic-aberration)).
 
 The prefactors 0.18 and 0.6 come from the ray picture, so we can check them with `em-ray-tracer`.
 @fig_w07_fw50_trace shows a cone of rays, filled uniformly so that every ray carries the same current, focused by a Glaser lens.
-For spherical aberration, the smallest FW50 is $0.177\, C_s\alpha^3$, found $0.375\, C_s\alpha^2$ before the Gaussian image, while the full width of the bundle is smallest, $0.50\, C_s\alpha^3$, at $0.75\, C_s\alpha^2$, the [disc of least confusion](#through-focus).
-For chromatic aberration with a Gaussian energy spread, the smallest FW50 is $0.586\, C_c\alpha\,\Delta U/U$.
+For spherical aberration, the smallest FW50 is $0.177\, C_s\alpha^3$, found $0.375\, C_s\alpha^2$ before the Gaussian image, while the full width of the bundle is smallest, $0.50\, C_s\alpha^3$, at $0.75\, C_s\alpha^2$, the [disk of least confusion](#through-focus).
+For chromatic aberration with a Gaussian energy spread, the smallest FW50 is $0.600\, C_c\alpha\,\Delta E/E$.
 
 :::{figure} #fig-w07-fw50-trace
 :label: fig_w07_fw50_trace
@@ -100,11 +101,15 @@ Right: chromatic aberration only, for a Gaussian energy distribution.
 The dotted lines are 0.18, 0.5, and 0.6.
 :::
 
+The corners in the left panel are not a sampling artifact, since the traced FW50 matches that of an ideal uniformly filled cone, $r = C_s\alpha^3(\rho^3 + D\rho)$, to within $5\times10^{-4}\, C_s\alpha^3$, with $\rho$ the fraction of the aperture angle and $D$ the defocus in units of $C_s\alpha^2$.
+The full width has its corner where the outermost ray and the caustic set the same radius, at the disk of least confusion, and the FW50 has corners where the circle that holds half of the current passes through the outermost ray, at $-0.81\, C_s\alpha^2$, and through the caustic, at its minimum.
+Diffraction rounds these corners in a real probe.
+
 (barth-kruit)=
 ## Adding the Contributions
 
 If all four distributions were Gaussian, their FW50 diameters would add in quadrature, but they are not, and there is no exact rule.
-Barth and Kruit (*Optik* **101**, 101, 1996) computed the probe properly, including the wave optics of diffraction and spherical aberration at the best focus, the convolution with the source image, and the spread over energies, for a wide range of parameters.
+Barth and Kruit (*Optik* **101**, 101, 1996) computed the probe size including the wave optics of diffraction and spherical aberration at the best focus, the convolution with the source image, and the spread over energies, for a wide range of parameters.
 The rule that fits their results best is
 
 :::{math}
@@ -126,10 +131,10 @@ This is typical, since at the best angle the contributions that fall with $\alph
 
 :::{figure} #fig-w07-contributions
 :label: fig_w07_contributions
-FW50 contributions to the size of a 50 pA probe in a 30 kV SEM ($B_r = 10^8~\mathrm{A\,m^{-2}\,sr^{-1}\,V^{-1}}$, $\Delta U$ = 0.5 eV, $C_s = C_c$ = 5 mm), and their sum by @eq_barth_kruit, against the half-angle at the probe.
+FW50 contributions to the size of a 50 pA probe in a 30 kV SEM ($B_r = 10^8~\mathrm{A\,m^{-2}\,sr^{-1}\,V^{-1}}$, $\Delta E$ = 0.5 eV, $C_s = C_c$ = 5 mm), and their sum by @eq_barth_kruit, against the half-angle at the probe.
 :::
 
-The aperture that sets $\alpha$ is a piece of metal with a fixed hole, so in practice $\alpha$ can only take a few values.
+The physical aperture that sets $\alpha$ has fixed sizes, so in practice $\alpha$ can only take a few values.
 Changing the current at a fixed angle means changing the condenser lenses, and so $M$.
 
 (probe-widget)=

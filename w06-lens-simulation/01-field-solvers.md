@@ -6,9 +6,10 @@ numbering:
   enumerator: W06.%s
 ---
 
-Up to now our lenses have been either analytic models, such as the Glaser and Schiske fields, or fields computed by the solvers in `lens_solvers.py`, which we used without looking inside.
-Real lenses are designed the other way around, in a loop in which we propose a geometry of electrodes or pole pieces, compute its field, trace rays through it, and change the geometry until the lens meets its specifications.
-On this page we build the field solvers and test their accuracy, and on the [next page](#w06-lens-properties) we turn computed fields into focal lengths and aberration coefficients.
+Up to now our lenses have been either analytic models, such as the Glaser and Schiske fields, or fields computed by the solvers in `lens_solvers.py`, which we used without explaining.
+Real lenses are often designed iteratively as follows: we propose a geometry of electrodes or pole pieces, compute its field, trace rays through it, and change the geometry until the lens meets its specifications.
+On this page we develop simple versions of the field solvers used in practice and test their accuracy.
+On the [next page](#w06-lens-properties) we turn these computed fields into focal lengths and aberration coefficients.
 
 :::{admonition} Learning objectives
 :class: tip
@@ -24,14 +25,12 @@ By the end of this page, you should be able to:
 (simulation-workflow)=
 ## The Simulation Workflow
 
-A lens simulation has four steps.
+A lens simulation has four main steps.
 
 1. **Geometry.** The shapes of the electrodes or pole pieces, and their voltages or excitations.
-2. **Field.** The potential in the space around them, or at least on the axis, together with enough of its derivatives.
+2. **Field.** The potential in the space around them, together with its derivatives.
 3. **Paraxial rays.** The two fundamental rays, and from them the focal length, the image position, and the magnification ([W04](#fundamental-rays)).
 4. **Aberrations.** Either from integrals over the paraxial rays ([W05](#cs-integrals)) or by tracing non-paraxial rays and fitting.
-
-We have done steps 3 and 4, and this page is about step 2, where most of the numerical error comes from.
 
 (three-methods)=
 ## Methods for Solving Laplace's Equation
@@ -39,13 +38,21 @@ We have done steps 3 and 4, and this page is about step 2, where most of the num
 In the space between the electrodes, the potential satisfies Laplace's equation, and the electrodes fix its value on their surfaces.
 There are three common ways to solve this problem numerically.
 
-- **[Finite differences](wiki:Finite_difference_method) (FD).** Cover space with a regular grid and replace the derivatives in Laplace's equation by differences between neighboring nodes. Each node's potential becomes a weighted average of its neighbors'. The method is simple and fast, but a uniform grid cannot be fine where the geometry is small and coarse where nothing happens.
-- **[Finite elements](wiki:Finite_element_method) (FEM).** Divide space into small elements, typically triangles, that can be tiny between the pole pieces and large far away. The potential minimizes the field energy $\tfrac{1}{2}\int \varepsilon\, \nabla\Phi\cdot\nabla\Phi\, dV$. Because the energy contains the permittivity or permeability of the material, the method also handles iron of finite, field-dependent permeability, which makes it the standard tool for magnetic lenses.
-- **[Boundary elements](wiki:Boundary_element_method) (BEM)**, also called the charge density method. Place unknown charges on the electrode surfaces and choose them so that every electrode is at its voltage. The potential anywhere then follows from Coulomb's law. There is no grid in space, and the potential is smooth everywhere, without jumps from one mesh cell to the next.
+- **[Finite differences](wiki:Finite_difference_method) (FD).** 
+    Tile space with a regular grid and compute the derivatives in Laplace's equation by differences between neighboring nodes. 
+    Each node's potential becomes a weighted average of its neighbors'. 
+    The method is simple and fast, but a uniform grid struggles to tile real lens geometries.
+- **[Finite elements](wiki:Finite_element_method) (FEM).** 
+    Divide space into small elements, and solve for the potential that minimizes the field energy $\tfrac{1}{2}\int \varepsilon\, \nabla\Phi\cdot\nabla\Phi\, dV$. 
+    Because the energy contains material properties, the method also handles iron of finite, field-dependent permeability, which makes it the standard tool for magnetic lenses.
+- **[Boundary elements](wiki:Boundary_element_method) (BEM)**, also called the charge density method.
+    Place unknown charges on the electrode surfaces and choose them so that every electrode is at its voltage. 
+    The potential anywhere then follows from Coulomb's law. 
+    There is no grid or mesh, and the potential and its derivatives are smooth everywhere.
 
 For round lenses, all three are used in the two dimensions $(r, z)$.
 A three-dimensional calculation with the same computer resources is far less accurate, and electron optics needs fields accurate enough to place electrons in the image to within a fraction of a nanometer after centimeters of travel.
-We implement the first and the last, both short enough to read in full in the [solver source](#appendix-lens-solvers).
+For pedagogical purposes, we implement simple FD and BEM solvers, both short enough to read in full in the [solver source](#appendix-lens-solvers).
 
 (finite-differences)=
 ## Finite Differences
@@ -73,9 +80,22 @@ On the axis, $i = 0$, the term $(1/r)\,\partial\Phi/\partial r$ becomes $\partia
 :::
 
 Nodes inside an electrode, and on the outer edges of the box, have a fixed potential.
-Writing @eq_fd_stencil or @eq_fd_axis for every free node gives one sparse linear system, which `FDGrid.solve` hands to a sparse direct solver.
+Writing @eq_fd_stencil or @eq_fd_axis for every free node gives one sparse linear system, which `FDGrid.solve` solves with a sparse direct solver.
+
+:::{note} Direct solve or iteration
+:class: dropdown
 Older programs, and the course reader's appendix, instead sweep the grid repeatedly, replacing each node by the weighted average of its neighbors until nothing changes.
 Both give the same answer, but the direct solve is exact to rounding error, while the iteration stops at a tolerance.
+:::
+
+On this page we solve the einzel lens of [W03](#fem-fields), shown in @fig_w06_geometry: three plates with a bore of radius 2 mm, 1 mm thick and 3 mm apart, the middle one at −8 kV, inside a grounded box.
+
+:::{figure} #fig-w06-geometry
+:label: fig_w06_geometry
+The einzel lens of [W03](#fem-fields) in the $(r, z)$ half-plane.
+Left: three plates (gray) inside a grounded box (dashed), which is the edge of the finite-difference grid and the can of the boundary-element model.
+Right: equipotentials near the plates, every 500 V, from the boundary-element solution.
+:::
 
 ```{code} python
 from lens_solvers import FDGrid
@@ -89,17 +109,6 @@ phi = grid.solve()                                    # potential at every node
 axial = grid.axial_potential()                        # phi(r = 0, z) at grid.z
 ```
 
-The [two-tube lens](#classic-geometries) is one of the few geometries with an exact solution, so it is our test case.
-The left panel of @fig_w06_convergence shows that the error of the axial potential falls as $h^2$, as a central-difference scheme should.
-Halving the grid spacing makes the answer four times more accurate and the system four times larger.
-
-:::{figure} #fig-w06-convergence
-:label: fig_w06_convergence
-Error of the two solvers against the exact potential of two tubes of radius $R$ at 0 V and 1000 V, on the axis from $0.2R$ to $2.5R$ from the junction.
-Left: finite differences, against nodes per tube radius.
-Right: boundary elements, against panels per tube, for the potential and its fourth derivative.
-:::
-
 (boundary-elements)=
 ## Boundary Elements
 
@@ -109,15 +118,20 @@ A ring of radius $a$ at height $z'$ carrying charge $q$ produces the potential
 
 :::{math}
 :label: eq_ring_potential
-\Phi(r, z) = \frac{q}{4\pi\varepsilon_0}\, \frac{2}{\pi}\, \frac{K(m)}{\sqrt{(r + a)^2 + (z - z')^2}},
-\qquad
-m = \frac{4ar}{(r + a)^2 + (z - z')^2},
+\begin{aligned}
+\Phi(r, z) &= \frac{q}{4\pi\varepsilon_0}\, \frac{2}{\pi}\, \frac{K(m)}{\sqrt{(r + a)^2 + (z - z')^2}}, \\
+m &= \frac{4ar}{(r + a)^2 + (z - z')^2},
+\end{aligned}
 :::
 
 where $K$ is the [complete elliptic integral](wiki:Elliptic_integral) of the first kind.
 Requiring the potential at the midpoint of every panel to equal its electrode's voltage gives a dense linear system $G\boldsymbol{\sigma} = \mathbf{V}$, in which $G_{ij}$ is the potential at the midpoint of panel $i$ due to unit charge density on panel $j$.
+
+:::{note} The diagonal entries
+:class: dropdown
 The diagonal entries need care, because $K(m)$ diverges logarithmically when the point approaches the ring, as it does on the panel itself.
 The solver integrates that logarithm analytically and the rest by Gaussian quadrature.
+:::
 
 On the axis, $m = 0$ and $K = \pi/2$, so the axial potential is a sum of simple terms over the rings $(a_k, z_k)$ of every panel,
 
@@ -137,7 +151,6 @@ Every derivative of @eq_bem_axial is known in closed form,
 
 with $P_n$ the Legendre polynomial of degree $n$.
 So once the charges are known, the derivatives of the axial potential are as accurate as the potential itself.
-The right panel of @fig_w06_convergence shows that both converge at second order in the number of panels.
 
 ```{code} python
 from lens_solvers import RingBEM
@@ -154,6 +167,21 @@ bem.potential(r, z)                                   # Phi(r, z) anywhere
 
 The potential of a set of charges goes to zero at infinity, so every grounded electrode has to be included explicitly, here the can around the lens.
 The finite-difference grid, in contrast, needs a closed box with a boundary condition on every edge.
+
+(solver-tests)=
+## Testing the Solvers
+
+The two-tube [immersion lens](#classic-geometries) is one of the few geometries with an exact solution, so it is our test case.
+@fig_w06_convergence compares both solvers with it.
+The error of the finite-difference potential falls as $h^2$, as a central-difference scheme should, so halving the grid spacing makes the answer four times more accurate and the system four times larger.
+The boundary-element potential and its fourth derivative both converge at second order in the number of panels.
+
+:::{figure} #fig-w06-convergence
+:label: fig_w06_convergence
+Error of the two solvers against the exact potential of two tubes of radius $R$ at 0 V and 1000 V, on the axis from $0.2R$ to $2.5R$ from the junction.
+Left: finite differences, against nodes per tube radius.
+Right: boundary elements, against panels per tube, for the potential and its fourth derivative.
+:::
 
 (derivatives-matter)=
 ## Accuracy of the Derivatives
@@ -177,7 +205,7 @@ The B-spline is the fit that `em-ray-tracer` makes to any sampled field.
 `em-ray-tracer` handles sampled fields by fitting a B-spline to them, which smooths the noise at the cost of some bias where the field changes quickly.
 For the rounded samples in @fig_w06_derivatives, the spline brings the error down to 7%.
 
-> Before trusting an aberration coefficient computed from someone else's field, plot the fourth derivative of the axial potential, because if it is noisy, so is the coefficient.
+> Before trusting aberration coefficients computed from a numerical field, it is good practice to plot the fourth derivative of the axial potential, to see how noisy it is.
 
 (ideal-iron)=
 ## Magnetic Lenses with Ideal Iron
@@ -185,7 +213,8 @@ For the rounded samples in @fig_w06_derivatives, the spline brings the error dow
 In the space between the pole pieces of a magnetic lens there is no current, so the magnetic field is the gradient of a scalar potential, $\mathbf{H} = -\nabla\psi$, and $\psi$ obeys Laplace's equation.
 Ampère's law states that the line integral of $\mathbf{H}$ around the coil equals the current it encloses, $NI$.
 If the iron is ideal, with infinite permeability, $\mathbf{H}$ vanishes inside it, so each pole piece is a surface of constant $\psi$, and the two pole pieces differ by $NI$.
-The magnetic problem is then the electrostatic problem with $\pm NI/2$ in place of the electrode voltages, and the same solvers apply.
+
+The magnetic problem can then be mapped to the electrostatic one with $\pm NI/2$ in place of the electrode voltages, and the same solvers apply.
 The axial field is $B(z) = -\mu_0\, \psi'(z)$.
 
 @fig_w06_magnetic_field shows the result for a lens with a bore of diameter $d = 10$ mm and a gap of $S = 10$ mm between the pole pieces.

@@ -19,14 +19,11 @@ Start from the [starter notebook](../notebooks/w04-assignment-starter.ipynb).
 ::::{exercise} Transfer matrices and the lens equation
 :label: ex_w04_transfer_matrix
 
-For imaging, the height of a ray at the image must depend only on its height at the object, not on its slope.
-Consider a system with transfer matrix
-$M = \begin{pmatrix} A & B \\ C & D \end{pmatrix}$.
+Consider a system with transfer matrix $M = \begin{pmatrix} A & B \\ C & D \end{pmatrix}$.
 
-1. Show that imaging requires $B = 0$, and that the magnification is then $A$.
-2. A classmate argues: "The matrix of a thin lens, $\begin{pmatrix} 1 & 0 \\ -1/f & 1 \end{pmatrix}$, has $A = 1$, so its magnification does not depend on $f$." What is wrong with this argument?
-3. Multiply out the matrix from an object a distance $v$ in front of a thin lens to a plane a distance $b$ behind it, and derive the lens equation @eq_lens_equation and the magnification $M = -b/v$.
-4. Show that $AD - BC = 1$ for any sequence of drifts and thin lenses. What does this mean for the product of the lateral and angular magnifications?
+1. Show that imaging, in which the height at the image does not depend on the slope at the object, requires $B = 0$, with the magnification $A$. Why does $A = 1$ for a thin lens not mean that it images at unit magnification?
+2. Multiply out the matrix from an object a distance $v$ in front of a thin lens to a plane a distance $b$ behind it, and derive the lens equation @eq_lens_equation and $M = -b/v$.
+3. Show that $AD - BC = 1$ for any sequence of drifts and thin lenses. What does this mean for the product of the lateral and angular magnifications?
 ::::
 
 ::::{exercise} Weak lenses and immersion lenses
@@ -45,10 +42,9 @@ $M = \begin{pmatrix} A & B \\ C & D \end{pmatrix}$.
 Use `em-ray-tracer` with two Glaser lenses of $a$ = 2 mm and $k^2 = 0.2$ at 30 kV, with the paraxial solver.
 Overlapping fields are added together.
 
-1. Compute the asymptotic focal length $f$ of a single lens.
-2. Place the second lens a distance $d$ (center to center) behind the first. Find the $d$ for which the doublet is afocal: a ray that enters parallel to the axis leaves parallel to it ($C = 0$). Compare it with the thin-lens answer $d = 2f$ and explain the difference.
-3. Show numerically that, at this separation, the magnification between any object plane and its (asymptotic) image is $-1$, for objects 10, 20, and 40 mm in front of the center of the first lens. Where are the images?
-4. What is the total image rotation? Reverse the field of the second lens ($B_0 \to -B_0$) and repeat. Which result changes, and which would you expect not to? If the focusing changes too, explain why.
+1. Find the center-to-center distance $d$ at which the doublet is afocal ($C = 0$), and compare it with the thin-lens answer $2f$, where $f$ is the asymptotic focal length of one lens.
+2. Show that at this $d$, objects 10, 20, and 40 mm in front of the first lens are imaged with the magnification $-1$. Where are the images?
+3. What is the total image rotation? Reverse the field of the second lens, and explain what changes.
 ::::
 
 ::::{exercise} S/TEM ray diagrams

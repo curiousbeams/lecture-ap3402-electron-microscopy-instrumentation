@@ -138,5 +138,5 @@ The widget draws the pattern of any one term.
 :::
 
 :::{tip} Notebook
-The figures on this page and the next are made in [](../notebooks/w12-fitting.ipynb).
+The figure on this page is made in [](../notebooks/w12-aberration-notation.ipynb).
 :::

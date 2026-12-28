@@ -30,10 +30,9 @@ The plates have a uniform transverse field $E$ between them and none outside.
 ::::{exercise} Higher orders of the near-axis expansion
 :label: ex_w03_expansion
 
-1. Starting from the recursion for $a_n(z)$ in [](#analytical-expansion), write out the expansion of $\Phi(r, z)$ up to $r^8$, and check the coefficient $-1/2304$ of the $r^6$ term.
-2. Derive the expansions of $B_z(r, z)$ and $B_r(r, z)$ in @eq_near_axis_magnetic from the magnetic scalar potential, up to $r^4$ and $r^3$.
-3. For the Glaser field @eq_glaser, compute $B''(0)$, $B^{(4)}(0)$, and $B^{(6)}(0)$. At the lens center and at $r = a/4$, how large are the $r^4$ and $r^6$ terms of $B_z$ relative to the $r^2$ term?
-4. Under what physical conditions is truncating after the $r^2$ term justified?
+1. From the recursion for $a_n(z)$ in [](#analytical-expansion), write out $\Phi(r, z)$ up to $r^8$, and check the coefficient $-1/2304$ of the $r^6$ term.
+2. Derive $B_z(r, z)$ and $B_r(r, z)$ of @eq_near_axis_magnetic from the magnetic scalar potential, up to $r^4$ and $r^3$.
+3. For the Glaser field @eq_glaser at its center, how large are the $r^4$ and $r^6$ terms of $B_z$ at $r = a/4$, relative to the $r^2$ term? When is truncating after $r^2$ justified?
 ::::
 
 ## Coding
@@ -43,10 +42,9 @@ The plates have a uniform transverse field $E$ between them and none outside.
 
 The starter notebook builds the [einzel lens](#fem-fields) of the lecture notes with `lens_solvers.RingBEM`.
 
-1. Plot the directly computed potential $\Phi(r, z)$ and the expansion truncated after $r^2$, $r^4$, and $r^6$, along $z$, at $r$ = 0.25, 0.5, 0.75, and 0.9 of the bore radius.
-2. At what radius does each truncation reach an error of 1% of the middle-electrode voltage?
-3. Does the expansion fail first near the center of the lens, or near the electrodes? Does the failure follow large $r$, or large $|\varphi''(z)|$?
-4. Halve the bore radius and repeat 2. How does the radius of validity scale?
+1. Plot the computed potential $\Phi(r, z)$ and its expansion truncated after $r^2$, $r^4$, and $r^6$, along $z$, at $r$ = 0.25, 0.5, 0.75, and 0.9 of the bore radius.
+2. At what radius does each truncation reach an error of 1% of the middle-electrode voltage? Does it fail first where $r$ is large, or where $|\varphi''|$ is?
+3. Halve the bore radius and repeat part 2. How does the radius of validity scale?
 ::::
 
 ::::{exercise} Magnetic lens scaling and rotation
@@ -54,10 +52,9 @@ The starter notebook builds the [einzel lens](#fem-fields) of the lecture notes 
 
 Use `em-ray-tracer` for this exercise.
 
-1. Show analytically that narrowing the Glaser field at fixed $B_0$ increases its peak curvature $|B''(0)|$, but weakens the lens in the thin-lens limit. Then verify the scaling of $1/f$ with $B_0$ and $a$ numerically with `RoundFieldLens.glaser` and `OpticalSystem.focal_length`, at 30 kV.
-2. A "top-hat" lens has a constant field $B$ over a length $L$. Compute its total image rotation from @eq_larmor_angle_preview.
-3. Build a smooth approximation of the top-hat field with `RoundFieldLens.from_axial_analytical`, for example $B(z) = \tfrac{B}{2}\left[\tanh\tfrac{z + L/2}{w} - \tanh\tfrac{z - L/2}{w}\right]$ with $w \ll L$. Compare its traced rotation and focal length with your result from 2 and with Busch's formula @eq_busch.
-4. The field is constant inside the lens, so $B_r = 0$ there. Explain where the focusing comes from.
+1. Show that narrowing the Glaser field at fixed $B_0$ raises $|B''(0)|$ but weakens the lens in the thin-lens limit, and check the scaling of $1/f$ with $B_0$ and $a$ with `OpticalSystem.focal_length` at 30 kV.
+2. Compute the image rotation of a top-hat field, a constant $B$ over a length $L$, from @eq_larmor_angle_preview.
+3. Trace the smooth top-hat of the starter notebook, and compare its rotation and focal length with part 2 and with Busch's formula @eq_busch. Since $B_r = 0$ inside, where does the focusing come from?
 ::::
 
 :::{tip} Further questions to think about (not graded)
