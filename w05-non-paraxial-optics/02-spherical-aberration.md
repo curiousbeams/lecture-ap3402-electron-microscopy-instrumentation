@@ -259,7 +259,8 @@ cs = cs_integral(field, voltage=200e3, z_obj=z_object, z_max=20 * a)
 cs["Cs_object"], cs["Cs_image"], cs["M"], cs["z_img"]
 ```
 
-`em-ray-tracer` has no such function for electrostatic lenses or for $C_c$, so the notebook evaluates those integrals itself.
+For electrostatic and mixed lenses, `em_ray_tracer.theory.round_lens_integrals` takes the axial potential as a function `potential(n, z)` like `field` above, the axial field, or both, and returns $C_s$ and $C_c$ from the relativistic integrals, which @eq_cs_electrostatic and @eq_cc_electrostatic approximate at low voltages.
+The notebook evaluates the integrals of this page itself, and checks its $C_s$ against both functions.
 
 :::{tip} Notebook
 The figures on this page are made in [](../notebooks/w05-spherical-aberration.ipynb).
