@@ -292,9 +292,9 @@ defusedxml==0.7.1 \
     --hash=sha256:1bb3032db185915b62d7c6209c5a8792be6a32ab2fedacc84e01b52c51aa3e69 \
     --hash=sha256:a352e7e428770286cc899e2542b6cdaedb2b4953ff269a210103ec58f6198a61
     # via nbconvert
-em-ray-tracer==0.1.0 \
-    --hash=sha256:85aa5412dee32a36991e93f0cd9427e5c066cfbe23fef3cfbf72b29a86b716a7 \
-    --hash=sha256:9e72b3de3cece45e3d958dfd8b0cd3d2dc21737349f4f42adea225da48e9e08d
+em-ray-tracer==0.2.0 \
+    --hash=sha256:2d13eecf74425cb45f31d4b2b66bb8a1aa0498ca94cc6523c8212c47c705c147 \
+    --hash=sha256:76d6bf1b9e6efbba9d4cae27f5e28c6e3546c8d14f01c6a3e2989d5dcab09a21
     # via lecture-ap3402-electron-microscopy-instrumentation
 executing==2.2.1 \
     --hash=sha256:3632cc370565f6648cc328b32435bd120a1e4ebb20c77e3fdde9a13cd1e533c4 \

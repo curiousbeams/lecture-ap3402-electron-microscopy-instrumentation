@@ -27,25 +27,27 @@ By the end of this page, you should be able to:
 (computed-fields-in-ert)=
 ## A Computed Field in `em-ray-tracer`
 
-`em-ray-tracer` accepts an axial profile in two forms.
+`em-ray-tracer` accepts an axial profile in three forms.
 `RoundFieldLens.from_axial_samples` takes values on a grid, such as the axial potential from `FDGrid` or a column exported from another program, and fits a [B-spline](wiki:B-spline) to them.
 `RoundFieldLens.from_axial_analytical` takes a function of $z$ written with `torch` operations and differentiates it by [automatic differentiation](wiki:Automatic_differentiation).
-The boundary-element solution is such a function, @eq_bem_axial, so its derivatives in `em-ray-tracer` are exact.
+`RingAxialField` takes the rings of a boundary-element solution, @eq_bem_axial, and computes every derivative of their sum in closed form, so they are exact.
 
-The potential depends linearly on the electrode voltages, so one solution with 1 V on the middle electrode serves every excitation, and `axial_torch(scale=V_m)` multiplies it by $V_m$.
-For a magnetic lens solved for the scalar potential, `axial_torch(scale=-MU0 * NI, derivative=1)` returns the axial field $B(z) = -\mu_0 NI\, \psi_1'(z)$, with $\psi_1$ the solution for one ampere-turn.
+The potential depends linearly on the electrode voltages, so one solution with 1 V on the middle electrode serves every excitation.
+`bem.axial_rings()` returns its rings, and `scale=V_m` multiplies their sum by $V_m$.
+For a magnetic lens solved for the scalar potential, `axial_rings(derivative=1)` with `scale=-MU0 * NI` gives the axial field $B(z) = -\mu_0 NI\, \psi_1'(z)$, with $\psi_1$ the solution for one ampere-turn.
 
 ```{code} python
 from em_ray_tracer import RoundFieldLens
+from em_ray_tracer.fields import RingAxialField
 from lens_solvers import MU0
 
-einzel = RoundFieldLens.from_axial_analytical(
-  bem.axial_torch(scale=-8000.0, points=2), 
-  "electrostatic", z=0.0, half_extent=28 * mm
+einzel = RoundFieldLens(
+  RingAxialField(bem.axial_rings(), "electrostatic", half_extent=28 * mm, scale=-8000.0),
+  z=0.0,
 )
-magnetic = RoundFieldLens.from_axial_analytical(
-  poles.axial_torch(scale=-MU0 * 5000, points=2, derivative=1), 
-  "magnetic", z=0.0, half_extent=60 * mm
+magnetic = RoundFieldLens(
+  RingAxialField(poles.axial_rings(derivative=1), "magnetic", half_extent=60 * mm, scale=-MU0 * 5000),
+  z=0.0,
 )
 ```
 
@@ -53,8 +55,8 @@ magnetic = RoundFieldLens.from_axial_analytical(
 
 :::{note} The `points` option
 :class: dropdown
-`points=2` sums the axial potential over two rings per panel instead of eight.
-For panels much shorter than their distance from the axis this changes nothing, and it makes tracing more than ten times faster.
+`axial_rings` puts two rings on each panel (`points=2`) instead of the eight of the solve.
+For panels much shorter than their distance from the axis this changes nothing, and it makes tracing almost twice as fast.
 :::
 
 (asymptotic-properties)=

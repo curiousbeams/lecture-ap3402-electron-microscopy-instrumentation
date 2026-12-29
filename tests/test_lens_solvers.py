@@ -101,3 +101,25 @@ def test_moving_every_electrode_shifts_the_whole_lens():
     scale = np.abs(reference).max()
     assert np.abs(one_by_one - reference).max() < 1e-9 * scale
     assert np.abs(together - reference).max() < 1e-9 * scale
+
+
+def test_rings_for_em_ray_tracer_match_the_axial_sums():
+    torch = pytest.importorskip("torch")
+    from em_ray_tracer.fields import RingAxialField, RingMultipoleField
+
+    b = two_tubes_bem(n=40)
+    z = np.linspace(-3 * R, 3 * R, 61)
+    zt = torch.tensor(z, dtype=torch.float64)
+    field = RingAxialField(b.axial_rings(points=8), "electrostatic", 8 * R, scale=2.0)
+    for n in range(4):
+        ours = field.derivative(n, zt)["electrostatic"].numpy()
+        reference = 2.0 * b.axial_derivative(z, n)
+        assert np.abs(ours - reference).max() < 1e-12 * np.abs(reference).max()
+    psi_prime = RingAxialField(b.axial_rings(points=8, derivative=1), "magnetic", 8 * R)
+    reference = b.axial_derivative(z, 1)
+    assert np.abs(psi_prime.derivative(0, zt)["magnetic"].numpy() - reference).max() < 1e-12 * np.abs(reference).max()
+    response = b.shift_dipole([1])
+    dipole = RingMultipoleField({1: b.dipole_rings(response, shift=3.0)}, "electrostatic", 8 * R)
+    reference = 3.0 * b.dipole_axial(response, z, points=2)
+    ours = dipole.derivative(1, 0, zt)["electrostatic"][0].numpy()
+    assert np.abs(ours - reference).max() < 1e-12 * np.abs(reference).max()

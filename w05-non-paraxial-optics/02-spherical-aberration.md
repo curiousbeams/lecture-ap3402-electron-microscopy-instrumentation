@@ -158,6 +158,7 @@ Image-side spherical aberration of Glaser (left) and Schiske (right) lenses with
 For the Glaser lens, @eq_cs_magnetic and the fit agree to within $10^{-5}$ over the whole range.
 For the Schiske lens, @eq_cs_electrostatic agrees to $5 \times 10^{-4}$ at 1 kV.
 The difference is not numerical, since it is $5 \times 10^{-5}$ at 100 V and $5 \times 10^{-3}$ at 10 kV, proportional to the voltage, because `em-ray-tracer` is relativistic, while the Scherzer integral is not.
+The relativistic integral, `em_ray_tracer.theory.round_lens_integrals`, agrees with the fit to $5 \times 10^{-6}$ at all three voltages.
 
 Both coefficients fall as the lenses get stronger, in part because a stronger lens forms its image closer to its center, where the field acts on a narrower beam.
 For the Glaser lens near $k^2 = 2$, the image-side $C_s$ is about $0.4a$, which is the right order of magnitude for an uncorrected objective lens, with a half-width of a few millimeters and a $C_s$ of about a millimeter.

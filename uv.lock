@@ -429,7 +429,7 @@ wheels = [
 
 [[package]]
 name = "em-ray-tracer"
-version = "0.1.0"
+version = "0.2.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "matplotlib" },
@@ -437,9 +437,9 @@ dependencies = [
     { name = "torch", version = "2.16.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform == 'darwin'" },
     { name = "torch", version = "2.16.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform != 'darwin'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/24/91/01f53e01a4ab84448f02c9abb7e29b25238aeaa1cfd3e7cb274e995d2c77/em_ray_tracer-0.1.0.tar.gz", hash = "sha256:85aa5412dee32a36991e93f0cd9427e5c066cfbe23fef3cfbf72b29a86b716a7", size = 101664, upload-time = "2026-12-27T13:19:31.996Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/1f/88/68af9d01dcee847ae05a1c008be62e25a4e1136e6d8a81a1349a0b25bc09/em_ray_tracer-0.2.0.tar.gz", hash = "sha256:2d13eecf74425cb45f31d4b2b66bb8a1aa0498ca94cc6523c8212c47c705c147", size = 113134, upload-time = "2026-12-29T12:37:23.625Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/6f/f8/6343cd20218cb8083329e96ee416af6e51439d0581a25218445fb856f4f9/em_ray_tracer-0.1.0-py3-none-any.whl", hash = "sha256:9e72b3de3cece45e3d958dfd8b0cd3d2dc21737349f4f42adea225da48e9e08d", size = 124974, upload-time = "2026-12-27T13:19:30.96Z" },
+    { url = "https://files.pythonhosted.org/packages/d9/0a/a735374d03adb54765a265dab48c401e5dfbedcff8813819773b7c8902db/em_ray_tracer-0.2.0-py3-none-any.whl", hash = "sha256:76d6bf1b9e6efbba9d4cae27f5e28c6e3546c8d14f01c6a3e2989d5dcab09a21", size = 137099, upload-time = "2026-12-29T12:37:22.804Z" },
 ]
 
 [[package]]
@@ -1082,7 +1082,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "em-ray-tracer", specifier = "==0.1.0" },
+    { name = "em-ray-tracer", specifier = "==0.2.0" },
     { name = "ipykernel", specifier = ">=6.29,<7" },
     { name = "ipympl", specifier = ">=0.10.0" },
     { name = "ipywidgets", specifier = ">=8.1.8" },

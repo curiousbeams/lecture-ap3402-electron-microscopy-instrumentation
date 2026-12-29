@@ -277,43 +277,24 @@ class RingBEM:
         terms = (-1) ** n * factorial * eval_legendre(n, u / R) / R ** (n + 1)
         return terms @ self._c
 
-    def axial_torch(self, scale=1.0, points=8, derivative=0):
-        """phi(0, z) as a torch function of a 0-d z, for ``RoundFieldLens.from_axial_analytical``.
+    def axial_rings(self, points=2, derivative=0):
+        """The on-axis sum as ``em_ray_tracer.fields.Rings``, for a ``RingAxialField``.
 
-        em-ray-tracer differentiates it with autograd, so its derivatives are exact too. ``scale``
-        multiplies the potential, which is how one solution with unit voltages is reused at any
-        excitation. ``points`` is the number of rings per panel in the on-axis sum: 8 reuses the
-        quadrature of the solve, and 2 (a 2-point Gauss rule on each panel) is four times
-        faster and, for panels much shorter than their distance to the axis, as accurate.
+        ``RingAxialField(bem.axial_rings(), "electrostatic", half_extent, scale=V)`` is phi(0, z)
+        of this solution times V: em-ray-tracer computes every derivative of the sum in closed
+        form, so they are exact. ``points`` is the number of rings per panel: 2 (a 2-point Gauss
+        rule on each panel) traces almost twice as fast as the 8 of the solve and, for panels much
+        shorter than their distance to the axis, as accurately.
 
-        ``derivative=1`` returns d phi / dz instead. For a magnetic lens solved for the scalar
-        potential psi of ideal iron pole pieces, ``axial_torch(scale=-MU0, derivative=1)`` is
-        the axial field B(z) = -mu0 psi'(z).
+        ``derivative=1`` gives d phi / dz instead. For a magnetic lens solved for the scalar
+        potential psi of ideal iron pole pieces, ``axial_rings(derivative=1)`` with
+        ``scale=-MU0 * NI`` is the axial field B(z) = -mu0 NI psi'(z).
         """
-        import torch
+        from em_ray_tracer.fields import Rings
 
-        if points == 8:
-            a, zs, c = self._a, self._zs, self._c
-        else:
-            x, w = np.polynomial.legendre.leggauss(points)
-            p0, p1 = np.array(self.starts), np.array(self.ends)
-            length = np.linalg.norm(p1 - p0, axis=1)
-            pts = p0[:, None, :] + ((x + 1) / 2)[None, :, None] * (p1 - p0)[:, None, :]
-            a, zs = pts[..., 0].ravel(), pts[..., 1].ravel()
-            c = (self.sigma[:, None] * length[:, None] * w[None, :] / 2 * pts[..., 0] / (2 * EPS0)).ravel()
-        a, zs, c = (torch.as_tensor(v) for v in (a, zs, scale * c))
-
-        if derivative == 0:
-            def phi(z):
-                return (c / torch.sqrt(a**2 + (z - zs) ** 2)).sum()
-        elif derivative == 1:
-            def phi(z):
-                u = z - zs
-                return -(c * u / (a**2 + u**2) ** 1.5).sum()
-        else:
-            raise ValueError("derivative must be 0 or 1")
-
-        return phi
+        a, zs, w = self._ring_points(points)
+        c = self.sigma[:, None] * w * a / (2 * EPS0)
+        return Rings(a.ravel(), zs.ravel(), c.ravel(), derivative=derivative)
 
     # --- first-order response to moving electrodes sideways ------------------------------
     #
@@ -379,7 +360,7 @@ class RingBEM:
     def shift_dipole(self, electrodes):
         """First-order response to moving ``electrodes`` (indices) by a unit distance along x:
         a pair (moved, sigma1) of the panels that moved and the cos(theta) correction charges,
-        for ``dipole_axial`` and ``dipole_torch``. Scale those by the shift [m]."""
+        for ``dipole_axial`` and ``dipole_rings``. Scale those by the shift [m]."""
         from scipy.linalg import lu_solve
 
         if self._G1 is None:
@@ -420,18 +401,13 @@ class RingBEM:
         R2 = a**2 + u**2
         return ((rigid * (2 * u**2 - a**2) / (2 * R2**2.5)) + corr / R2**1.5).sum(axis=-1)
 
-    def dipole_torch(self, response, scale=1.0, points=8):
-        """a1(z) as a torch function of a 0-d z, for the m = 1 harmonic of a
-        ``MultipoleFieldLens``. ``scale`` multiplies it: the shift times the voltage scale.
-        ``points`` is the number of rings per panel, as in ``axial_torch``."""
-        import torch
+    def dipole_rings(self, response, shift=1.0, points=2):
+        """a1(z) of a ``shift_dipole`` response for a shift of ``shift`` [m], as a list of
+        ``em_ray_tracer.fields.Rings`` for harmonic 1 of a ``RingMultipoleField``: half the second
+        derivative of the moved charge's axial potential, and the correction charges, whose
+        potential goes as R^-3. The field's ``scale`` multiplies it by the voltage, as for
+        ``axial_rings``, whose ``points`` this takes too."""
+        from em_ray_tracer.fields import Rings
 
-        a, zs, rigid, corr = (torch.as_tensor(v) for v in self._dipole_terms(response, points))
-        rigid, corr = scale * rigid, scale * corr
-
-        def a1(z):
-            u = z - zs
-            R2 = a**2 + u**2
-            return (rigid * (2 * u**2 - a**2) / (2 * R2**2.5) + corr / R2**1.5).sum()
-
-        return a1
+        a, zs, rigid, corr = self._dipole_terms(response, points)
+        return [Rings(a, zs, shift * rigid / 2, derivative=2), Rings(a, zs, shift * corr, power=3)]

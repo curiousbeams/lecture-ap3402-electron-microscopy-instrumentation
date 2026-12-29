@@ -109,7 +109,7 @@ notes, used in 2026, is kept at the tag
 
 ## Dependencies
 
-em-ray-tracer is pinned to 0.1.0 from PyPI. Torch comes from the CPU wheel index, which keeps
+em-ray-tracer is pinned to 0.2.0 from PyPI. Torch comes from the CPU wheel index, which keeps
 the image free of the CUDA libraries. The writing and testing tools (mystmd, jupytext, nbclient,
 pytest) are in the `dev` group and stay out of the image.
 
