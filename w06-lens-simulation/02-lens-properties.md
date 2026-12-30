@@ -87,14 +87,16 @@ A ray at angle $\alpha$ then misses the focal plane by $C_{c,\infty}\,\alpha\,\D
 We measure $C_{s,\infty}$ the way the course reader's appendix describes, by tracing rays at increasing heights and fitting @eq_cs_asymptotic.
 
 @fig_w06_cs_fit shows this for the einzel lens of [W03](#fem-fields) with the middle plate at −8 kV and a 10 kV beam.
-The miss distance grows as $\alpha^3$, and plotting $\Delta r/\alpha^3$ against $\alpha^2$ gives a straight line whose intercept is $C_{s,\infty}$ = 640 mm and whose slope is the fifth-order coefficient.
+The miss distance grows as $\alpha^3$, and plotting $\Delta r/\alpha^3$ against $\alpha^2$ gives a curve whose intercept is $C_{s,\infty}$ = 645 mm and whose slope at $\alpha = 0$ is the fifth-order coefficient $C_5$.
+The seventh-order term bends the curve at larger angles, so the fit includes an $\alpha^7$ term.
+Just as the terms in $r^3$ complete the [third-order aberration](#semi-angle-scaling), the terms in $r^5$ complete the fifth, so we trace these rays at expansion order 5.
 The lens has $f$ = 13.2 mm and $C_{c,\infty}$ = 42.7 mm.
 A spherical aberration coefficient fifty times the focal length is typical of a weak electrostatic lens.
 
 :::{figure} #fig-w06-cs-fit
 :label: fig_w06_cs_fit
 Left: distance from the axis, at the paraxial focal plane, of rays that entered the einzel lens of [W03](#fem-fields) parallel to the axis, against $\alpha = h/f$.
-Right: the same data as $\Delta r/\alpha^3$ against $\alpha^2$. The intercept is $C_{s,\infty}$ and the slope is $C_5$.
+Right: the same data as $\Delta r/\alpha^3$ against $\alpha^2$, with the fit in $\alpha^3$, $\alpha^5$, and $\alpha^7$ dashed. The intercept is $C_{s,\infty}$ and the slope at the origin is $C_5$.
 :::
 
 For a thin lens imaging an object at a finite distance with magnification $M$, the image-side coefficients follow from the asymptotic ones,
